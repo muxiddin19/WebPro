@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>React Router: live demos and source code</title>
+<style>
+:root{--bg:#f6f7f9;--sf:#fff;--fg:#1f2933;--mu:#5f6b7a;--bd:#d9dee5;--ac:#2f5d8a;--codebg:#0b1526;--codefg:#dbe6f5;--btn:#2f5d8a;--btnfg:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181d;--sf:#1d232b;--fg:#e8edf2;--mu:#9aa6b4;--bd:#2d3641;--ac:#6fa3d6;--btn:#6fa3d6;--btnfg:#10151b}}
+:root[data-theme="dark"]{--bg:#14181d;--sf:#1d232b;--fg:#e8edf2;--mu:#9aa6b4;--bd:#2d3641;--ac:#6fa3d6;--btn:#6fa3d6;--btnfg:#10151b}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + .5rem);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:70rem;margin:0 auto;padding:1.5rem 1.25rem 14rem}
+h1{margin:0 0 .25rem;font-size:1.6rem}.sub{color:var(--mu);margin:0 0 .75rem}
+.bar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:.75rem;color:var(--mu);font-size:.9rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+nav a{padding:.35rem .8rem;border:1px solid var(--bd);border-radius:999px;background:var(--sf);color:var(--ac);text-decoration:none;font-size:.9rem}
+section{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:1.25rem;margin-bottom:1.25rem}
+section h2{margin:0 0 .25rem;font-size:1.2rem}.d{color:var(--mu);margin:0 0 1rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))}
+h3{margin:0 0 .5rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mu)}.f{text-transform:none;letter-spacing:0;color:var(--ac)}
+.res{border:1px dashed var(--bd);border-radius:10px;padding:1rem;min-height:6rem}
+pre{margin:0;background:var(--codebg);color:var(--codefg);border-radius:10px;padding:1rem;font-size:.76rem;line-height:1.5;overflow-x:auto;max-height:28rem}
+button{padding:.4rem .9rem;margin:.15rem;border:0;border-radius:8px;background:var(--btn);color:var(--btnfg);font:inherit;cursor:pointer}
+input:not([type=checkbox]),textarea{padding:.4rem .6rem;margin:.15rem;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;max-width:100%}
+label{margin-right:.5rem}
+#dock{position:fixed;left:0;right:0;bottom:0;background:#0b1526;color:#dbe6f5;border-top:2px solid #1fb5d1;padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
+#dock .hd{display:flex;align-items:center;gap:.75rem;padding:.35rem .9rem;font-size:.8rem;color:#9fb4d3}
+#dock .hd b{color:#fff}#dock button{padding:.15rem .6rem;font-size:.75rem;background:#1fb5d1;color:#0b1526}
+#log{margin:0;height:7.5rem;overflow:auto;padding:.25rem .9rem .5rem;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+#log .net{color:#7dd3fc}#log .err{color:#f28b82}#log .ok{color:#7ddba3}</style></head><body><main>
+<h1>React Router: live demos and source code</h1>
+<p class="sub">Week 13 · Friday · Web Programming K0126_002. Each demo is the code from the slides, running for real. This page cannot change its own URL, so every demo uses a MemoryRouter with a fake address bar (◀ ▶ are the browser back/forward buttons). The router here is a small stand-in for react-router-dom with the same v6 API.</p>
+<div class="bar"><label><input type="checkbox" onchange="setStrict(this.checked)"> Strict Mode (development checks)</label><span>Open the Console at the bottom while you try each demo.</span></div>
+<nav><a href="#setup">Routes, Route and the 404 catch-all</a><a href="#navlink">Link vs NavLink</a><a href="#params">URL parameters with useParams</a><a href="#navigate">useNavigate</a><a href="#nested">Nested routes and Outlet</a><a href="#search">Query parameters</a><a href="#protected">Protected routes</a><a href="#portfolio">Code challenge</a></nav>
+<section id="setup"><h2>Routes, Route and the 404 catch-all</h2><p class="d">Click the links. Then click “Broken link”: path="*" catches it. Use ◀ ▶ like browser buttons.</p><div class="grid"><div><h3>Live result</h3><div class="res" id="res-setup"></div></div><div><h3>Source <span class="f">01-SetupRoutes.jsx</span></h3><pre>import { MemoryRouter, Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
+
+function Home()     { return &lt;h3&gt;Home&lt;/h3&gt;; }
+function About()    { return &lt;h3&gt;About&lt;/h3&gt;; }
+function Projects() { return &lt;h3&gt;Projects&lt;/h3&gt;; }
+function NotFound() { return &lt;h3&gt;404: page not found&lt;/h3&gt;; }
+
+// App.jsx: declare your routes
+function App() {
+  return (
+    &lt;Routes&gt;
+      &lt;Route path="/"         element={&lt;Home /&gt;} /&gt;
+      &lt;Route path="/about"    element={&lt;About /&gt;} /&gt;
+      &lt;Route path="/projects" element={&lt;Projects /&gt;} /&gt;
+      &lt;Route path="*"         element={&lt;NotFound /&gt;} /&gt;
+    &lt;/Routes&gt;
+  );
+}
+
+// Demo helper: a fake browser address bar
+function BrowserBar() {
+  const loc = useLocation();
+  const navigate = useNavigate();
+  return (
+    &lt;div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 }}&gt;
+      &lt;button onClick={() =&gt; navigate(-1)}&gt;◀&lt;/button&gt;
+      &lt;button onClick={() =&gt; navigate(1)}&gt;▶&lt;/button&gt;
+      &lt;code style={{ flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 }}&gt;
+        https://my-app.dev{loc.pathname}{loc.search}
+      &lt;/code&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Demo wrapper. In a real project main.jsx wraps &lt;App /&gt; in &lt;BrowserRouter&gt;.
+export default function Demo() {
+  return (
+    &lt;MemoryRouter&gt;
+      &lt;BrowserBar /&gt;
+      &lt;nav&gt;
+        &lt;Link to="/"&gt;Home&lt;/Link&gt; | &lt;Link to="/about"&gt;About&lt;/Link&gt; |{' '}
+        &lt;Link to="/projects"&gt;Projects&lt;/Link&gt; | &lt;Link to="/oops"&gt;Broken link&lt;/Link&gt;
+      &lt;/nav&gt;
+      &lt;App /&gt;
+    &lt;/MemoryRouter&gt;
+  );
+}
+</pre></div></div></section>
+<section id="navlink"><h2>Link vs NavLink</h2><p class="d">NavLink highlights the page you are on; Link does not.</p><div class="grid"><div><h3>Live result</h3><div class="res" id="res-navlink"></div></div><div><h3>Source <span class="f">02-LinkVsNavLink.jsx</span></h3><pre>import { MemoryRouter, Routes, Route, Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+
+function Navigation() {
+  return (
+    &lt;nav style={{ display: 'flex', gap: 12 }}&gt;
+      {/* Link: basic navigation, no active state */}
+      &lt;Link to="/"&gt;Home&lt;/Link&gt;
+      &lt;Link to="/about"&gt;About&lt;/Link&gt;
+
+      {/* NavLink: adds an 'active' class when the route matches */}
+      &lt;NavLink
+        to="/projects"
+        className={({ isActive }) =&gt;
+          isActive ? 'nav-link active' : 'nav-link'
+        }
+        style={({ isActive }) =&gt; ({ fontWeight: isActive ? 'bold' : 'normal' })}
+      &gt;
+        Projects
+      &lt;/NavLink&gt;
+
+      {/* NavLink with inline style */}
+      &lt;NavLink
+        to="/contact"
+        style={({ isActive }) =&gt;
+          isActive ? { fontWeight: 'bold', color: '#20B2CC' } : {}
+        }
+      &gt;
+        Contact
+      &lt;/NavLink&gt;
+    &lt;/nav&gt;
+  );
+}
+
+function BrowserBar() {
+  const loc = useLocation();
+  const navigate = useNavigate();
+  return (
+    &lt;div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 }}&gt;
+      &lt;button onClick={() =&gt; navigate(-1)}&gt;◀&lt;/button&gt;
+      &lt;button onClick={() =&gt; navigate(1)}&gt;▶&lt;/button&gt;
+      &lt;code style={{ flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 }}&gt;
+        https://my-app.dev{loc.pathname}
+      &lt;/code&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default function Demo() {
+  return (
+    &lt;MemoryRouter&gt;
+      &lt;BrowserBar /&gt;
+      &lt;Navigation /&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/"         element={&lt;h3&gt;Home&lt;/h3&gt;} /&gt;
+        &lt;Route path="/about"    element={&lt;h3&gt;About&lt;/h3&gt;} /&gt;
+        &lt;Route path="/projects" element={&lt;h3&gt;Projects&lt;/h3&gt;} /&gt;
+        &lt;Route path="/contact"  element={&lt;h3&gt;Contact&lt;/h3&gt;} /&gt;
+      &lt;/Routes&gt;
+      &lt;small&gt;Link never highlights; NavLink bolds the page you are on.&lt;/small&gt;
+    &lt;/MemoryRouter&gt;
+  );
+}
+</pre></div></div></section>
+<section id="params"><h2>URL parameters with useParams</h2><p class="d">Open a project, then try /projects/99.</p><div class="grid"><div><h3>Live result</h3><div class="res" id="res-params"></div></div><div><h3>Source <span class="f">03-UseParams.jsx</span></h3><pre>import { MemoryRouter, Routes, Route, Link, useParams, useLocation, useNavigate } from 'react-router-dom';
+
+const projects = [
+  { id: '1', title: 'Portfolio Site', tech: 'React' },
+  { id: '2', title: 'Weather App',    tech: 'React + API' },
+  { id: '3', title: 'Todo List',      tech: 'React + useState' },
+];
+
+function ProjectDetail() {
+  const { id } = useParams(); // reads :id from the URL (always a string)
+
+  const project = projects.find(p =&gt; p.id === id);
+
+  if (!project)
+    return &lt;p&gt;Not found. &lt;Link to="/projects"&gt;Back&lt;/Link&gt;&lt;/p&gt;;
+
+  return (
+    &lt;article&gt;
+      &lt;h3&gt;{project.title}&lt;/h3&gt;
+      &lt;p&gt;Tech: {project.tech}&lt;/p&gt;
+      &lt;p&gt;useParams() returned: {JSON.stringify({ id })}&lt;/p&gt;
+    &lt;/article&gt;
+  );
+}
+
+function ProjectList() {
+  return (
+    &lt;ul&gt;
+      {projects.map(p =&gt; &lt;li key={p.id}&gt;&lt;Link to={`/projects/${p.id}`}&gt;{p.title}&lt;/Link&gt;&lt;/li&gt;)}
+      &lt;li&gt;&lt;Link to="/projects/99"&gt;/projects/99 (does not exist)&lt;/Link&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  );
+}
+
+function BrowserBar() {
+  const loc = useLocation();
+  const navigate = useNavigate();
+  return (
+    &lt;div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 }}&gt;
+      &lt;button onClick={() =&gt; navigate(-1)}&gt;◀&lt;/button&gt;
+      &lt;button onClick={() =&gt; navigate(1)}&gt;▶&lt;/button&gt;
+      &lt;code style={{ flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 }}&gt;
+        https://my-app.dev{loc.pathname}
+      &lt;/code&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default function Demo() {
+  return (
+    &lt;MemoryRouter initialEntries={['/projects']}&gt;
+      &lt;BrowserBar /&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/projects"     element={&lt;ProjectList /&gt;} /&gt;
+        {/* App.jsx: declare the parameterized route */}
+        &lt;Route path="/projects/:id" element={&lt;ProjectDetail /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/MemoryRouter&gt;
+  );
+}
+</pre></div></div></section>
+<section id="navigate"><h2>useNavigate: push, replace and back</h2><p class="d">Compare where ◀ lands after login with push versus replace.</p><div class="grid"><div><h3>Live result</h3><div class="res" id="res-navigate"></div></div><div><h3>Source <span class="f">04-UseNavigate.jsx</span></h3><pre>import { useState } from 'react';
+import { MemoryRouter, Routes, Route, Link, useNavigate, useLocation, useNavigationType } from 'react-router-dom';
+
+const loginUser = async (email) =&gt; { await new Promise(r =&gt; setTimeout(r, 400)); return true; };
+
+function LoginForm({ mode }) {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState('student@gachon.ac.kr');
+
+  const handleSubmit = async (e) =&gt; {
+    e.preventDefault();
+    const success = await loginUser(email, 'secret');
+
+    if (success) {
+      if (mode === 'push')    navigate('/dashboard');                      // adds a history entry
+      if (mode === 'replace') navigate('/dashboard', { replace: true });   // replaces /login
+    }
+  };
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;input value={email} onChange={e =&gt; setEmail(e.target.value)} /&gt;
+      &lt;button&gt;Log in ({mode})&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}
+
+function Dashboard() {
+  const navigate = useNavigate();
+  return (
+    &lt;div&gt;
+      &lt;h3&gt;Dashboard&lt;/h3&gt;
+      {/* Go back one page (browser back button equivalent) */}
+      &lt;button onClick={() =&gt; navigate(-1)}&gt;navigate(-1)&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+
+function BrowserBar() {
+  const loc = useLocation();
+  const navigate = useNavigate();
+  const type = useNavigationType();
+  return (
+    &lt;div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 }}&gt;
+      &lt;button onClick={() =&gt; navigate(-1)}&gt;◀&lt;/button&gt;
+      &lt;button onClick={() =&gt; navigate(1)}&gt;▶&lt;/button&gt;
+      &lt;code style={{ flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 }}&gt;
+        https://my-app.dev{loc.pathname}
+      &lt;/code&gt;
+      &lt;small&gt;last action: {type}&lt;/small&gt;
+    &lt;/div&gt;
+  );
+}
+
+function Scenario({ mode }) {
+  return (
+    &lt;MemoryRouter initialEntries={['/']}&gt;
+      &lt;BrowserBar /&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;p&gt;Home. &lt;Link to="/login"&gt;Go to login&lt;/Link&gt;&lt;/p&gt;} /&gt;
+        &lt;Route path="/login" element={&lt;LoginForm mode={mode} /&gt;} /&gt;
+        &lt;Route path="/dashboard" element={&lt;Dashboard /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/MemoryRouter&gt;
+  );
+}
+
+export default function Demo() {
+  const [mode, setMode] = useState('push');
+  return (
+    &lt;div&gt;
+      &lt;label&gt;&lt;input type="radio" checked={mode === 'push'} onChange={() =&gt; setMode('push')} /&gt; navigate('/dashboard')&lt;/label&gt;{' '}
+      &lt;label&gt;&lt;input type="radio" checked={mode === 'replace'} onChange={() =&gt; setMode('replace')} /&gt; navigate('/dashboard', {'{ replace: true }'})&lt;/label&gt;
+      &lt;p&gt;&lt;small&gt;Go to login, submit, then press the browser back button ◀. Where does it land?&lt;/small&gt;&lt;/p&gt;
+      &lt;Scenario key={mode} mode={mode} /&gt;
+    &lt;/div&gt;
+  );
+}
+</pre></div></div></section>
+<section id="nested"><h2>Nested routes and Outlet</h2><p class="d">The nav and footer stay; only the middle (the Outlet) changes.</p><div class="grid"><div><h3>Live result</h3><div class="res" id="res-nested"></div></div><div><h3>Source <span class="f">05-NestedLayout.jsx</span></h3><pre>import { MemoryRouter, Routes, Route, Outlet, NavLink, Link, useParams, useLocation, useNavigate } from 'react-router-dom';
+
+function Navigation() {
+  return (
+    &lt;nav style={{ display: 'flex', gap: 12 }}&gt;
+      &lt;NavLink to="/"&gt;Home&lt;/NavLink&gt;
+      &lt;NavLink to="/about"&gt;About&lt;/NavLink&gt;
+      &lt;NavLink to="/projects"&gt;Projects&lt;/NavLink&gt;
+    &lt;/nav&gt;
+  );
+}
+function Footer() { return &lt;footer&gt;&lt;small&gt;© My Portfolio (the footer appears on every page)&lt;/small&gt;&lt;/footer&gt;; }
+
+// Layout.jsx: shared nav + Outlet slot
+function Layout() {
+  return (
+    &lt;div style={{ border: '1px dashed #8886', borderRadius: 8, padding: 8 }}&gt;
+      &lt;Navigation /&gt;    {/* shown on every page */}
+      &lt;main style={{ background: '#2f5d8a22', padding: 8, margin: '8px 0' }}&gt;
+        &lt;Outlet /&gt;      {/* child route renders here */}
+      &lt;/main&gt;
+      &lt;Footer /&gt;
+    &lt;/div&gt;
+  );
+}
+
+const Home = () =&gt; &lt;h3&gt;Home (index route)&lt;/h3&gt;;
+const About = () =&gt; &lt;h3&gt;About&lt;/h3&gt;;
+const Projects = () =&gt; &lt;div&gt;&lt;h3&gt;Projects&lt;/h3&gt;&lt;Link to="/projects/2"&gt;Open project 2&lt;/Link&gt;&lt;/div&gt;;
+const ProjectDetail = () =&gt; { const { id } = useParams(); return &lt;h3&gt;Project {id}&lt;/h3&gt;; };
+const NotFound = () =&gt; &lt;h3&gt;404&lt;/h3&gt;;
+
+// App.jsx: parent route with children
+function App() {
+  return (
+    &lt;Routes&gt;
+      &lt;Route path="/" element={&lt;Layout /&gt;}&gt;
+        &lt;Route index            element={&lt;Home /&gt;} /&gt;
+        &lt;Route path="about"     element={&lt;About /&gt;} /&gt;
+        &lt;Route path="projects"  element={&lt;Projects /&gt;} /&gt;
+        &lt;Route path="projects/:id" element={&lt;ProjectDetail /&gt;} /&gt;
+      &lt;/Route&gt;
+      &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+    &lt;/Routes&gt;
+  );
+}
+
+function BrowserBar() {
+  const loc = useLocation();
+  const navigate = useNavigate();
+  return (
+    &lt;div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 }}&gt;
+      &lt;button onClick={() =&gt; navigate(-1)}&gt;◀&lt;/button&gt;
+      &lt;button onClick={() =&gt; navigate(1)}&gt;▶&lt;/button&gt;
+      &lt;code style={{ flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 }}&gt;
+        https://my-app.dev{loc.pathname}
+      &lt;/code&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default function Demo() {
+  return (&lt;MemoryRouter&gt;&lt;BrowserBar /&gt;&lt;App /&gt;&lt;/MemoryRouter&gt;);
+}
+</pre></div></div></section>
+<section id="search"><h2>Query parameters: useSearchParams</h2><p class="d">Type and sort: the query string in the address bar updates.</p><div class="grid"><div><h3>Live result</h3><div class="res" id="res-search"></div></div><div><h3>Source <span class="f">06-SearchParams.jsx</span></h3><pre>import { MemoryRouter, useSearchParams, useLocation, useNavigate } from 'react-router-dom';
+
+const products = [
+  { id: 1, name: 'React Handbook',   price: 25, date: 20240301 },
+  { id: 2, name: 'React Stickers',   price: 4,  date: 20240915 },
+  { id: 3, name: 'Router Mug',       price: 12, date: 20241101 },
+  { id: 4, name: 'Reactive Poster',  price: 9,  date: 20230105 },
+];
+const ProductCard = ({ product }) =&gt; &lt;li&gt;{product.name} (${product.price})&lt;/li&gt;;
+
+function ProductSearch() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const query  = searchParams.get('q')    || '';
+  const sortBy = searchParams.get('sort') || 'newest';
+
+  const handleSearch = (e) =&gt;
+    setSearchParams({ q: e.target.value, sort: sortBy });
+
+  const handleSort = (sort) =&gt;
+    setSearchParams({ q: query, sort });
+
+  const filtered = products
+    .filter(p =&gt; p.name.toLowerCase().includes(query.toLowerCase()))
+    .sort((a, b) =&gt;
+      sortBy === 'price' ? a.price - b.price : b.date - a.date
+    );
+
+  return (
+    &lt;div&gt;
+      &lt;input value={query} onChange={handleSearch} placeholder="Search products..." /&gt;
+      &lt;button onClick={() =&gt; handleSort('price')}&gt;Sort by Price&lt;/button&gt;
+      &lt;button onClick={() =&gt; handleSort('newest')}&gt;Newest&lt;/button&gt;
+      &lt;ul&gt;{filtered.map(p =&gt; &lt;ProductCard key={p.id} product={p} /&gt;)}&lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}
+
+function BrowserBar() {
+  const loc = useLocation();
+  const navigate = useNavigate();
+  return (
+    &lt;div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 }}&gt;
+      &lt;button onClick={() =&gt; navigate(-1)}&gt;◀&lt;/button&gt;
+      &lt;button onClick={() =&gt; navigate(1)}&gt;▶&lt;/button&gt;
+      &lt;code style={{ flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 }}&gt;
+        https://my-app.dev{loc.pathname}{loc.search}
+      &lt;/code&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default function Demo() {
+  return (&lt;MemoryRouter initialEntries={['/products']}&gt;&lt;BrowserBar /&gt;&lt;ProductSearch /&gt;&lt;/MemoryRouter&gt;);
+}
+</pre></div></div></section>
+<section id="protected"><h2>Protected routes</h2><p class="d">Try a private link while logged out, then tick “logged in”.</p><div class="grid"><div><h3>Live result</h3><div class="res" id="res-protected"></div></div><div><h3>Source <span class="f">07-ProtectedRoute.jsx</span></h3><pre>import { useState } from 'react';
+import { MemoryRouter, Routes, Route, Navigate, Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
+
+// ProtectedRoute: redirect to login if not authenticated
+function ProtectedRoute({ isAuthenticated }) {
+  if (!isAuthenticated) {
+    return &lt;Navigate to="/login" replace /&gt;;
+  }
+  return &lt;Outlet /&gt;;  // render child routes
+}
+
+const Login     = () =&gt; &lt;p&gt;Login page. (Use the switch above to log in.)&lt;/p&gt;;
+const Dashboard = () =&gt; &lt;h3&gt;Dashboard (private)&lt;/h3&gt;;
+const Profile   = () =&gt; &lt;h3&gt;Profile (private)&lt;/h3&gt;;
+const Settings  = () =&gt; &lt;h3&gt;Settings (private)&lt;/h3&gt;;
+const NotFound  = () =&gt; &lt;h3&gt;404&lt;/h3&gt;;
+
+// App.jsx: wrap protected routes
+function App({ isAuthenticated }) {
+  return (
+    &lt;Routes&gt;
+      &lt;Route path="/login" element={&lt;Login /&gt;} /&gt;
+
+      {/* These routes require authentication */}
+      &lt;Route element={&lt;ProtectedRoute isAuthenticated={isAuthenticated} /&gt;}&gt;
+        &lt;Route path="/dashboard" element={&lt;Dashboard /&gt;} /&gt;
+        &lt;Route path="/profile"   element={&lt;Profile /&gt;} /&gt;
+        &lt;Route path="/settings"  element={&lt;Settings /&gt;} /&gt;
+      &lt;/Route&gt;
+
+      &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+    &lt;/Routes&gt;
+  );
+}
+
+function BrowserBar() {
+  const loc = useLocation();
+  const navigate = useNavigate();
+  return (
+    &lt;div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 }}&gt;
+      &lt;button onClick={() =&gt; navigate(-1)}&gt;◀&lt;/button&gt;
+      &lt;button onClick={() =&gt; navigate(1)}&gt;▶&lt;/button&gt;
+      &lt;code style={{ flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 }}&gt;
+        https://my-app.dev{loc.pathname}
+      &lt;/code&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default function Demo() {
+  const [isAuthenticated, setAuth] = useState(false);   // stands in for useAuth()
+  return (
+    &lt;div&gt;
+      &lt;label&gt;&lt;input type="checkbox" checked={isAuthenticated} onChange={e =&gt; setAuth(e.target.checked)} /&gt; logged in&lt;/label&gt;
+      &lt;MemoryRouter initialEntries={['/login']}&gt;
+        &lt;BrowserBar /&gt;
+        &lt;nav&gt;&lt;Link to="/dashboard"&gt;Dashboard&lt;/Link&gt; | &lt;Link to="/profile"&gt;Profile&lt;/Link&gt; | &lt;Link to="/settings"&gt;Settings&lt;/Link&gt;&lt;/nav&gt;
+        &lt;App isAuthenticated={isAuthenticated} /&gt;
+      &lt;/MemoryRouter&gt;
+      &lt;small&gt;Logged out, click a private link: you are redirected to /login (replace: true).&lt;/small&gt;
+    &lt;/div&gt;
+  );
+}
+</pre></div></div></section>
+<section id="portfolio"><h2>Code challenge: 4-page portfolio (solution)</h2><p class="d">Layout, NavLink, useParams, useNavigate(-1), filter and a 404 page. Type a bad path with ◀ ▶ and the links.</p><div class="grid"><div><h3>Live result</h3><div class="res" id="res-portfolio"></div></div><div><h3>Source <span class="f">08-PortfolioChallenge.jsx</span></h3><pre>import { useState } from 'react';
+import { MemoryRouter, Routes, Route, NavLink, Link, Outlet, useParams, useNavigate, useLocation } from 'react-router-dom';
+
+// data.js
+const projects = [
+  { id: '1', title: 'Portfolio Site', tech: 'React',   desc: 'This very app, built with React Router.' },
+  { id: '2', title: 'Weather App',    tech: 'API',     desc: 'Fetches the forecast with useEffect.' },
+  { id: '3', title: 'Todo List',      tech: 'React',   desc: 'Array state: add, toggle, remove.' },
+  { id: '4', title: 'Chat UI',        tech: 'CSS',     desc: 'Flexbox and grid practice.' },
+];
+
+// Layout.jsx: NavBar + Footer shared by every page
+function Layout() {
+  const link = ({ isActive }) =&gt; ({ fontWeight: isActive ? 'bold' : 'normal', color: isActive ? '#20B2CC' : 'inherit' });
+  return (
+    &lt;div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}&gt;
+      &lt;nav style={{ display: 'flex', gap: 12 }}&gt;
+        &lt;NavLink to="/" style={link}&gt;Home&lt;/NavLink&gt;
+        &lt;NavLink to="/about" style={link}&gt;About&lt;/NavLink&gt;
+        &lt;NavLink to="/projects" style={link}&gt;Projects&lt;/NavLink&gt;
+      &lt;/nav&gt;
+      &lt;main&gt;&lt;Outlet /&gt;&lt;/main&gt;
+      &lt;footer&gt;&lt;small&gt;© Kim Minho, Web Programming K0126_002&lt;/small&gt;&lt;/footer&gt;
+    &lt;/div&gt;
+  );
+}
+
+function Home() {
+  return (
+    &lt;div&gt;
+      &lt;h3&gt;Hi, I'm Minho&lt;/h3&gt;
+      &lt;div style={{ display: 'flex', gap: 12 }}&gt;
+        &lt;div&gt;&lt;b&gt;{projects.length}&lt;/b&gt;&lt;br /&gt;projects&lt;/div&gt;
+        &lt;div&gt;&lt;b&gt;3&lt;/b&gt;&lt;br /&gt;technologies&lt;/div&gt;
+        &lt;div&gt;&lt;b&gt;1&lt;/b&gt;&lt;br /&gt;year coding&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+const About = () =&gt; (&lt;div&gt;&lt;h3&gt;About&lt;/h3&gt;&lt;p&gt;Computer Engineering student. Skills: HTML, CSS, JavaScript, React.&lt;/p&gt;&lt;/div&gt;);
+
+function Projects() {
+  const [tech, setTech] = useState('All');
+  const techs = ['All', ...new Set(projects.map(p =&gt; p.tech))];
+  const shown = projects.filter(p =&gt; tech === 'All' || p.tech === tech);
+  return (
+    &lt;div&gt;
+      &lt;h3&gt;Projects&lt;/h3&gt;
+      &lt;p&gt;{techs.map(t =&gt; (
+        &lt;button key={t} onClick={() =&gt; setTech(t)} style={{ fontWeight: t === tech ? 'bold' : 'normal' }}&gt;{t}&lt;/button&gt;
+      ))}&lt;/p&gt;
+      &lt;div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 8 }}&gt;
+        {shown.map(p =&gt; (
+          &lt;Link key={p.id} to={`/projects/${p.id}`} style={{ border: '1px solid #8886', borderRadius: 8, padding: 8, textDecoration: 'none', color: 'inherit' }}&gt;
+            &lt;b&gt;{p.title}&lt;/b&gt;&lt;br /&gt;&lt;small&gt;{p.tech}&lt;/small&gt;
+          &lt;/Link&gt;
+        ))}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+function ProjectDetail() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const project = projects.find(p =&gt; p.id === id);
+  if (!project) return &lt;p&gt;Project not found. &lt;Link to="/projects"&gt;All projects&lt;/Link&gt;&lt;/p&gt;;
+  return (
+    &lt;article&gt;
+      &lt;h3&gt;{project.title}&lt;/h3&gt;
+      &lt;p&gt;{project.desc}&lt;/p&gt;
+      &lt;p&gt;Tech: {project.tech}&lt;/p&gt;
+      &lt;button onClick={() =&gt; navigate(-1)}&gt;← Back&lt;/button&gt;
+    &lt;/article&gt;
+  );
+}
+
+const NotFound = () =&gt; (&lt;div&gt;&lt;h3&gt;404&lt;/h3&gt;&lt;p&gt;This page does not exist. &lt;Link to="/"&gt;Go home&lt;/Link&gt;&lt;/p&gt;&lt;/div&gt;);
+
+function BrowserBar() {
+  const loc = useLocation();
+  const navigate = useNavigate();
+  return (
+    &lt;div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 }}&gt;
+      &lt;button onClick={() =&gt; navigate(-1)}&gt;◀&lt;/button&gt;
+      &lt;button onClick={() =&gt; navigate(1)}&gt;▶&lt;/button&gt;
+      &lt;code style={{ flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 }}&gt;
+        https://my-app.dev{loc.pathname}
+      &lt;/code&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default function PortfolioApp() {
+  return (
+    &lt;MemoryRouter&gt;
+      &lt;BrowserBar /&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;Layout /&gt;}&gt;
+          &lt;Route index element={&lt;Home /&gt;} /&gt;
+          &lt;Route path="about" element={&lt;About /&gt;} /&gt;
+          &lt;Route path="projects" element={&lt;Projects /&gt;} /&gt;
+          &lt;Route path="projects/:id" element={&lt;ProjectDetail /&gt;} /&gt;
+        &lt;/Route&gt;
+        &lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/MemoryRouter&gt;
+  );
+}
+</pre></div></div></section>
+
+</main>
+<div id="dock"><div class="hd"><b>Console</b><span>navigation events: every change is PUSH, REPLACE or a history move, never a page reload</span><button onclick="document.getElementById('log').textContent=''">Clear</button></div><div id="log"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.development.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.development.js"></script>
+<script>
+
+const logEl=()=>document.getElementById('log');
+function logLine(msg,cls){const el=logEl();if(!el)return;const d=document.createElement('div');if(cls)d.className=cls;d.textContent=new Date().toLocaleTimeString('en-GB')+'  '+msg;el.appendChild(d);while(el.childNodes.length>200)el.removeChild(el.firstChild);el.scrollTop=el.scrollHeight;}
+['log','warn','error'].forEach(k=>{const o=console[k].bind(console);console[k]=(...a)=>{o(...a);try{logLine(a.map(x=>typeof x==='string'?x:(x instanceof Error?x.message:JSON.stringify(x))).join(' ').slice(0,300),k==='log'?'':'err');}catch(e){}};});
+const delay=(ms,sig)=>new Promise((res,rej)=>{const abort=()=>{clearTimeout(t);rej(new DOMException('The operation was aborted.','AbortError'));};const t=setTimeout(()=>{if(sig)sig.removeEventListener('abort',abort);res();},ms);if(sig){if(sig.aborted)return abort();sig.addEventListener('abort',abort);}});
+function reply(status,body){return {ok:status>=200&&status<300,status,json:async()=>body};}
+
+const demos=[];let strict=false;
+function view(C){return strict?React.createElement(React.StrictMode,null,React.createElement(C)):React.createElement(C);}
+function mount(id,C){const root=ReactDOM.createRoot(document.getElementById('res-'+id));demos.push({root,C});root.render(view(C));}
+function setStrict(v){strict=v;demos.forEach(d=>d.root.render(view(d.C)));logLine('Strict Mode '+(v?'ON: components render twice, effects run twice on mount':'OFF'));}
+
+// Demo-only mini implementation of the React Router (v6 API) subset used in the lecture.
+window.ReactRouterDOM=(function(){
+ const {createElement:h,createContext,useContext,useState,useEffect,useMemo,useCallback,Fragment}=React;
+ const NavCtx=createContext(null);
+ const RouteCtx=createContext({outlet:null,params:{},base:'/'});
+ function parseTo(to){let p=to,s='';const i=to.indexOf('?');if(i>=0){p=to.slice(0,i);s=to.slice(i);}return {pathname:p,search:s};}
+ const norm=p=>'/'+p.split('/').filter(Boolean).join('/');
+ function resolve(to,base){
+  if(typeof to==='object'&&to)to=(to.pathname||'')+(to.search||'');
+  const t=parseTo(to);
+  if(t.pathname===''){return {pathname:base,search:t.search};}
+  if(t.pathname.startsWith('/'))return {pathname:norm(t.pathname),search:t.search};
+  const segs=base.split('/').filter(Boolean);
+  for(const s of t.pathname.split('/')){if(s==='..')segs.pop();else if(s&&s!=='.')segs.push(s);}
+  return {pathname:'/'+segs.join('/'),search:t.search};
+ }
+ // ---- route matching ----
+ function flatten(children,parentFull,parentChain,out){
+  React.Children.toArray(children).forEach(ch=>{
+   if(!ch||!ch.props)return;
+   if(ch.type===Fragment){flatten(ch.props.children,parentFull,parentChain,out);return;}
+   const p=ch.props;const rel=p.index?'':(p.path||'');
+   let full;
+   if(rel==='')full=parentFull;
+   else if(rel==='*')full=(parentFull==='/'?'':parentFull)+'/*';
+   else if(rel.startsWith('/'))full=norm(rel);
+   else full=parentFull==='/'?'/'+rel:parentFull+'/'+rel;
+   const chain=parentChain.concat([{props:p,full}]);
+   const segs=full==='/'?[]:full.split('/').filter(Boolean);
+   let score=segs.reduce((a,s)=>a+(s==='*'?-2:s[0]===':'?3:10),0)+(segs.length===0?1:0)+(p.index?2:0);
+   out.push({chain,segs,score,isLayoutOnly:!!p.children&&!p.index});
+   if(p.children)flatten(p.children,full,chain,out);
+  });
+ }
+ function matchBranch(b,pathSegs){
+  const params={};let i=0;
+  for(const s of b.segs){
+   if(s==='*'){params['*']=pathSegs.slice(i).join('/');return {params,base:'/'+pathSegs.slice(0,i).join('/')};}
+   if(i>=pathSegs.length)return null;
+   if(s[0]===':')params[s.slice(1)]=decodeURIComponent(pathSegs[i]);else if(s!==pathSegs[i])return null;
+   i++;
+  }
+  if(i!==pathSegs.length)return null;
+  return {params};
+ }
+ function matchRoutes(children,pathname){
+  const out=[];flatten(children,'/',[],out);
+  const pathSegs=pathname.split('/').filter(Boolean);let best=null;
+  out.forEach(b=>{const m=matchBranch(b,pathSegs);if(m&&(!best||b.score>best.b.score))best={b,m};});
+  return best;
+ }
+ // ---- routers ----
+ function MemoryRouter({initialEntries=['/'],children}){
+  const [st,setSt]=useState(()=>({entries:initialEntries.map((e,i)=>Object.assign(parseTo(e),{key:'k'+i})),index:initialEntries.length-1,type:'POP'}));
+  const navigate=useCallback((to,opts)=>{
+   setSt(s=>{
+    if(typeof to==='number'){const ni=Math.max(0,Math.min(s.entries.length-1,s.index+to));return ni===s.index?s:Object.assign({},s,{index:ni,type:'POP'});}
+    const loc={pathname:to.pathname,search:to.search||'',key:'k'+Math.random().toString(36).slice(2,7)};
+    if(opts&&opts.replace){const e=s.entries.slice();e[s.index]=loc;return {entries:e,index:s.index,type:'REPLACE'};}
+    return {entries:s.entries.slice(0,s.index+1).concat([loc]),index:s.index+1,type:'PUSH'};
+   });
+   try{logLine('navigate '+(typeof to==='number'?'('+to+')':(opts&&opts.replace?'REPLACE ':'PUSH ')+to.pathname+(to.search||''))+'  (no page reload)','net');}catch(e){}
+  },[]);
+  const value=useMemo(()=>({location:st.entries[st.index],navigationType:st.type,navigate}),[st,navigate]);
+  return h(NavCtx.Provider,{value},children);
+ }
+ function Routes({children}){
+  const {location}=useContext(NavCtx);
+  const hit=matchRoutes(children,location.pathname);
+  if(!hit)return null;
+  const {b,m}=hit;const pathSegs=location.pathname.split('/').filter(Boolean);
+  let outlet=null;
+  for(let i=b.chain.length-1;i>=0;i--){
+   const r=b.chain[i];const segs=(r.full==='/'?[]:r.full.split('/').filter(Boolean)).filter(s=>s!=='*');
+   const base='/'+pathSegs.slice(0,segs.length).join('/');
+   const el=r.props.element!==undefined?r.props.element:h(Outlet);
+   outlet=h(RouteCtx.Provider,{value:{outlet,params:m.params,base}},el);
+  }
+  return outlet;
+ }
+ function Route(){return null;}
+ function Outlet(){return useContext(RouteCtx).outlet;}
+ // ---- hooks ----
+ const useLocation=()=>useContext(NavCtx).location;
+ const useNavigationType=()=>useContext(NavCtx).navigationType;
+ const useParams=()=>useContext(RouteCtx).params;
+ function useNavigate(){const n=useContext(NavCtx).navigate;const {base}=useContext(RouteCtx);
+  return (to,opts)=>typeof to==='number'?n(to):n(resolve(to,base),opts);}
+ function useSearchParams(){const loc=useLocation();const navigate=useNavigate();
+  const sp=useMemo(()=>new URLSearchParams(loc.search),[loc.search]);
+  const set=(next,opts)=>{const v=typeof next==='function'?next(sp):next;const u=v instanceof URLSearchParams?v:new URLSearchParams(v);const q=u.toString();navigate(loc.pathname+(q?'?'+q:''),opts);};
+  return [sp,set];}
+ // ---- components ----
+ function Link({to,replace,children,onClick,...rest}){
+  const navigate=useNavigate();const {base}=useContext(RouteCtx);const r=resolve(to,base);
+  return h('a',Object.assign({},rest,{href:'#'+r.pathname+r.search,onClick:e=>{if(onClick)onClick(e);e.preventDefault();navigate(to,{replace});}}),children);
+ }
+ function NavLink({to,end,className,style,children,...rest}){
+  const loc=useLocation();const {base}=useContext(RouteCtx);const target=resolve(to,base).pathname;
+  const useEnd=end||target==='/';
+  const isActive=useEnd?loc.pathname===target:(loc.pathname===target||loc.pathname.startsWith(target.endsWith('/')?target:target+'/'));
+  const st={isActive,isPending:false};
+  const cls=typeof className==='function'?className(st):((className?className+' ':'')+(isActive?'active':'')).trim()||undefined;
+  const sty=typeof style==='function'?style(st):style;
+  return h(Link,Object.assign({},rest,{to,className:cls,style:sty,'aria-current':isActive?'page':undefined}),typeof children==='function'?children(st):children);
+ }
+ function Navigate({to,replace}){const navigate=useNavigate();useEffect(()=>{navigate(to,{replace});},[]);return null;}
+ return {MemoryRouter,BrowserRouter:MemoryRouter,HashRouter:MemoryRouter,Routes,Route,Outlet,Link,NavLink,Navigate,useLocation,useNavigate,useParams,useSearchParams,useNavigationType,__test:{matchRoutes,resolve}};
+})();
+
+(function(){const {useState,useEffect,useRef}=React; const {MemoryRouter,BrowserRouter,Routes,Route,Link,NavLink,Navigate,Outlet,useParams,useNavigate,useLocation,useSearchParams,useNavigationType}=window.ReactRouterDOM;
+
+function Home() { return React.createElement("h3", null, "Home"); }
+function About() { return React.createElement("h3", null, "About"); }
+function Projects() { return React.createElement("h3", null, "Projects"); }
+function NotFound() { return React.createElement("h3", null, "404: page not found"); }
+// App.jsx: declare your routes
+function App() {
+    return (React.createElement(Routes, null,
+        React.createElement(Route, { path: "/", element: React.createElement(Home, null) }),
+        React.createElement(Route, { path: "/about", element: React.createElement(About, null) }),
+        React.createElement(Route, { path: "/projects", element: React.createElement(Projects, null) }),
+        React.createElement(Route, { path: "*", element: React.createElement(NotFound, null) })));
+}
+// Demo helper: a fake browser address bar
+function BrowserBar() {
+    const loc = useLocation();
+    const navigate = useNavigate();
+    return (React.createElement("div", { style: { display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 } },
+        React.createElement("button", { onClick: () => navigate(-1) }, "\u25C0"),
+        React.createElement("button", { onClick: () => navigate(1) }, "\u25B6"),
+        React.createElement("code", { style: { flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 } },
+            "https://my-app.dev",
+            loc.pathname,
+            loc.search)));
+}
+// Demo wrapper. In a real project main.jsx wraps <App /> in <BrowserRouter>.
+function Demo() {
+    return (React.createElement(MemoryRouter, null,
+        React.createElement(BrowserBar, null),
+        React.createElement("nav", null,
+            React.createElement(Link, { to: "/" }, "Home"),
+            " | ",
+            React.createElement(Link, { to: "/about" }, "About"),
+            " |",
+            ' ',
+            React.createElement(Link, { to: "/projects" }, "Projects"),
+            " | ",
+            React.createElement(Link, { to: "/oops" }, "Broken link")),
+        React.createElement(App, null)));
+}
+
+mount('setup',Demo);})();
+(function(){const {useState,useEffect,useRef}=React; const {MemoryRouter,BrowserRouter,Routes,Route,Link,NavLink,Navigate,Outlet,useParams,useNavigate,useLocation,useSearchParams,useNavigationType}=window.ReactRouterDOM;
+
+function Navigation() {
+    return (React.createElement("nav", { style: { display: 'flex', gap: 12 } },
+        React.createElement(Link, { to: "/" }, "Home"),
+        React.createElement(Link, { to: "/about" }, "About"),
+        React.createElement(NavLink, { to: "/projects", className: ({ isActive }) => isActive ? 'nav-link active' : 'nav-link', style: ({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal' }) }, "Projects"),
+        React.createElement(NavLink, { to: "/contact", style: ({ isActive }) => isActive ? { fontWeight: 'bold', color: '#20B2CC' } : {} }, "Contact")));
+}
+function BrowserBar() {
+    const loc = useLocation();
+    const navigate = useNavigate();
+    return (React.createElement("div", { style: { display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 } },
+        React.createElement("button", { onClick: () => navigate(-1) }, "\u25C0"),
+        React.createElement("button", { onClick: () => navigate(1) }, "\u25B6"),
+        React.createElement("code", { style: { flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 } },
+            "https://my-app.dev",
+            loc.pathname)));
+}
+function Demo() {
+    return (React.createElement(MemoryRouter, null,
+        React.createElement(BrowserBar, null),
+        React.createElement(Navigation, null),
+        React.createElement(Routes, null,
+            React.createElement(Route, { path: "/", element: React.createElement("h3", null, "Home") }),
+            React.createElement(Route, { path: "/about", element: React.createElement("h3", null, "About") }),
+            React.createElement(Route, { path: "/projects", element: React.createElement("h3", null, "Projects") }),
+            React.createElement(Route, { path: "/contact", element: React.createElement("h3", null, "Contact") })),
+        React.createElement("small", null, "Link never highlights; NavLink bolds the page you are on.")));
+}
+
+mount('navlink',Demo);})();
+(function(){const {useState,useEffect,useRef}=React; const {MemoryRouter,BrowserRouter,Routes,Route,Link,NavLink,Navigate,Outlet,useParams,useNavigate,useLocation,useSearchParams,useNavigationType}=window.ReactRouterDOM;
+
+const projects = [
+    { id: '1', title: 'Portfolio Site', tech: 'React' },
+    { id: '2', title: 'Weather App', tech: 'React + API' },
+    { id: '3', title: 'Todo List', tech: 'React + useState' },
+];
+function ProjectDetail() {
+    const { id } = useParams(); // reads :id from the URL (always a string)
+    const project = projects.find(p => p.id === id);
+    if (!project)
+        return React.createElement("p", null,
+            "Not found. ",
+            React.createElement(Link, { to: "/projects" }, "Back"));
+    return (React.createElement("article", null,
+        React.createElement("h3", null, project.title),
+        React.createElement("p", null,
+            "Tech: ",
+            project.tech),
+        React.createElement("p", null,
+            "useParams() returned: ",
+            JSON.stringify({ id }))));
+}
+function ProjectList() {
+    return (React.createElement("ul", null,
+        projects.map(p => React.createElement("li", { key: p.id },
+            React.createElement(Link, { to: `/projects/${p.id}` }, p.title))),
+        React.createElement("li", null,
+            React.createElement(Link, { to: "/projects/99" }, "/projects/99 (does not exist)"))));
+}
+function BrowserBar() {
+    const loc = useLocation();
+    const navigate = useNavigate();
+    return (React.createElement("div", { style: { display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 } },
+        React.createElement("button", { onClick: () => navigate(-1) }, "\u25C0"),
+        React.createElement("button", { onClick: () => navigate(1) }, "\u25B6"),
+        React.createElement("code", { style: { flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 } },
+            "https://my-app.dev",
+            loc.pathname)));
+}
+function Demo() {
+    return (React.createElement(MemoryRouter, { initialEntries: ['/projects'] },
+        React.createElement(BrowserBar, null),
+        React.createElement(Routes, null,
+            React.createElement(Route, { path: "/projects", element: React.createElement(ProjectList, null) }),
+            React.createElement(Route, { path: "/projects/:id", element: React.createElement(ProjectDetail, null) }))));
+}
+
+mount('params',Demo);})();
+(function(){const {useState,useEffect,useRef}=React; const {MemoryRouter,BrowserRouter,Routes,Route,Link,NavLink,Navigate,Outlet,useParams,useNavigate,useLocation,useSearchParams,useNavigationType}=window.ReactRouterDOM;
+
+
+const loginUser = async (email) => { await new Promise(r => setTimeout(r, 400)); return true; };
+function LoginForm({ mode }) {
+    const navigate = useNavigate();
+    const [email, setEmail] = useState('student@gachon.ac.kr');
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        const success = await loginUser(email, 'secret');
+        if (success) {
+            if (mode === 'push')
+                navigate('/dashboard'); // adds a history entry
+            if (mode === 'replace')
+                navigate('/dashboard', { replace: true }); // replaces /login
+        }
+    };
+    return (React.createElement("form", { onSubmit: handleSubmit },
+        React.createElement("input", { value: email, onChange: e => setEmail(e.target.value) }),
+        React.createElement("button", null,
+            "Log in (",
+            mode,
+            ")")));
+}
+function Dashboard() {
+    const navigate = useNavigate();
+    return (React.createElement("div", null,
+        React.createElement("h3", null, "Dashboard"),
+        React.createElement("button", { onClick: () => navigate(-1) }, "navigate(-1)")));
+}
+function BrowserBar() {
+    const loc = useLocation();
+    const navigate = useNavigate();
+    const type = useNavigationType();
+    return (React.createElement("div", { style: { display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 } },
+        React.createElement("button", { onClick: () => navigate(-1) }, "\u25C0"),
+        React.createElement("button", { onClick: () => navigate(1) }, "\u25B6"),
+        React.createElement("code", { style: { flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 } },
+            "https://my-app.dev",
+            loc.pathname),
+        React.createElement("small", null,
+            "last action: ",
+            type)));
+}
+function Scenario({ mode }) {
+    return (React.createElement(MemoryRouter, { initialEntries: ['/'] },
+        React.createElement(BrowserBar, null),
+        React.createElement(Routes, null,
+            React.createElement(Route, { path: "/", element: React.createElement("p", null,
+                    "Home. ",
+                    React.createElement(Link, { to: "/login" }, "Go to login")) }),
+            React.createElement(Route, { path: "/login", element: React.createElement(LoginForm, { mode: mode }) }),
+            React.createElement(Route, { path: "/dashboard", element: React.createElement(Dashboard, null) }))));
+}
+function Demo() {
+    const [mode, setMode] = useState('push');
+    return (React.createElement("div", null,
+        React.createElement("label", null,
+            React.createElement("input", { type: "radio", checked: mode === 'push', onChange: () => setMode('push') }),
+            " navigate('/dashboard')"),
+        ' ',
+        React.createElement("label", null,
+            React.createElement("input", { type: "radio", checked: mode === 'replace', onChange: () => setMode('replace') }),
+            " navigate('/dashboard', ",
+            '{ replace: true }',
+            ")"),
+        React.createElement("p", null,
+            React.createElement("small", null, "Go to login, submit, then press the browser back button \u25C0. Where does it land?")),
+        React.createElement(Scenario, { key: mode, mode: mode })));
+}
+
+mount('navigate',Demo);})();
+(function(){const {useState,useEffect,useRef}=React; const {MemoryRouter,BrowserRouter,Routes,Route,Link,NavLink,Navigate,Outlet,useParams,useNavigate,useLocation,useSearchParams,useNavigationType}=window.ReactRouterDOM;
+
+function Navigation() {
+    return (React.createElement("nav", { style: { display: 'flex', gap: 12 } },
+        React.createElement(NavLink, { to: "/" }, "Home"),
+        React.createElement(NavLink, { to: "/about" }, "About"),
+        React.createElement(NavLink, { to: "/projects" }, "Projects")));
+}
+function Footer() { return React.createElement("footer", null,
+    React.createElement("small", null, "\u00A9 My Portfolio (the footer appears on every page)")); }
+// Layout.jsx: shared nav + Outlet slot
+function Layout() {
+    return (React.createElement("div", { style: { border: '1px dashed #8886', borderRadius: 8, padding: 8 } },
+        React.createElement(Navigation, null),
+        "    ",
+        React.createElement("main", { style: { background: '#2f5d8a22', padding: 8, margin: '8px 0' } },
+            React.createElement(Outlet, null),
+            "      "),
+        React.createElement(Footer, null)));
+}
+const Home = () => React.createElement("h3", null, "Home (index route)");
+const About = () => React.createElement("h3", null, "About");
+const Projects = () => React.createElement("div", null,
+    React.createElement("h3", null, "Projects"),
+    React.createElement(Link, { to: "/projects/2" }, "Open project 2"));
+const ProjectDetail = () => { const { id } = useParams(); return React.createElement("h3", null,
+    "Project ",
+    id); };
+const NotFound = () => React.createElement("h3", null, "404");
+// App.jsx: parent route with children
+function App() {
+    return (React.createElement(Routes, null,
+        React.createElement(Route, { path: "/", element: React.createElement(Layout, null) },
+            React.createElement(Route, { index: true, element: React.createElement(Home, null) }),
+            React.createElement(Route, { path: "about", element: React.createElement(About, null) }),
+            React.createElement(Route, { path: "projects", element: React.createElement(Projects, null) }),
+            React.createElement(Route, { path: "projects/:id", element: React.createElement(ProjectDetail, null) })),
+        React.createElement(Route, { path: "*", element: React.createElement(NotFound, null) })));
+}
+function BrowserBar() {
+    const loc = useLocation();
+    const navigate = useNavigate();
+    return (React.createElement("div", { style: { display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 } },
+        React.createElement("button", { onClick: () => navigate(-1) }, "\u25C0"),
+        React.createElement("button", { onClick: () => navigate(1) }, "\u25B6"),
+        React.createElement("code", { style: { flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 } },
+            "https://my-app.dev",
+            loc.pathname)));
+}
+function Demo() {
+    return (React.createElement(MemoryRouter, null,
+        React.createElement(BrowserBar, null),
+        React.createElement(App, null)));
+}
+
+mount('nested',Demo);})();
+(function(){const {useState,useEffect,useRef}=React; const {MemoryRouter,BrowserRouter,Routes,Route,Link,NavLink,Navigate,Outlet,useParams,useNavigate,useLocation,useSearchParams,useNavigationType}=window.ReactRouterDOM;
+
+const products = [
+    { id: 1, name: 'React Handbook', price: 25, date: 20240301 },
+    { id: 2, name: 'React Stickers', price: 4, date: 20240915 },
+    { id: 3, name: 'Router Mug', price: 12, date: 20241101 },
+    { id: 4, name: 'Reactive Poster', price: 9, date: 20230105 },
+];
+const ProductCard = ({ product }) => React.createElement("li", null,
+    product.name,
+    " ($",
+    product.price,
+    ")");
+function ProductSearch() {
+    const [searchParams, setSearchParams] = useSearchParams();
+    const query = searchParams.get('q') || '';
+    const sortBy = searchParams.get('sort') || 'newest';
+    const handleSearch = (e) => setSearchParams({ q: e.target.value, sort: sortBy });
+    const handleSort = (sort) => setSearchParams({ q: query, sort });
+    const filtered = products
+        .filter(p => p.name.toLowerCase().includes(query.toLowerCase()))
+        .sort((a, b) => sortBy === 'price' ? a.price - b.price : b.date - a.date);
+    return (React.createElement("div", null,
+        React.createElement("input", { value: query, onChange: handleSearch, placeholder: "Search products..." }),
+        React.createElement("button", { onClick: () => handleSort('price') }, "Sort by Price"),
+        React.createElement("button", { onClick: () => handleSort('newest') }, "Newest"),
+        React.createElement("ul", null, filtered.map(p => React.createElement(ProductCard, { key: p.id, product: p })))));
+}
+function BrowserBar() {
+    const loc = useLocation();
+    const navigate = useNavigate();
+    return (React.createElement("div", { style: { display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 } },
+        React.createElement("button", { onClick: () => navigate(-1) }, "\u25C0"),
+        React.createElement("button", { onClick: () => navigate(1) }, "\u25B6"),
+        React.createElement("code", { style: { flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 } },
+            "https://my-app.dev",
+            loc.pathname,
+            loc.search)));
+}
+function Demo() {
+    return (React.createElement(MemoryRouter, { initialEntries: ['/products'] },
+        React.createElement(BrowserBar, null),
+        React.createElement(ProductSearch, null)));
+}
+
+mount('search',Demo);})();
+(function(){const {useState,useEffect,useRef}=React; const {MemoryRouter,BrowserRouter,Routes,Route,Link,NavLink,Navigate,Outlet,useParams,useNavigate,useLocation,useSearchParams,useNavigationType}=window.ReactRouterDOM;
+
+
+// ProtectedRoute: redirect to login if not authenticated
+function ProtectedRoute({ isAuthenticated }) {
+    if (!isAuthenticated) {
+        return React.createElement(Navigate, { to: "/login", replace: true });
+    }
+    return React.createElement(Outlet, null); // render child routes
+}
+const Login = () => React.createElement("p", null, "Login page. (Use the switch above to log in.)");
+const Dashboard = () => React.createElement("h3", null, "Dashboard (private)");
+const Profile = () => React.createElement("h3", null, "Profile (private)");
+const Settings = () => React.createElement("h3", null, "Settings (private)");
+const NotFound = () => React.createElement("h3", null, "404");
+// App.jsx: wrap protected routes
+function App({ isAuthenticated }) {
+    return (React.createElement(Routes, null,
+        React.createElement(Route, { path: "/login", element: React.createElement(Login, null) }),
+        React.createElement(Route, { element: React.createElement(ProtectedRoute, { isAuthenticated: isAuthenticated }) },
+            React.createElement(Route, { path: "/dashboard", element: React.createElement(Dashboard, null) }),
+            React.createElement(Route, { path: "/profile", element: React.createElement(Profile, null) }),
+            React.createElement(Route, { path: "/settings", element: React.createElement(Settings, null) })),
+        React.createElement(Route, { path: "*", element: React.createElement(NotFound, null) })));
+}
+function BrowserBar() {
+    const loc = useLocation();
+    const navigate = useNavigate();
+    return (React.createElement("div", { style: { display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 } },
+        React.createElement("button", { onClick: () => navigate(-1) }, "\u25C0"),
+        React.createElement("button", { onClick: () => navigate(1) }, "\u25B6"),
+        React.createElement("code", { style: { flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 } },
+            "https://my-app.dev",
+            loc.pathname)));
+}
+function Demo() {
+    const [isAuthenticated, setAuth] = useState(false); // stands in for useAuth()
+    return (React.createElement("div", null,
+        React.createElement("label", null,
+            React.createElement("input", { type: "checkbox", checked: isAuthenticated, onChange: e => setAuth(e.target.checked) }),
+            " logged in"),
+        React.createElement(MemoryRouter, { initialEntries: ['/login'] },
+            React.createElement(BrowserBar, null),
+            React.createElement("nav", null,
+                React.createElement(Link, { to: "/dashboard" }, "Dashboard"),
+                " | ",
+                React.createElement(Link, { to: "/profile" }, "Profile"),
+                " | ",
+                React.createElement(Link, { to: "/settings" }, "Settings")),
+            React.createElement(App, { isAuthenticated: isAuthenticated })),
+        React.createElement("small", null, "Logged out, click a private link: you are redirected to /login (replace: true).")));
+}
+
+mount('protected',Demo);})();
+(function(){const {useState,useEffect,useRef}=React; const {MemoryRouter,BrowserRouter,Routes,Route,Link,NavLink,Navigate,Outlet,useParams,useNavigate,useLocation,useSearchParams,useNavigationType}=window.ReactRouterDOM;
+
+
+// data.js
+const projects = [
+    { id: '1', title: 'Portfolio Site', tech: 'React', desc: 'This very app, built with React Router.' },
+    { id: '2', title: 'Weather App', tech: 'API', desc: 'Fetches the forecast with useEffect.' },
+    { id: '3', title: 'Todo List', tech: 'React', desc: 'Array state: add, toggle, remove.' },
+    { id: '4', title: 'Chat UI', tech: 'CSS', desc: 'Flexbox and grid practice.' },
+];
+// Layout.jsx: NavBar + Footer shared by every page
+function Layout() {
+    const link = ({ isActive }) => ({ fontWeight: isActive ? 'bold' : 'normal', color: isActive ? '#20B2CC' : 'inherit' });
+    return (React.createElement("div", { style: { display: 'flex', flexDirection: 'column', gap: 8 } },
+        React.createElement("nav", { style: { display: 'flex', gap: 12 } },
+            React.createElement(NavLink, { to: "/", style: link }, "Home"),
+            React.createElement(NavLink, { to: "/about", style: link }, "About"),
+            React.createElement(NavLink, { to: "/projects", style: link }, "Projects")),
+        React.createElement("main", null,
+            React.createElement(Outlet, null)),
+        React.createElement("footer", null,
+            React.createElement("small", null, "\u00A9 Kim Minho, Web Programming K0126_002"))));
+}
+function Home() {
+    return (React.createElement("div", null,
+        React.createElement("h3", null, "Hi, I'm Minho"),
+        React.createElement("div", { style: { display: 'flex', gap: 12 } },
+            React.createElement("div", null,
+                React.createElement("b", null, projects.length),
+                React.createElement("br", null),
+                "projects"),
+            React.createElement("div", null,
+                React.createElement("b", null, "3"),
+                React.createElement("br", null),
+                "technologies"),
+            React.createElement("div", null,
+                React.createElement("b", null, "1"),
+                React.createElement("br", null),
+                "year coding"))));
+}
+const About = () => (React.createElement("div", null,
+    React.createElement("h3", null, "About"),
+    React.createElement("p", null, "Computer Engineering student. Skills: HTML, CSS, JavaScript, React.")));
+function Projects() {
+    const [tech, setTech] = useState('All');
+    const techs = ['All', ...new Set(projects.map(p => p.tech))];
+    const shown = projects.filter(p => tech === 'All' || p.tech === tech);
+    return (React.createElement("div", null,
+        React.createElement("h3", null, "Projects"),
+        React.createElement("p", null, techs.map(t => (React.createElement("button", { key: t, onClick: () => setTech(t), style: { fontWeight: t === tech ? 'bold' : 'normal' } }, t)))),
+        React.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 8 } }, shown.map(p => (React.createElement(Link, { key: p.id, to: `/projects/${p.id}`, style: { border: '1px solid #8886', borderRadius: 8, padding: 8, textDecoration: 'none', color: 'inherit' } },
+            React.createElement("b", null, p.title),
+            React.createElement("br", null),
+            React.createElement("small", null, p.tech)))))));
+}
+function ProjectDetail() {
+    const { id } = useParams();
+    const navigate = useNavigate();
+    const project = projects.find(p => p.id === id);
+    if (!project)
+        return React.createElement("p", null,
+            "Project not found. ",
+            React.createElement(Link, { to: "/projects" }, "All projects"));
+    return (React.createElement("article", null,
+        React.createElement("h3", null, project.title),
+        React.createElement("p", null, project.desc),
+        React.createElement("p", null,
+            "Tech: ",
+            project.tech),
+        React.createElement("button", { onClick: () => navigate(-1) }, "\u2190 Back")));
+}
+const NotFound = () => (React.createElement("div", null,
+    React.createElement("h3", null, "404"),
+    React.createElement("p", null,
+        "This page does not exist. ",
+        React.createElement(Link, { to: "/" }, "Go home"))));
+function BrowserBar() {
+    const loc = useLocation();
+    const navigate = useNavigate();
+    return (React.createElement("div", { style: { display: 'flex', gap: 6, alignItems: 'center', marginBottom: 8 } },
+        React.createElement("button", { onClick: () => navigate(-1) }, "\u25C0"),
+        React.createElement("button", { onClick: () => navigate(1) }, "\u25B6"),
+        React.createElement("code", { style: { flex: 1, padding: '4px 8px', border: '1px solid #8886', borderRadius: 6 } },
+            "https://my-app.dev",
+            loc.pathname)));
+}
+function PortfolioApp() {
+    return (React.createElement(MemoryRouter, null,
+        React.createElement(BrowserBar, null),
+        React.createElement(Routes, null,
+            React.createElement(Route, { path: "/", element: React.createElement(Layout, null) },
+                React.createElement(Route, { index: true, element: React.createElement(Home, null) }),
+                React.createElement(Route, { path: "about", element: React.createElement(About, null) }),
+                React.createElement(Route, { path: "projects", element: React.createElement(Projects, null) }),
+                React.createElement(Route, { path: "projects/:id", element: React.createElement(ProjectDetail, null) })),
+            React.createElement(Route, { path: "*", element: React.createElement(NotFound, null) }))));
+}
+
+mount('portfolio',PortfolioApp);})();
+
+</script></body></html>
