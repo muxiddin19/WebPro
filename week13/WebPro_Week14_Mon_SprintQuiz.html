@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprint Quiz — API Integration · Week 14 Mon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f4ff;--surf:#fff;--surf2:#e8eefa;--brd:#c8d4f0;--tx:#1a2340;--mu:#5a6a8a;--ac:#0ea5e9;--acl:#e0f2fe;--ok:#16a34a;--okl:#dcfce7;--er:#dc2626;--erl:#fee2e2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#060d16;--surf:#0d1b2a;--surf2:#122236;--brd:#1e3256;--tx:#dbeafe;--mu:#6080b0;--ac:#38bdf8;--acl:#082f49;--ok:#4ade80;--okl:#052e16;--er:#f87171;--erl:#450a0a}}
+:root[data-theme=dark]{--bg:#060d16;--surf:#0d1b2a;--surf2:#122236;--brd:#1e3256;--tx:#dbeafe;--mu:#6080b0;--ac:#38bdf8;--acl:#082f49;--ok:#4ade80;--okl:#052e16;--er:#f87171;--erl:#450a0a}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6}
+.header{background:var(--surf);border-bottom:2px solid var(--ac);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.badge{background:var(--ac);color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;padding:4px 10px;border-radius:6px;font-size:15px}
+.hdr-info{margin-left:14px;flex:1}
+.hdr-info h1{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700}
+.hdr-info p{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.theme-btn{background:var(--surf2);border:1px solid var(--brd);color:var(--tx);padding:5px 12px;border-radius:16px;cursor:pointer;font-size:12px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+.info-box{background:var(--surf);border:1px solid var(--brd);border-radius:12px;padding:20px 24px;margin-bottom:24px}
+.info-box h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin-bottom:12px;color:var(--ac)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.fields{grid-template-columns:1fr}}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mu)}
+.fields input{padding:9px 12px;border:1px solid var(--brd);border-radius:8px;background:var(--surf2);color:var(--tx);font-size:15px}
+.fields input:focus{outline:2px solid var(--ac)}
+.q-card{background:var(--surf);border:1px solid var(--brd);border-radius:12px;padding:20px 22px;margin-bottom:16px}
+.q-num{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);margin-bottom:6px}
+.q-text{font-size:15px;font-weight:600;margin-bottom:14px;line-height:1.5}
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:9px 12px;border-radius:8px;border:1px solid var(--brd);transition:background .15s}
+.opt:hover{background:var(--surf2)}.opt input[type=radio]{margin-top:3px;accent-color:var(--ac);flex-shrink:0}
+.opt-label{font-size:14px;line-height:1.5}
+.opt.correct{background:var(--okl);border-color:var(--ok)}.opt.wrong{background:var(--erl);border-color:var(--er)}.opt.reveal-correct{background:var(--okl);border-color:var(--ok)}
+.explanation{font-size:13px;color:var(--mu);margin-top:10px;padding:10px 14px;background:var(--surf2);border-radius:8px;border-left:3px solid var(--ac);display:none}
+.explanation.show{display:block}
+.submit-row{text-align:center;margin:28px 0 16px}
+.submit-btn{background:var(--ac);color:#fff;border:none;padding:13px 36px;border-radius:10px;font-size:16px;font-weight:700;font-family:'Space Grotesk',sans-serif;cursor:pointer}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed}
+.result-box{background:var(--surf);border:2px solid var(--ac);border-radius:14px;padding:28px;text-align:center;display:none;margin-bottom:24px}
+.result-box.show{display:block}
+.score-big{font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:700;color:var(--ac);line-height:1.1}
+.score-label{font-size:14px;color:var(--mu);margin-top:4px}
+.sync-msg{font-size:13px;margin-top:12px;padding:8px 14px;border-radius:8px}
+.sync-ok{background:var(--okl);color:var(--ok)}.sync-err{background:var(--erl);color:var(--er)}
+</style>
+</head>
+<body>
+<div class="header">
+  <span class="badge">🌐 API</span>
+  <div class="hdr-info">
+    <h1>Sprint Quiz — API Integration with React</h1>
+    <p>Web Programming K0126_002 · Week 14 · Monday · 12 Questions</p>
+  </div>
+  <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+</div>
+<div class="wrap">
+  <div class="info-box">
+    <h2>Student Information</h2>
+    <div class="fields">
+      <label>Gachon Student ID<input type="number" id="studentId" placeholder="e.g. 202312345"></label>
+      <label>Full Name<input type="text" id="studentName" placeholder="e.g. Park Junho"></label>
+    </div>
+    <p style="font-size:12px;color:var(--mu);margin-top:8px">Enter your 10-digit Gachon student ID.</p>
+  </div>
+  <div id="quiz-container"></div>
+  <div class="submit-row"><button class="submit-btn" id="submitBtn" onclick="submitQuiz()">Submit Quiz</button></div>
+  <div class="result-box" id="resultBox">
+    <div class="score-big" id="scoreBig"></div>
+    <div class="score-label" id="scoreLabel"></div>
+    <div class="sync-msg" id="syncMsg"></div>
+  </div>
+</div>
+<script>
+const GAS_URL = 'YOUR_GAS_ENDPOINT_URL';
+const WEEK_NUM = 14, SESSION = 1;
+
+const QUESTIONS = [
+  {
+    q:"Which hook is used to run a side effect (like a fetch) after a React component renders?",
+    opts:["useState","useRef","useEffect","useCallback"],
+    ans:2,
+    exp:"useEffect runs after every render by default. You control when it re-runs with the dependency array."
+  },
+  {
+    q:"An empty dependency array [] passed to useEffect means the effect runs…",
+    opts:["On every render","Only when dependencies change","Once, after the initial render","Never"],
+    ans:2,
+    exp:"An empty array tells React there are no dependencies — the effect runs exactly once after the initial mount, like componentDidMount."
+  },
+  {
+    q:"After calling fetch(), which method do you call on the Response object to parse a JSON body?",
+    opts:["JSON.parse(response)","response.text()","response.json()","JSON.stringify(response)"],
+    ans:2,
+    exp:"response.json() reads the body stream and parses it as JSON, returning a Promise. JSON.parse() is synchronous and works on strings you already have."
+  },
+  {
+    q:"fetch() resolves (does NOT throw) even on HTTP 404 or 500 responses. How do you detect these errors?",
+    opts:[
+      "It always throws for non-200 status codes",
+      "Check response.status manually",
+      "Check response.ok — it is false for non-2xx status codes",
+      "Use response.error() method"
+    ],
+    ans:2,
+    exp:"response.ok is true for 200–299. For 404 or 500, fetch resolves normally and you must check response.ok and throw manually to trigger your .catch()."
+  },
+  {
+    q:"Why is the following useEffect incorrect?\n\nuseEffect(async () => { const data = await fetch('/api'); setData(data) }, [])",
+    opts:[
+      "async/await is not supported inside useEffect",
+      "An async function returns a Promise, but React expects a cleanup function or nothing",
+      "The dependency array should not be empty",
+      "fetch() cannot be used in React components"
+    ],
+    ans:1,
+    exp:"React expects the effect callback to return undefined or a cleanup function. An async function always returns a Promise. Fix: define an inner async function inside the effect and call it."
+  },
+  {
+    q:"What is the purpose of AbortController in a useEffect with fetch?",
+    opts:[
+      "It speeds up the fetch by pre-loading",
+      "It prevents CORS errors",
+      "It allows you to cancel the in-flight request when the component unmounts",
+      "It retries the fetch automatically on failure"
+    ],
+    ans:2,
+    exp:"When a component unmounts, its cleanup function runs. Calling controller.abort() cancels the fetch, preventing setState calls on an unmounted component."
+  },
+  {
+    q:"Which HTTP verb is used to CREATE a new resource on a REST API?",
+    opts:["GET","DELETE","POST","PATCH"],
+    ans:2,
+    exp:"POST creates a new resource. GET reads, PUT/PATCH update, DELETE removes."
+  },
+  {
+    q:"When sending JSON in a POST body with fetch(), which header is required?",
+    opts:[
+      "Accept: application/json",
+      "Content-Type: application/json",
+      "Authorization: Bearer token",
+      "X-Requested-With: XMLHttpRequest"
+    ],
+    ans:1,
+    exp:"Content-Type: application/json tells the server how to parse the request body. Without it, many servers reject or misparse the JSON."
+  },
+  {
+    q:"What is CORS?",
+    opts:[
+      "A React library for data fetching",
+      "A browser security mechanism that restricts cross-origin HTTP requests",
+      "A Node.js module for routing",
+      "A caching strategy for API responses"
+    ],
+    ans:1,
+    exp:"CORS (Cross-Origin Resource Sharing) is enforced by the browser. It blocks JavaScript from reading responses from a different domain/port unless the server includes Access-Control-Allow-Origin headers."
+  },
+  {
+    q:"A React app on localhost:5173 fetches from api.example.com and gets a CORS error. What is the correct fix?",
+    opts:[
+      "Add a CORS header in the React component",
+      "Use JSON.parse instead of response.json()",
+      "Add the Access-Control-Allow-Origin header on the api.example.com server",
+      "Switch from fetch() to XMLHttpRequest"
+    ],
+    ans:2,
+    exp:"CORS is enforced by the browser but fixed on the server. The api.example.com backend needs to include the Access-Control-Allow-Origin header in its responses."
+  },
+  {
+    q:"In a Vite + React project, how do you define and read an environment variable for an API key?",
+    opts:[
+      "Define as REACT_APP_KEY in .env, read as process.env.REACT_APP_KEY",
+      "Define as VITE_KEY in .env, read as import.meta.env.VITE_KEY",
+      "Define as API_KEY in config.js, import directly",
+      "Hard-code the key in the component and use .gitignore to hide the file"
+    ],
+    ans:1,
+    exp:"Vite requires env variables to start with VITE_. Access them via import.meta.env.VITE_KEY. Never commit .env to version control."
+  },
+  {
+    q:"Which of these patterns correctly handles loading, error, and data states in a React component?",
+    opts:[
+      "if (data) return <List />;  else return <Spinner />;",
+      "const [loading, setLoading] = useState(true); const [error, setError] = useState(null); const [data, setData] = useState([]); — render all three conditionally",
+      "try { const data = await fetch(...) } catch (e) {} — inside the component body",
+      "return data || <Spinner /> || <Error />"
+    ],
+    ans:1,
+    exp:"The correct pattern uses three separate state variables and renders different UI for each state. The first option misses the error state; the third option (await in component body) is not valid React."
+  }
+];
+
+function renderQuiz(){
+  const c=document.getElementById('quiz-container');
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.createElement('div');card.className='q-card';card.id='q-'+i;
+    const opts=q.opts.map((o,j)=>`<label class="opt" id="opt-${i}-${j}"><input type="radio" name="q${i}" value="${j}"><span class="opt-label">${o}</span></label>`).join('');
+    card.innerHTML=`<div class="q-num">Question ${i+1} of ${QUESTIONS.length}</div><div class="q-text">${q.q.replace(/\n/g,'<br>')}</div><div class="options">${opts}</div><div class="explanation" id="exp-${i}">${q.exp}</div>`;
+    c.appendChild(card);
+  });
+}
+
+function submitQuiz(){
+  const sid=document.getElementById('studentId').value.trim();
+  const name=document.getElementById('studentName').value.trim();
+  if(!sid||!name){alert('Please enter your Student ID and Name.');return;}
+  let correct=0;
+  QUESTIONS.forEach((q,i)=>{
+    const sel=document.querySelector(`input[name="q${i}"]:checked`);
+    const chosen=sel?parseInt(sel.value):-1;
+    q.opts.forEach((_,j)=>{
+      const el=document.getElementById(`opt-${i}-${j}`);
+      el.style.pointerEvents='none';
+      if(j===q.ans)el.classList.add('reveal-correct');
+    });
+    if(chosen===q.ans){correct++;if(sel)document.getElementById(`opt-${i}-${chosen}`).classList.add('correct');}
+    else{if(sel)document.getElementById(`opt-${i}-${chosen}`).classList.add('wrong');document.getElementById(`exp-${i}`).classList.add('show');}
+  });
+  document.getElementById('submitBtn').disabled=true;
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  const score=Math.round(correct/QUESTIONS.length*1000)/100;
+  document.getElementById('scoreBig').textContent=`${correct}/${QUESTIONS.length}`;
+  document.getElementById('scoreLabel').textContent=`${pct}% · Quiz Score: ${score.toFixed(1)}/10`;
+  document.getElementById('resultBox').classList.add('show');
+  document.getElementById('resultBox').scrollIntoView({behavior:'smooth',block:'center'});
+  const payload={studentId:sid,studentName:name,weekNum:WEEK_NUM,session:SESSION,quizScore:score,pct,submittedAt:new Date().toISOString()};
+  if(!GAS_URL||GAS_URL==='YOUR_GAS_ENDPOINT_URL'){setSync(false,'Score not synced — GAS URL not configured. Show this screen to your instructor.');return;}
+  fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    .then(r=>r.json()).then(()=>setSync(true,'Score synced to grade book!'))
+    .catch(()=>setSync(false,'Sync failed — note your score and show this to your instructor.'));
+}
+function setSync(ok,msg){const el=document.getElementById('syncMsg');el.textContent=msg;el.className='sync-msg '+(ok?'sync-ok':'sync-err');}
+function toggleTheme(){const r=document.documentElement,b=document.querySelector('.theme-btn');if(r.getAttribute('data-theme')==='dark'){r.removeAttribute('data-theme');b.textContent='🌙';}else{r.setAttribute('data-theme','dark');b.textContent='☀️';}}
+renderQuiz();
+</script>
+</body>
+</html>
