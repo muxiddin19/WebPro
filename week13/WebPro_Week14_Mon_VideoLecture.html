@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Integration with React · Week 14 Mon Video Lecture</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#0a0f1e;--surf:#111827;--surf2:#1f2937;--brd:#374151;--tx:#f1f5f9;--mu:#94a3b8;--ac:#34d399;--ac2:#10b981;--acl:#052e16}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:100;background:#060b14;border-bottom:2px solid var(--ac);display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+.badge{background:var(--ac);color:#0a0f1e;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;padding:4px 12px;border-radius:6px}
+.hdr-label{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.hdr-title{font-size:14px;font-weight:600;color:var(--tx)}
+#counter{font-family:'Space Grotesk',sans-serif;font-size:14px;color:var(--mu)}
+.progress-wrap{position:fixed;bottom:72px;left:0;right:0;height:3px;background:var(--surf2)}
+#progress-bar{height:3px;background:var(--ac);transition:width .3s}
+nav{position:fixed;bottom:0;left:0;right:0;background:#060b14;border-top:1px solid var(--brd);display:flex;justify-content:center;gap:12px;padding:14px}
+.btn{background:var(--surf2);border:1px solid var(--brd);color:var(--tx);padding:8px 24px;border-radius:8px;cursor:pointer;font-size:14px;font-family:'Inter',sans-serif}
+.btn:hover{background:var(--brd)}.btn.primary{background:var(--ac);color:#0a0f1e;border-color:var(--ac);font-weight:600}
+#slides{flex:1;padding-bottom:120px}
+.slide{display:none;min-height:calc(100vh - 160px);padding:3rem 2rem;max-width:860px;margin:0 auto;animation:fadeIn .25s ease}
+.slide.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-family:'Space Grotesk',sans-serif;font-size:2.6rem;font-weight:700;color:var(--ac);line-height:1.2;margin-bottom:.6rem}
+h2{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:var(--ac);margin-bottom:1.2rem;padding-bottom:.5rem;border-bottom:2px solid var(--acl)}
+h3{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:600;color:var(--ac2);margin:1.2rem 0 .6rem}
+p{color:var(--mu);line-height:1.75;margin-bottom:1rem}
+ul,ol{padding-left:1.4rem;color:var(--mu);line-height:1.9;margin-bottom:1rem}
+li strong{color:var(--tx)}
+pre{background:var(--surf2);border:1px solid var(--brd);border-radius:10px;padding:1.4rem;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#e2e8f0;line-height:1.65;margin:1rem 0}
+code{font-family:'JetBrains Mono',monospace;font-size:.82rem;background:var(--surf2);padding:1px 6px;border-radius:4px;color:var(--ac)}
+.subtitle{font-size:1.2rem;color:var(--mu);margin-top:.4rem}.instructor{margin-top:1.2rem;font-size:.95rem;color:var(--mu)}
+.agenda-list{list-style:none;padding:0;counter-reset:agenda}
+.agenda-list li{counter-increment:agenda;padding:.7rem 1rem .7rem 3.5rem;position:relative;background:var(--surf);border:1px solid var(--brd);border-radius:8px;margin-bottom:.6rem;color:var(--tx)}
+.agenda-list li::before{content:counter(agenda);position:absolute;left:.9rem;top:.65rem;background:var(--ac);color:#0a0f1e;font-weight:700;font-size:.85rem;width:1.6rem;height:1.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.card{background:var(--surf);border:1px solid var(--brd);border-radius:10px;padding:1.4rem;margin-bottom:1rem}
+.card-title{font-weight:600;color:var(--ac);margin-bottom:.5rem;font-family:'Space Grotesk',sans-serif}
+.tip{background:var(--acl);border-left:3px solid var(--ac);border-radius:0 8px 8px 0;padding:.8rem 1rem;margin:1rem 0;color:var(--tx);font-size:.93rem}
+.practice-box{background:#0d1f0d;border:2px dashed #22c55e;border-radius:10px;padding:1.4rem;margin:1rem 0}
+.practice-box h3{color:#4ade80;margin-top:0}
+.key-point{display:flex;align-items:flex-start;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--brd)}
+.key-point:last-child{border-bottom:none}
+.kp-num{background:var(--ac);color:#0a0f1e;font-weight:700;font-size:.8rem;min-width:1.6rem;height:1.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;flex-shrink:0;margin-top:.1rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+@media(max-width:600px){.two-col{grid-template-columns:1fr}h1{font-size:1.8rem}h2{font-size:1.4rem}}
+.comment{color:#6b7280}.kw{color:#f97316}.fn{color:#a78bfa}.str{color:#34d399}.num{color:#fb923c}.tag{color:#f87171}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="badge">APIs</span>
+    <div>
+      <div class="hdr-label">Web Programming K0126_002 · Week 14 Monday</div>
+      <div class="hdr-title">API Integration with React</div>
+    </div>
+  </div>
+  <span id="counter">1 / 15</span>
+</header>
+<div id="slides">
+
+<div class="slide active" id="slide-1">
+  <div style="display:flex;flex-direction:column;justify-content:center;min-height:60vh;text-align:center">
+    <div style="font-size:4rem;margin-bottom:1rem">🌐</div>
+    <h1>API Integration<br>with React</h1>
+    <p class="subtitle">Connecting your app to real data from servers</p>
+    <p class="instructor">Web Programming K0126_002 · Week 14 Monday<br>Dr. Mukhiddin Toshpulatov · Gachon University</p>
+    <div class="tip" style="max-width:500px;margin:2rem auto 0">Use <strong>← →</strong> arrow keys or the buttons below to navigate.</div>
+  </div>
+</div>
+
+<div class="slide" id="slide-2">
+  <h2>📋 Today's Agenda</h2>
+  <ol class="agenda-list">
+    <li>What is an API and REST?</li>
+    <li>Fetch API recap</li>
+    <li>The loading/error state pattern in React</li>
+    <li>GET requests with useEffect</li>
+    <li>POST, PUT, DELETE from React</li>
+    <li>CORS — why it happens and how to handle it</li>
+    <li>AbortController for cleanup</li>
+    <li>Environment variables for API keys</li>
+    <li>Practice challenge</li>
+  </ol>
+</div>
+
+<div class="slide" id="slide-3">
+  <h2>🌍 What is a REST API?</h2>
+  <p>An API (Application Programming Interface) is a contract between your frontend and a server. REST (Representational State Transfer) is the most common style for web APIs.</p>
+  <div class="card">
+    <div class="card-title">REST HTTP verbs</div>
+    <table style="width:100%;border-collapse:collapse;font-size:.88rem">
+      <tr style="background:var(--surf2)"><th style="padding:.5rem .8rem;text-align:left;border:1px solid var(--brd);color:var(--ac)">Verb</th><th style="padding:.5rem .8rem;text-align:left;border:1px solid var(--brd);color:var(--ac)">Use</th><th style="padding:.5rem .8rem;text-align:left;border:1px solid var(--brd);color:var(--ac)">Example</th></tr>
+      <tr><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--tx)">GET</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">Fetch data</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">GET /api/courses</td></tr>
+      <tr><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--tx)">POST</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">Create new</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">POST /api/courses</td></tr>
+      <tr><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--tx)">PUT</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">Replace existing</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">PUT /api/courses/1</td></tr>
+      <tr><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--tx)">PATCH</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">Partial update</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">PATCH /api/courses/1</td></tr>
+      <tr><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--tx)">DELETE</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">Remove</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">DELETE /api/courses/1</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="slide" id="slide-4">
+  <h2>🔄 The Loading/Error/Data Pattern</h2>
+  <p>Every data-fetching component needs three pieces of state: the data, a loading flag, and an error message.</p>
+  <pre><span class="kw">function</span> <span class="fn">CourseList</span>() {
+  <span class="kw">const</span> [courses, setCourses] = useState([]);
+  <span class="kw">const</span> [loading, setLoading] = useState(<span class="kw">true</span>);
+  <span class="kw">const</span> [error, setError]     = useState(<span class="kw">null</span>);
+
+  useEffect(() =&gt; {
+    fetch(<span class="str">'/api/courses'</span>)
+      .then(r =&gt; { <span class="kw">if</span> (!r.ok) <span class="kw">throw new</span> Error(r.status); <span class="kw">return</span> r.json(); })
+      .then(data  =&gt; { setCourses(data); setLoading(<span class="kw">false</span>); })
+      .catch(err  =&gt; { setError(err.message); setLoading(<span class="kw">false</span>); });
+  }, []);
+
+  <span class="kw">if</span> (loading) <span class="kw">return</span> &lt;<span class="tag">div</span> className=<span class="str">"spinner"</span>&gt;⏳ 로딩 중...&lt;/<span class="tag">div</span>&gt;;
+  <span class="kw">if</span> (error)   <span class="kw">return</span> &lt;<span class="tag">div</span> className=<span class="str">"error"</span>&gt;❌ 오류: {error}&lt;/<span class="tag">div</span>&gt;;
+  <span class="kw">return</span> (
+    &lt;<span class="tag">ul</span>&gt;
+      {courses.map(c =&gt; &lt;<span class="tag">li</span> key={c.id}&gt;{c.title}&lt;/<span class="tag">li</span>&gt;)}
+    &lt;/<span class="tag">ul</span>&gt;
+  );
+}</pre>
+</div>
+
+<div class="slide" id="slide-5">
+  <h2>📡 GET with async/await</h2>
+  <pre><span class="kw">function</span> <span class="fn">StudentProfile</span>({ studentId }) {
+  <span class="kw">const</span> [student, setStudent] = useState(<span class="kw">null</span>);
+  <span class="kw">const</span> [loading, setLoading] = useState(<span class="kw">true</span>);
+  <span class="kw">const</span> [error, setError]     = useState(<span class="kw">null</span>);
+
+  useEffect(() =&gt; {
+    <span class="kw">const</span> controller = <span class="kw">new</span> AbortController();
+
+    <span class="kw">async function</span> <span class="fn">load</span>() {
+      <span class="kw">try</span> {
+        setLoading(<span class="kw">true</span>); setError(<span class="kw">null</span>);
+        <span class="kw">const</span> res  = <span class="kw">await</span> fetch(
+          <span class="str">`/api/students/${studentId}`</span>,
+          { signal: controller.signal }
+        );
+        <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> Error(<span class="str">`HTTP ${res.status}`</span>);
+        <span class="kw">const</span> data = <span class="kw">await</span> res.json();
+        setStudent(data);
+      } <span class="kw">catch</span> (err) {
+        <span class="kw">if</span> (err.name !== <span class="str">'AbortError'</span>) setError(err.message);
+      } <span class="kw">finally</span> {
+        setLoading(<span class="kw">false</span>);
+      }
+    }
+    load();
+    <span class="kw">return</span> () =&gt; controller.abort();
+  }, [studentId]);
+  <span class="comment">// ... render</span>
+}</pre>
+</div>
+
+<div class="slide" id="slide-6">
+  <h2>📤 POST — Creating Data</h2>
+  <pre><span class="kw">function</span> <span class="fn">CreateCourseForm</span>() {
+  <span class="kw">const</span> [form, setForm]   = useState({ title: <span class="str">''</span>, credits: <span class="num">3</span> });
+  <span class="kw">const</span> [status, setStatus] = useState(<span class="kw">null</span>);
+
+  <span class="kw">const</span> <span class="fn">handleSubmit</span> = <span class="kw">async</span> (e) =&gt; {
+    e.preventDefault();
+    setStatus(<span class="str">'saving'</span>);
+    <span class="kw">try</span> {
+      <span class="kw">const</span> res = <span class="kw">await</span> fetch(<span class="str">'/api/courses'</span>, {
+        method: <span class="str">'POST'</span>,
+        headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> },
+        body: JSON.stringify(form),
+      });
+      <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> Error(<span class="str">'저장 실패'</span>);
+      <span class="kw">const</span> created = <span class="kw">await</span> res.json();
+      setStatus(<span class="str">'saved'</span>);
+      console.log(<span class="str">'Created:'</span>, created);
+    } <span class="kw">catch</span> (err) {
+      setStatus(<span class="str">'error: '</span> + err.message);
+    }
+  };
+
+  <span class="kw">return</span> (
+    &lt;<span class="tag">form</span> onSubmit={handleSubmit}&gt;
+      &lt;<span class="tag">input</span> value={form.title} onChange={e =&gt;
+        setForm(p=&gt;({...p, title: e.target.value}))} /&gt;
+      &lt;<span class="tag">button</span> disabled={status==='saving'}&gt;
+        {status==='saving' ? '저장 중...' : '강좌 추가'}
+      &lt;/<span class="tag">button</span>&gt;
+    &lt;/<span class="tag">form</span>&gt;
+  );
+}</pre>
+</div>
+
+<div class="slide" id="slide-7">
+  <h2>✏️ PUT &amp; DELETE — Update &amp; Remove</h2>
+  <pre><span class="comment">// UPDATE — PUT /api/courses/:id</span>
+<span class="kw">const</span> <span class="fn">updateCourse</span> = <span class="kw">async</span> (id, updates) =&gt; {
+  <span class="kw">const</span> res = <span class="kw">await</span> fetch(<span class="str">`/api/courses/${id}`</span>, {
+    method: <span class="str">'PUT'</span>,
+    headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> },
+    body: JSON.stringify(updates),
+  });
+  <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> Error(<span class="str">'Update failed'</span>);
+  <span class="kw">return</span> res.json(); <span class="comment">// returns updated course</span>
+};
+
+<span class="comment">// DELETE — DELETE /api/courses/:id</span>
+<span class="kw">const</span> <span class="fn">deleteCourse</span> = <span class="kw">async</span> (id) =&gt; {
+  <span class="kw">const</span> res = <span class="kw">await</span> fetch(<span class="str">`/api/courses/${id}`</span>, {
+    method: <span class="str">'DELETE'</span>,
+  });
+  <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> Error(<span class="str">'Delete failed'</span>);
+  <span class="comment">// Update local state to remove deleted item</span>
+  setCourses(prev =&gt; prev.filter(c =&gt; c.id !== id));
+};
+
+<span class="comment">// PARTIAL UPDATE — PATCH /api/courses/:id</span>
+<span class="kw">const</span> <span class="fn">patchCourse</span> = <span class="kw">async</span> (id, field, value) =&gt; {
+  <span class="kw">const</span> res = <span class="kw">await</span> fetch(<span class="str">`/api/courses/${id}`</span>, {
+    method: <span class="str">'PATCH'</span>,
+    headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> },
+    body: JSON.stringify({ [field]: value }),
+  });
+  <span class="kw">return</span> res.json();
+};</pre>
+</div>
+
+<div class="slide" id="slide-8">
+  <h2>🛡️ CORS — Cross-Origin Resource Sharing</h2>
+  <p>CORS errors happen when your React app (e.g., <code>localhost:5173</code>) requests a server on a different origin (<code>api.example.com</code>).</p>
+  <div class="card" style="border-color:#ef4444">
+    <div class="card-title" style="color:#f87171">The error you'll see</div>
+    <pre style="font-size:.78rem;color:#fca5a5">Access to fetch at 'https://api.example.com/data' from origin
+'http://localhost:5173' has been blocked by CORS policy.</pre>
+  </div>
+  <div class="card">
+    <div class="card-title">Solutions</div>
+    <ol style="font-size:.88rem;line-height:2">
+      <li><strong>Server-side fix (best)</strong>: The API adds <code>Access-Control-Allow-Origin: *</code> header</li>
+      <li><strong>Vite dev proxy</strong>: Configure <code>vite.config.js</code> to proxy API calls</li>
+      <li><strong>CORS proxy</strong> (dev only): prepend <code>https://corsproxy.io/?</code> to the URL</li>
+    </ol>
+  </div>
+  <pre><span class="comment">// vite.config.js — proxy for development</span>
+server: {
+  proxy: {
+    <span class="str">'/api'</span>: { target: <span class="str">'http://localhost:3000'</span>, changeOrigin: <span class="kw">true</span> }
+  }
+}</pre>
+</div>
+
+<div class="slide" id="slide-9">
+  <h2>🔑 Environment Variables</h2>
+  <p>Never hardcode API keys in your code. Use environment variables instead.</p>
+  <pre><span class="comment"># .env (in project root — add to .gitignore!)</span>
+VITE_API_URL=https://api.example.com
+VITE_WEATHER_KEY=abc123secretkey</pre>
+  <pre><span class="comment">// In your React component</span>
+<span class="kw">const</span> API_URL = import.meta.env.VITE_API_URL;
+<span class="kw">const</span> API_KEY = import.meta.env.VITE_WEATHER_KEY;
+
+<span class="kw">const</span> res = <span class="kw">await</span> fetch(
+  <span class="str">`${API_URL}/weather?city=Seoul&key=${API_KEY}`</span>
+);</pre>
+  <div class="card">
+    <div class="card-title">Rules for environment variables in Vite</div>
+    <ul>
+      <li>Must start with <code>VITE_</code> to be exposed to the browser</li>
+      <li>Read with <code>import.meta.env.VITE_NAME</code></li>
+      <li>Add <code>.env</code> to <code>.gitignore</code> — never commit secrets!</li>
+      <li>Use <code>.env.example</code> as documentation for other developers</li>
+    </ul>
+  </div>
+</div>
+
+<div class="slide" id="slide-10">
+  <h2>🌤️ Real Example — Weather App</h2>
+  <pre style="font-size:.75rem"><span class="kw">const</span> API_KEY = import.meta.env.VITE_WEATHER_KEY;
+
+<span class="kw">function</span> <span class="fn">WeatherCard</span>({ city }) {
+  <span class="kw">const</span> [weather, setWeather] = useState(<span class="kw">null</span>);
+  <span class="kw">const</span> [loading, setLoading] = useState(<span class="kw">true</span>);
+  <span class="kw">const</span> [error, setError]     = useState(<span class="kw">null</span>);
+
+  useEffect(() =&gt; {
+    <span class="kw">const</span> ctrl = <span class="kw">new</span> AbortController();
+    <span class="kw">async function</span> <span class="fn">fetchWeather</span>() {
+      <span class="kw">try</span> {
+        setLoading(<span class="kw">true</span>); setError(<span class="kw">null</span>);
+        <span class="kw">const</span> url = <span class="str">`https://api.openweathermap.org/data/2.5/weather`</span>
+                  + <span class="str">`?q=${city}&appid=${API_KEY}&units=metric&lang=kr`</span>;
+        <span class="kw">const</span> res  = <span class="kw">await</span> fetch(url, { signal: ctrl.signal });
+        <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> Error(<span class="str">'City not found'</span>);
+        <span class="kw">const</span> data = <span class="kw">await</span> res.json();
+        setWeather(data);
+      } <span class="kw">catch</span> (e) {
+        <span class="kw">if</span> (e.name !== <span class="str">'AbortError'</span>) setError(e.message);
+      } <span class="kw">finally</span> { setLoading(<span class="kw">false</span>); }
+    }
+    fetchWeather();
+    <span class="kw">return</span> () =&gt; ctrl.abort();
+  }, [city]);
+
+  <span class="kw">if</span> (loading) <span class="kw">return</span> &lt;<span class="tag">p</span>&gt;⏳ 날씨 불러오는 중...&lt;/<span class="tag">p</span>&gt;;
+  <span class="kw">if</span> (error)   <span class="kw">return</span> &lt;<span class="tag">p</span>&gt;❌ {error}&lt;/<span class="tag">p</span>&gt;;
+  <span class="kw">return</span> (
+    &lt;<span class="tag">div</span>&gt;
+      &lt;<span class="tag">h2</span>&gt;{weather.name}&lt;/<span class="tag">h2</span>&gt;
+      &lt;<span class="tag">p</span>&gt;🌡 {Math.round(weather.main.temp)}°C — {weather.weather[<span class="num">0</span>].description}&lt;/<span class="tag">p</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+  );
+}</pre>
+</div>
+
+<div class="slide" id="slide-11">
+  <h2>🏗️ Custom useApi Hook</h2>
+  <p>Extract the loading/error/data pattern into a reusable custom hook.</p>
+  <pre><span class="comment">// hooks/useApi.js</span>
+<span class="kw">export function</span> <span class="fn">useApi</span>(url) {
+  <span class="kw">const</span> [data, setData]       = useState(<span class="kw">null</span>);
+  <span class="kw">const</span> [loading, setLoading] = useState(<span class="kw">true</span>);
+  <span class="kw">const</span> [error, setError]     = useState(<span class="kw">null</span>);
+
+  useEffect(() =&gt; {
+    <span class="kw">const</span> ctrl = <span class="kw">new</span> AbortController();
+    setLoading(<span class="kw">true</span>); setError(<span class="kw">null</span>);
+    fetch(url, { signal: ctrl.signal })
+      .then(r =&gt; { <span class="kw">if</span> (!r.ok) <span class="kw">throw new</span> Error(r.status); <span class="kw">return</span> r.json(); })
+      .then(d =&gt; { setData(d); setLoading(<span class="kw">false</span>); })
+      .catch(e =&gt; { <span class="kw">if</span> (e.name !== <span class="str">'AbortError'</span>) { setError(e.message); setLoading(<span class="kw">false</span>); }});
+    <span class="kw">return</span> () =&gt; ctrl.abort();
+  }, [url]);
+
+  <span class="kw">return</span> { data, loading, error };
+}
+
+<span class="comment">// Usage — 3 lines instead of 20!</span>
+<span class="kw">function</span> <span class="fn">CourseList</span>() {
+  <span class="kw">const</span> { data: courses, loading, error } = useApi(<span class="str">'/api/courses'</span>);
+  <span class="kw">if</span> (loading) <span class="kw">return</span> &lt;<span class="tag">p</span>&gt;로딩...&lt;/<span class="tag">p</span>&gt;;
+  <span class="kw">if</span> (error)   <span class="kw">return</span> &lt;<span class="tag">p</span>&gt;오류: {error}&lt;/<span class="tag">p</span>&gt;;
+  <span class="kw">return</span> &lt;<span class="tag">ul</span>&gt;{courses.map(c =&gt; &lt;<span class="tag">li</span> key={c.id}&gt;{c.title}&lt;/<span class="tag">li</span>&gt;)}&lt;/<span class="tag">ul</span>&gt;;
+}</pre>
+</div>
+
+<div class="slide" id="slide-12">
+  <h2>⚡ Optimistic Updates</h2>
+  <pre><span class="kw">function</span> <span class="fn">TodoList</span>() {
+  <span class="kw">const</span> [todos, setTodos] = useState([]);
+
+  <span class="kw">const</span> <span class="fn">toggleDone</span> = <span class="kw">async</span> (id) =&gt; {
+    <span class="comment">// 1. Update UI immediately (optimistic)</span>
+    setTodos(prev =&gt; prev.map(t =&gt;
+      t.id === id ? { ...t, done: !t.done } : t
+    ));
+
+    <span class="kw">try</span> {
+      <span class="comment">// 2. Send to server</span>
+      <span class="kw">const</span> todo = todos.find(t =&gt; t.id === id);
+      <span class="kw">await</span> fetch(<span class="str">`/api/todos/${id}`</span>, {
+        method: <span class="str">'PATCH'</span>,
+        headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> },
+        body: JSON.stringify({ done: !todo.done }),
+      });
+    } <span class="kw">catch</span> (err) {
+      <span class="comment">// 3. Revert on failure</span>
+      setTodos(prev =&gt; prev.map(t =&gt;
+        t.id === id ? { ...t, done: !t.done } : t <span class="comment">// toggle back</span>
+      ));
+      alert(<span class="str">'저장 실패: '</span> + err.message);
+    }
+  };
+}</pre>
+  <div class="tip">Optimistic updates make apps feel instant. They revert if the server request fails.</div>
+</div>
+
+<div class="slide" id="slide-13">
+  <h2>💻 Practice Challenge</h2>
+  <div class="practice-box">
+    <h3>🎯 GitHub Repository Explorer</h3>
+    <p>Build a React app that:</p>
+    <ol style="color:#86efac;padding-left:1.4rem;line-height:2">
+      <li>Has a text input for a GitHub username</li>
+      <li>Fetches <code>https://api.github.com/users/{'{username}'}/repos?per_page=10&sort=updated</code></li>
+      <li>Shows a loading spinner while fetching</li>
+      <li>Displays repo cards: name, description, stars (⭐), language, last updated</li>
+      <li>Shows an error message for invalid usernames (404)</li>
+      <li>Allows clicking a repo card to open it on GitHub (<code>html_url</code>)</li>
+    </ol>
+    <p style="color:#86efac;font-size:.9rem">Bonus: Add a "language filter" dropdown to show only repos in a specific language.</p>
+  </div>
+</div>
+
+<div class="slide" id="slide-14">
+  <h2>📊 HTTP Status Codes to Know</h2>
+  <div class="card">
+    <div class="card-title">Common codes in React API work</div>
+    <table style="width:100%;border-collapse:collapse;font-size:.85rem">
+      <tr><th style="padding:.4rem .8rem;text-align:left;border:1px solid var(--brd);color:var(--ac)">Code</th><th style="padding:.4rem .8rem;text-align:left;border:1px solid var(--brd);color:var(--ac)">Meaning</th><th style="padding:.4rem .8rem;text-align:left;border:1px solid var(--brd);color:var(--ac)">What to show user</th></tr>
+      <tr><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:#34d399">200</td><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:var(--mu)">OK — success</td><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:var(--mu)">Show the data</td></tr>
+      <tr><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:#34d399">201</td><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:var(--mu)">Created</td><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:var(--mu)">Success message</td></tr>
+      <tr><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:#fbbf24">400</td><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:var(--mu)">Bad Request</td><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:var(--mu)">Input error message</td></tr>
+      <tr><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:#fbbf24">401</td><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:var(--mu)">Unauthorized</td><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:var(--mu)">Redirect to login</td></tr>
+      <tr><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:#f87171">404</td><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:var(--mu)">Not Found</td><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:var(--mu)">"Not found" message</td></tr>
+      <tr><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:#f87171">500</td><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:var(--mu)">Server Error</td><td style="padding:.4rem .8rem;border:1px solid var(--brd);color:var(--mu)">"Try again later"</td></tr>
+    </table>
+  </div>
+  <div class="tip"><code>fetch()</code> does NOT throw on 4xx/5xx — always check <code>response.ok</code> or <code>response.status</code>!</div>
+</div>
+
+<div class="slide" id="slide-15">
+  <h2>✅ Summary — Key Takeaways</h2>
+  <div class="key-point"><span class="kp-num">1</span><div><strong>REST verbs</strong>: GET=read, POST=create, PUT=replace, PATCH=update, DELETE=remove.</div></div>
+  <div class="key-point"><span class="kp-num">2</span><div><strong>Three-state pattern</strong>: every API call needs <code>loading</code>, <code>error</code>, and <code>data</code> state.</div></div>
+  <div class="key-point"><span class="kp-num">3</span><div><code>fetch()</code> never throws on 4xx/5xx — always check <code>response.ok</code> manually.</div></div>
+  <div class="key-point"><span class="kp-num">4</span><div><strong>AbortController</strong>: cancel in-flight requests in useEffect's cleanup function.</div></div>
+  <div class="key-point"><span class="kp-num">5</span><div><strong>CORS</strong>: a browser security feature. Fix server-side or use a Vite proxy in development.</div></div>
+  <div class="key-point"><span class="kp-num">6</span><div><strong>Env variables</strong>: prefix with <code>VITE_</code>, read with <code>import.meta.env</code>, never commit secrets.</div></div>
+  <div class="key-point"><span class="kp-num">7</span><div><strong>Custom hooks</strong>: extract repeated fetch logic into <code>useApi(url)</code> for clean components.</div></div>
+  <div class="tip" style="margin-top:1.4rem"><strong>Next class (Week 14 Fri):</strong> Introduction to Node.js — building the server side of APIs!</div>
+</div>
+
+</div>
+<div class="progress-wrap"><div id="progress-bar" style="width:6.67%"></div></div>
+<nav>
+  <button class="btn" id="prev-btn" onclick="navigate(-1)">← Previous</button>
+  <button class="btn primary" id="next-btn" onclick="navigate(1)">Next →</button>
+</nav>
+<script>
+let current=1;const total=15;
+function show(n){if(n<1||n>total)return;document.getElementById('slide-'+current).classList.remove('active');current=n;document.getElementById('slide-'+current).classList.add('active');document.getElementById('counter').textContent=current+' / '+total;document.getElementById('progress-bar').style.width=(current/total*100)+'%';document.getElementById('prev-btn').disabled=current===1;document.getElementById('next-btn').textContent=current===total?'✓ Done':'Next →';window.scrollTo(0,0);}
+function navigate(dir){show(current+dir);}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown')navigate(1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')navigate(-1);});show(1);
+</script>
+</body>
+</html>

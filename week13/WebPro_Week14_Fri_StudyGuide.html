@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to Node.js — Week 14 Friday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f4ff;--surf:#fff;--surf2:#e8eefa;--brd:#c8d4f0;--tx:#1a2340;--mu:#5a6a8a;--ac:#22c55e;--acl:#dcfce7;--ac2:#15803d;--warn:#d97706;--warnl:#fef3c7;--er:#dc2626;--erl:#fee2e2;--node:#68a063}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#060d16;--surf:#0d1b2a;--surf2:#122236;--brd:#1e3256;--tx:#dbeafe;--mu:#6080b0;--ac:#4ade80;--acl:#052e16;--ac2:#86efac;--warn:#fbbf24;--warnl:#1a1000;--er:#f87171;--erl:#450a0a}}
+:root[data-theme=dark]{--bg:#060d16;--surf:#0d1b2a;--surf2:#122236;--brd:#1e3256;--tx:#dbeafe;--mu:#6080b0;--ac:#4ade80;--acl:#052e16;--ac2:#86efac;--warn:#fbbf24;--warnl:#1a1000;--er:#f87171;--erl:#450a0a}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.75}
+a{color:var(--ac)}code{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--surf2);padding:1px 5px;border-radius:3px;color:var(--ac2)}
+#site-header{position:sticky;top:0;z-index:100;background:var(--surf);border-bottom:2px solid var(--node);display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:12px}
+.hdr-left{display:flex;align-items:center;gap:14px}
+.node-badge{background:var(--node);color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;padding:4px 10px;border-radius:6px}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-course{font-size:11px;color:var(--mu);font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+.hdr-title{font-size:15px;font-weight:700;color:var(--tx);font-family:'Space Grotesk',sans-serif}
+.theme-btn{background:var(--surf2);border:1px solid var(--brd);color:var(--tx);padding:5px 14px;border-radius:20px;cursor:pointer;font-size:13px}
+.container{max-width:860px;margin:0 auto;padding:32px 16px 60px}
+.toc{background:var(--surf);border:1px solid var(--brd);border-radius:12px;padding:20px 24px;margin-bottom:32px}
+.toc h2{font-family:'Space Grotesk',sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:12px}
+.toc ol{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.toc a{font-size:14px;color:var(--ac)}
+h1{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;margin-bottom:8px}
+.subtitle{color:var(--mu);font-size:15px;margin-bottom:32px}
+h2{font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;margin:40px 0 14px}
+h3{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;margin:22px 0 10px;color:var(--ac2)}
+p{margin-bottom:14px}ul,ol{padding-left:22px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px}li{font-size:15px}
+.objectives{background:var(--acl);border-left:4px solid var(--ac);border-radius:0 10px 10px 0;padding:18px 22px;margin-bottom:32px}
+.objectives h2{margin-top:0;color:var(--ac2);font-size:16px}
+.code-block{background:var(--surf);border:1px solid var(--brd);border-radius:10px;overflow:hidden;margin:16px 0}
+.code-block .cb-header{background:var(--surf2);padding:8px 16px;font-size:12px;font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-size:13px;line-height:1.65;font-family:'JetBrains Mono',monospace}
+.kw{color:#7c3aed}.fn{color:#0891b2}.str{color:#16a34a}.cm{color:var(--mu);font-style:italic}.num{color:#d97706}
+.callout{border-radius:10px;padding:14px 18px;margin:18px 0;display:flex;gap:12px;align-items:flex-start}
+.callout.tip{background:var(--acl);border-left:4px solid var(--ac)}
+.callout.warn{background:var(--warnl);border-left:4px solid var(--warn)}
+.callout.info{background:var(--surf2);border-left:4px solid var(--mu)}
+.callout .icon{font-size:18px;line-height:1.3}.callout p{margin:0;font-size:14px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:600px){.compare{grid-template-columns:1fr}}
+.compare-box{background:var(--surf);border:1px solid var(--brd);border-radius:10px;overflow:hidden}
+.compare-box .cb-header{background:var(--surf2);padding:8px 14px;font-size:12px;font-weight:600;color:var(--mu);text-transform:uppercase}
+.compare-box pre{padding:12px 14px;font-size:12px;line-height:1.6;font-family:'JetBrains Mono',monospace;overflow-x:auto}
+.exercise{background:var(--surf);border:1px solid var(--brd);border-radius:12px;padding:20px 24px;margin:16px 0}
+.exercise h4{font-family:'Space Grotesk',sans-serif;font-size:14px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.exercise h3{margin-top:0;font-size:15px;color:var(--tx)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--ac);font-size:14px;font-weight:600;user-select:none;padding:6px 0}
+details[open] summary{margin-bottom:8px}
+.answer{background:var(--surf2);border-radius:8px;padding:14px 18px;font-size:14px;line-height:1.65}
+.cheatsheet{background:var(--surf);border:2px solid var(--node);border-radius:14px;padding:24px;margin-top:40px}
+.cheatsheet h2{margin-top:0;color:var(--node)}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
+.cs-card{background:var(--surf2);border-radius:8px;padding:14px 16px}
+.cs-card h4{font-family:'Space Grotesk',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);margin-bottom:8px}
+.cs-card code{display:block;margin:3px 0;font-size:12px}
+</style>
+</head>
+<body>
+<header id="site-header">
+  <div class="hdr-left">
+    <span class="node-badge">⬡ Node</span>
+    <div class="hdr-info">
+      <span class="hdr-course">Web Programming · K0126_002 · Week 14 Friday</span>
+      <span class="hdr-title">Introduction to Node.js</span>
+    </div>
+  </div>
+  <button class="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
+</header>
+
+<div class="container">
+  <h1>Introduction to Node.js</h1>
+  <p class="subtitle">Run JavaScript on the server — understand Node's runtime model, the module system, built-in modules, and npm.</p>
+
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#objectives">Learning Objectives</a></li>
+      <li><a href="#what-is-node">What is Node.js?</a></li>
+      <li><a href="#event-loop">The Event Loop</a></li>
+      <li><a href="#modules">Module Systems (CJS &amp; ESM)</a></li>
+      <li><a href="#built-in">Built-in Modules</a></li>
+      <li><a href="#npm">npm &amp; package.json</a></li>
+      <li><a href="#exercises">Practice Exercises</a></li>
+      <li><a href="#cheatsheet">Cheat Sheet</a></li>
+    </ol>
+  </nav>
+
+  <section id="objectives">
+    <div class="objectives">
+      <h2>🎯 Learning Objectives</h2>
+      <ul>
+        <li>Explain how Node.js differs from browser JavaScript</li>
+        <li>Describe the event loop and non-blocking I/O</li>
+        <li>Use CommonJS (<code>require</code>/<code>module.exports</code>) and ES Modules (<code>import</code>/<code>export</code>)</li>
+        <li>Use built-in modules: <code>fs</code>, <code>path</code>, <code>http</code>, <code>os</code></li>
+        <li>Initialize a project with npm and manage dependencies</li>
+        <li>Understand synchronous vs. asynchronous file operations</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="what-is-node">
+    <h2>1. What is Node.js?</h2>
+    <p>Node.js is a JavaScript <strong>runtime</strong> built on Chrome's V8 engine. It lets you run JavaScript outside the browser — on your computer, a server, or in the cloud.</p>
+
+    <div class="compare">
+      <div class="compare-box">
+        <div class="cb-header">Browser JavaScript</div>
+        <pre>✅ DOM / window / document
+✅ fetch(), localStorage
+✅ alert(), prompt()
+❌ File system access
+❌ Network sockets
+❌ Child processes</pre>
+      </div>
+      <div class="compare-box">
+        <div class="cb-header">Node.js</div>
+        <pre>✅ File system (fs)
+✅ Network (http, net)
+✅ Child processes
+❌ window / DOM
+❌ localStorage
+❌ Browser APIs</pre>
+      </div>
+    </div>
+    <div class="callout tip"><span class="icon">💡</span><p>Both environments understand the same JavaScript language — but their <em>global objects and built-in APIs</em> differ. Code written for one doesn't automatically work in the other.</p></div>
+  </section>
+
+  <section id="event-loop">
+    <h2>2. The Event Loop</h2>
+    <p>Node.js is <strong>single-threaded</strong> but handles thousands of concurrent requests efficiently through <strong>non-blocking I/O</strong>. Instead of waiting for a file or network operation to finish, Node hands the work to the OS and continues executing other code. When the OS signals completion, Node's event loop processes the callback.</p>
+    <div class="code-block">
+      <div class="cb-header"><span>Blocking vs. Non-Blocking</span></div>
+      <pre><span class="kw">const</span> fs = <span class="fn">require</span>(<span class="str">'fs'</span>)
+
+<span class="cm">// BLOCKING — pauses the entire process until done</span>
+<span class="kw">const</span> data = fs.<span class="fn">readFileSync</span>(<span class="str">'data.txt'</span>, <span class="str">'utf8'</span>)
+console.<span class="fn">log</span>(data)
+console.<span class="fn">log</span>(<span class="str">'This runs after the file is read'</span>)
+
+<span class="cm">// NON-BLOCKING — registers callback, continues immediately</span>
+fs.<span class="fn">readFile</span>(<span class="str">'data.txt'</span>, <span class="str">'utf8'</span>, (err, data) =&gt; {
+  <span class="kw">if</span> (err) <span class="kw">throw</span> err
+  console.<span class="fn">log</span>(data)
+})
+console.<span class="fn">log</span>(<span class="str">'This runs BEFORE the file is read!'</span>)</pre>
+    </div>
+    <div class="callout warn"><span class="icon">⚠️</span><p>Avoid <code>Sync</code> methods (like <code>readFileSync</code>) in production server code — they block the entire event loop, preventing Node from handling other requests.</p></div>
+  </section>
+
+  <section id="modules">
+    <h2>3. Module Systems</h2>
+
+    <h3>CommonJS (CJS) — the Node.js default</h3>
+    <div class="code-block">
+      <div class="cb-header"><span>math.js — exporting</span></div>
+      <pre><span class="cm">// Export individual values</span>
+<span class="kw">function</span> <span class="fn">add</span>(a, b) { <span class="kw">return</span> a + b }
+<span class="kw">function</span> <span class="fn">multiply</span>(a, b) { <span class="kw">return</span> a * b }
+
+module.exports = { add, multiply }
+
+<span class="cm">// Or export a single value:</span>
+module.exports = <span class="kw">function</span> <span class="fn">greet</span>(name) { <span class="kw">return</span> <span class="str">`Hello, ${name}!`</span> }</pre>
+    </div>
+    <div class="code-block">
+      <div class="cb-header"><span>index.js — importing</span></div>
+      <pre><span class="kw">const</span> { add, multiply } = <span class="fn">require</span>(<span class="str">'./math'</span>)  <span class="cm">// local file</span>
+<span class="kw">const</span> fs               = <span class="fn">require</span>(<span class="str">'fs'</span>)        <span class="cm">// built-in module</span>
+<span class="kw">const</span> express          = <span class="fn">require</span>(<span class="str">'express'</span>)  <span class="cm">// npm package</span>
+
+console.<span class="fn">log</span>(<span class="fn">add</span>(<span class="num">2</span>, <span class="num">3</span>))  <span class="cm">// 5</span></pre>
+    </div>
+
+    <h3>ES Modules (ESM) — modern standard</h3>
+    <p>To use ESM in Node, either use <code>.mjs</code> extension or add <code>"type": "module"</code> in <code>package.json</code>.</p>
+    <div class="code-block">
+      <div class="cb-header"><span>math.mjs — ESM export</span></div>
+      <pre><span class="kw">export function</span> <span class="fn">add</span>(a, b) { <span class="kw">return</span> a + b }
+<span class="kw">export default function</span> <span class="fn">greet</span>(name) { <span class="kw">return</span> <span class="str">`Hi ${name}`</span> }</pre>
+    </div>
+    <div class="code-block">
+      <div class="cb-header"><span>index.mjs — ESM import</span></div>
+      <pre><span class="kw">import</span> greet, { add } <span class="kw">from</span> <span class="str">'./math.mjs'</span>
+<span class="kw">import</span> { readFile } <span class="kw">from</span> <span class="str">'node:fs/promises'</span>  <span class="cm">// built-in ESM</span></pre>
+    </div>
+  </section>
+
+  <section id="built-in">
+    <h2>4. Built-in Modules</h2>
+
+    <h3>fs — File System</h3>
+    <div class="code-block">
+      <div class="cb-header"><span>Reading and writing files (async)</span></div>
+      <pre><span class="kw">const</span> fs = <span class="fn">require</span>(<span class="str">'fs/promises'</span>)  <span class="cm">// Promise-based fs</span>
+
+<span class="kw">async function</span> <span class="fn">main</span>() {
+  <span class="kw">const</span> content = <span class="kw">await</span> fs.<span class="fn">readFile</span>(<span class="str">'notes.txt'</span>, <span class="str">'utf8'</span>)
+  console.<span class="fn">log</span>(content)
+
+  <span class="kw">await</span> fs.<span class="fn">writeFile</span>(<span class="str">'output.txt'</span>, <span class="str">'Hello from Node!'</span>)
+  <span class="kw">await</span> fs.<span class="fn">appendFile</span>(<span class="str">'output.txt'</span>, <span class="str">'\nAppended line'</span>)
+
+  <span class="kw">const</span> files = <span class="kw">await</span> fs.<span class="fn">readdir</span>(<span class="str">'.'</span>)
+  console.<span class="fn">log</span>(files)  <span class="cm">// array of filenames</span>
+}
+<span class="fn">main</span>()</pre>
+    </div>
+
+    <h3>path — File Path Utilities</h3>
+    <div class="code-block">
+      <div class="cb-header"><span>path module</span></div>
+      <pre><span class="kw">const</span> path = <span class="fn">require</span>(<span class="str">'path'</span>)
+
+path.<span class="fn">join</span>(<span class="str">'/users'</span>, <span class="str">'john'</span>, <span class="str">'file.txt'</span>)
+<span class="cm">// → '/users/john/file.txt'  (OS-safe separator)</span>
+
+path.<span class="fn">resolve</span>(<span class="str">'.'</span>, <span class="str">'src'</span>, <span class="str">'index.js'</span>)
+<span class="cm">// → absolute path from CWD</span>
+
+path.<span class="fn">extname</span>(<span class="str">'photo.jpg'</span>)   <span class="cm">// '.jpg'</span>
+path.<span class="fn">basename</span>(<span class="str">'/x/y/z.txt'</span>)  <span class="cm">// 'z.txt'</span>
+path.<span class="fn">dirname</span>(<span class="str">'/x/y/z.txt'</span>)   <span class="cm">// '/x/y'</span>
+
+<span class="cm">// Always use path.join() instead of string concatenation</span>
+<span class="cm">// Avoids Windows/Unix separator issues</span></pre>
+    </div>
+
+    <h3>http — Simple HTTP Server</h3>
+    <div class="code-block">
+      <div class="cb-header"><span>Minimal HTTP server (without Express)</span></div>
+      <pre><span class="kw">const</span> http = <span class="fn">require</span>(<span class="str">'http'</span>)
+
+<span class="kw">const</span> server = http.<span class="fn">createServer</span>((req, res) =&gt; {
+  res.<span class="fn">writeHead</span>(<span class="num">200</span>, { <span class="str">'Content-Type'</span>: <span class="str">'text/plain'</span> })
+  res.<span class="fn">end</span>(<span class="str">`Hello from Node! Path: ${req.url}`</span>)
+})
+
+server.<span class="fn">listen</span>(<span class="num">3000</span>, () =&gt; {
+  console.<span class="fn">log</span>(<span class="str">'Server running at http://localhost:3000'</span>)
+})</pre>
+    </div>
+  </section>
+
+  <section id="npm">
+    <h2>5. npm &amp; package.json</h2>
+    <p>npm (Node Package Manager) is Node's built-in tool for managing third-party libraries.</p>
+    <div class="code-block">
+      <div class="cb-header"><span>Common npm commands</span></div>
+      <pre><span class="cm"># Create a new project (generates package.json)</span>
+npm init -y
+
+<span class="cm"># Install a package (adds to dependencies)</span>
+npm install express
+
+<span class="cm"># Install a dev-only package</span>
+npm install --save-dev nodemon
+
+<span class="cm"># Run a script from package.json</span>
+npm run start
+npm run dev
+
+<span class="cm"># Install ALL dependencies (after cloning a repo)</span>
+npm install</pre>
+    </div>
+    <div class="code-block">
+      <div class="cb-header"><span>package.json anatomy</span></div>
+      <pre>{
+  <span class="str">"name"</span>: <span class="str">"my-app"</span>,
+  <span class="str">"version"</span>: <span class="str">"1.0.0"</span>,
+  <span class="str">"scripts"</span>: {
+    <span class="str">"start"</span>: <span class="str">"node index.js"</span>,
+    <span class="str">"dev"</span>:   <span class="str">"nodemon index.js"</span>   <span class="cm">// auto-restart on save</span>
+  },
+  <span class="str">"dependencies"</span>: {
+    <span class="str">"express"</span>: <span class="str">"^4.18.2"</span>         <span class="cm">// production dependency</span>
+  },
+  <span class="str">"devDependencies"</span>: {
+    <span class="str">"nodemon"</span>: <span class="str">"^3.0.1"</span>          <span class="cm">// only needed during development</span>
+  }
+}</pre>
+    </div>
+    <div class="callout tip"><span class="icon">💡</span><p>Always add <code>node_modules/</code> to <code>.gitignore</code>. Teammates run <code>npm install</code> to recreate it from <code>package.json</code>. Never commit <code>node_modules</code> — it can contain thousands of files.</p></div>
+  </section>
+
+  <section id="exercises">
+    <h2>Practice Exercises</h2>
+
+    <div class="exercise">
+      <h4>Exercise 1</h4>
+      <h3>What is the main difference between <code>readFileSync</code> and <code>readFile</code>?</h3>
+      <details><summary>Show answer</summary>
+        <div class="answer">
+          <strong>readFileSync</strong> is synchronous — it blocks the Node.js process until the file is completely read. All other code waits.<br><br>
+          <strong>readFile</strong> (or <code>fs/promises</code> <code>readFile</code> with await) is asynchronous — it starts the read operation and immediately returns control to the event loop. Node can handle other requests while waiting for the file. Use async methods in servers to avoid blocking.
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <h4>Exercise 2</h4>
+      <h3>What is the difference between <code>module.exports</code> and <code>exports</code> in CommonJS?</h3>
+      <details><summary>Show answer</summary>
+        <div class="answer">
+          <code>exports</code> is a reference to <code>module.exports</code>. You can add properties to <code>exports</code>:<br>
+          <code>exports.add = (a,b) => a+b</code> — works fine.<br><br>
+          But if you reassign <code>exports</code> directly (<code>exports = function(){}</code>) it breaks the reference and nothing gets exported. When exporting a single value, always use <code>module.exports = ...</code> directly.
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <h4>Exercise 3</h4>
+      <h3>Write a Node.js script that reads all files in the current directory and prints their names and sizes.</h3>
+      <details><summary>Show answer</summary>
+        <div class="answer">
+          <pre style="background:transparent;padding:0;font-size:13px"><code>const fs   = require('fs/promises')
+const path = require('path')
+
+async function listFiles() {
+  const files = await fs.readdir('.')
+  for (const file of files) {
+    const stat = await fs.stat(path.join('.', file))
+    if (stat.isFile()) {
+      console.log(`${file}: ${stat.size} bytes`)
+    }
+  }
+}
+listFiles()</code></pre>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <h4>Exercise 4</h4>
+      <h3>Why should <code>node_modules</code> be added to <code>.gitignore</code>?</h3>
+      <details><summary>Show answer</summary>
+        <div class="answer">
+          <code>node_modules</code> can contain hundreds of thousands of files and many megabytes of data. It is completely reproducible by running <code>npm install</code> from <code>package.json</code>. Committing it would make the repository huge, slow to clone, and potentially include platform-specific binary files that differ between operating systems.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="cheatsheet">
+    <div class="cheatsheet">
+      <h2>⬡ Node.js Cheat Sheet</h2>
+      <div class="cs-grid">
+        <div class="cs-card">
+          <h4>CJS — Import</h4>
+          <code>const x = require('./file')</code>
+          <code>const { a, b } = require('./mod')</code>
+        </div>
+        <div class="cs-card">
+          <h4>CJS — Export</h4>
+          <code>module.exports = { fn1, fn2 }</code>
+          <code>module.exports = singleFn</code>
+        </div>
+        <div class="cs-card">
+          <h4>ESM — Import/Export</h4>
+          <code>export function fn() {}</code>
+          <code>export default fn</code>
+          <code>import fn, { x } from './mod.mjs'</code>
+        </div>
+        <div class="cs-card">
+          <h4>fs/promises</h4>
+          <code>await fs.readFile(p, 'utf8')</code>
+          <code>await fs.writeFile(p, data)</code>
+          <code>await fs.readdir('.')</code>
+        </div>
+        <div class="cs-card">
+          <h4>path</h4>
+          <code>path.join(__dirname, 'file.txt')</code>
+          <code>path.extname('img.png') // '.png'</code>
+          <code>path.basename('/a/b.js') // 'b.js'</code>
+        </div>
+        <div class="cs-card">
+          <h4>npm</h4>
+          <code>npm init -y</code>
+          <code>npm install express</code>
+          <code>npm install -D nodemon</code>
+          <code>npm run dev</code>
+        </div>
+        <div class="cs-card">
+          <h4>HTTP server</h4>
+          <code>const s = http.createServer((req,res)=>{})</code>
+          <code>s.listen(3000)</code>
+        </div>
+        <div class="cs-card">
+          <h4>Async vs Sync</h4>
+          <code>readFileSync() — blocks (avoid in servers)</code>
+          <code>readFile() / await — non-blocking ✅</code>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+function toggleTheme(){const r=document.documentElement,b=document.querySelector('.theme-btn');if(r.getAttribute('data-theme')==='dark'){r.removeAttribute('data-theme');b.textContent='🌙 Dark';}else{r.setAttribute('data-theme','dark');b.textContent='☀️ Light';}}
+</script>
+</body>
+</html>

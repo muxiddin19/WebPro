@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Integration with React — Week 14 Monday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f4ff;--surf:#fff;--surf2:#e8eefa;--brd:#c8d4f0;--tx:#1a2340;--mu:#5a6a8a;--ac:#0ea5e9;--acl:#e0f2fe;--ac2:#0369a1;--ok:#16a34a;--okl:#dcfce7;--er:#dc2626;--erl:#fee2e2;--warn:#d97706;--warnl:#fef3c7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#060d16;--surf:#0d1b2a;--surf2:#122236;--brd:#1e3256;--tx:#dbeafe;--mu:#6080b0;--ac:#38bdf8;--acl:#082f49;--ac2:#7dd3fc;--ok:#4ade80;--okl:#052e16;--er:#f87171;--erl:#450a0a;--warn:#fbbf24;--warnl:#1a1000}}
+:root[data-theme=dark]{--bg:#060d16;--surf:#0d1b2a;--surf2:#122236;--brd:#1e3256;--tx:#dbeafe;--mu:#6080b0;--ac:#38bdf8;--acl:#082f49;--ac2:#7dd3fc;--ok:#4ade80;--okl:#052e16;--er:#f87171;--erl:#450a0a;--warn:#fbbf24;--warnl:#1a1000}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.75}
+a{color:var(--ac)}code{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--surf2);padding:1px 5px;border-radius:3px;color:var(--ac2)}
+#site-header{position:sticky;top:0;z-index:100;background:var(--surf);border-bottom:2px solid var(--ac);display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:12px}
+.hdr-left{display:flex;align-items:center;gap:14px}
+.api-badge{background:var(--ac);color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;padding:4px 10px;border-radius:6px}
+.hdr-info{display:flex;flex-direction:column;gap:1px}
+.hdr-course{font-size:11px;color:var(--mu);font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+.hdr-title{font-size:15px;font-weight:700;color:var(--tx);font-family:'Space Grotesk',sans-serif}
+.theme-btn{background:var(--surf2);border:1px solid var(--brd);color:var(--tx);padding:5px 14px;border-radius:20px;cursor:pointer;font-size:13px}
+.container{max-width:860px;margin:0 auto;padding:32px 16px 60px}
+.toc{background:var(--surf);border:1px solid var(--brd);border-radius:12px;padding:20px 24px;margin-bottom:32px}
+.toc h2{font-family:'Space Grotesk',sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:12px}
+.toc ol{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.toc a{font-size:14px;color:var(--ac)}
+h1{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;margin-bottom:8px}
+.subtitle{color:var(--mu);font-size:15px;margin-bottom:32px}
+h2{font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;margin:40px 0 14px}
+h3{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;margin:22px 0 10px;color:var(--ac2)}
+p{margin-bottom:14px}ul,ol{padding-left:22px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px}li{font-size:15px}
+.objectives{background:var(--acl);border-left:4px solid var(--ac);border-radius:0 10px 10px 0;padding:18px 22px;margin-bottom:32px}
+.objectives h2{margin-top:0;color:var(--ac);font-size:16px}
+.code-block{background:var(--surf);border:1px solid var(--brd);border-radius:10px;overflow:hidden;margin:16px 0}
+.code-block .cb-header{background:var(--surf2);padding:8px 16px;font-size:12px;font-family:'Space Grotesk',sans-serif;font-weight:600;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.code-block pre{padding:18px 20px;overflow-x:auto;font-size:13px;line-height:1.65;font-family:'JetBrains Mono',monospace}
+.kw{color:#7c3aed}.fn{color:#0891b2}.str{color:#16a34a}.cm{color:var(--mu);font-style:italic}.tag{color:#e11d48}.attr{color:#d97706}.num{color:#d97706}
+.callout{border-radius:10px;padding:14px 18px;margin:18px 0;display:flex;gap:12px;align-items:flex-start}
+.callout.tip{background:var(--okl);border-left:4px solid var(--ok)}
+.callout.warn{background:var(--warnl);border-left:4px solid var(--warn)}
+.callout.info{background:var(--acl);border-left:4px solid var(--ac)}
+.callout.danger{background:var(--erl);border-left:4px solid var(--er)}
+.callout .icon{font-size:18px;line-height:1.3}.callout p{margin:0;font-size:14px}
+.state-diagram{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.state-box{background:var(--surf2);border:1px solid var(--brd);border-radius:8px;padding:12px 14px;text-align:center}
+.state-box h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin-bottom:6px}
+.state-box .value{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ac2)}
+.exercise{background:var(--surf);border:1px solid var(--brd);border-radius:12px;padding:20px 24px;margin:16px 0}
+.exercise h4{font-family:'Space Grotesk',sans-serif;font-size:14px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.exercise h3{margin-top:0;font-size:15px;color:var(--tx)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--ac);font-size:14px;font-weight:600;user-select:none;padding:6px 0}
+details[open] summary{margin-bottom:8px}
+.answer{background:var(--surf2);border-radius:8px;padding:14px 18px;font-size:14px;line-height:1.65}
+.cheatsheet{background:var(--surf);border:2px solid var(--ac);border-radius:14px;padding:24px;margin-top:40px}
+.cheatsheet h2{margin-top:0;color:var(--ac)}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
+.cs-card{background:var(--surf2);border-radius:8px;padding:14px 16px}
+.cs-card h4{font-family:'Space Grotesk',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);margin-bottom:8px}
+.cs-card code{display:block;margin:3px 0;font-size:12px}
+</style>
+</head>
+<body>
+<header id="site-header">
+  <div class="hdr-left">
+    <span class="api-badge">🌐 API</span>
+    <div class="hdr-info">
+      <span class="hdr-course">Web Programming · K0126_002 · Week 14 Monday</span>
+      <span class="hdr-title">API Integration with React</span>
+    </div>
+  </div>
+  <button class="theme-btn" onclick="toggleTheme()">🌙 Dark</button>
+</header>
+
+<div class="container">
+  <h1>API Integration with React</h1>
+  <p class="subtitle">Fetch real data from REST APIs inside React components using useEffect, handle loading/error states, and manage async operations safely.</p>
+
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#objectives">Learning Objectives</a></li>
+      <li><a href="#pattern">The Loading / Error / Data Pattern</a></li>
+      <li><a href="#useeffect-fetch">Fetching in useEffect</a></li>
+      <li><a href="#cleanup">Cleanup with AbortController</a></li>
+      <li><a href="#post-data">Sending Data (POST / PUT / DELETE)</a></li>
+      <li><a href="#cors">CORS Basics</a></li>
+      <li><a href="#exercises">Practice Exercises</a></li>
+      <li><a href="#cheatsheet">Cheat Sheet</a></li>
+    </ol>
+  </nav>
+
+  <section id="objectives">
+    <div class="objectives">
+      <h2>🎯 Learning Objectives</h2>
+      <ul>
+        <li>Implement the loading / error / data state pattern for async operations</li>
+        <li>Fetch API data inside <code>useEffect</code> correctly</li>
+        <li>Use <code>AbortController</code> to cancel stale requests on unmount</li>
+        <li>Send POST, PUT, and DELETE requests with the Fetch API</li>
+        <li>Understand CORS and why it matters</li>
+        <li>Store API keys safely using environment variables</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="pattern">
+    <h2>1. The Loading / Error / Data Pattern</h2>
+    <p>Every async fetch has three possible states. Always model all three:</p>
+    <div class="state-diagram">
+      <div class="state-box"><h4>Loading</h4><div class="value">isLoading: true</div></div>
+      <div class="state-box"><h4>Error</h4><div class="value">error: "message"</div></div>
+      <div class="state-box"><h4>Data</h4><div class="value">data: [...]</div></div>
+    </div>
+    <div class="code-block">
+      <div class="cb-header"><span>Template — 3-state async component</span></div>
+      <pre><span class="kw">import</span> { useState, useEffect } <span class="kw">from</span> <span class="str">'react'</span>
+
+<span class="kw">function</span> <span class="fn">UserList</span>() {
+  <span class="kw">const</span> [users, setUsers]       = <span class="fn">useState</span>([])
+  <span class="kw">const</span> [isLoading, setLoading] = <span class="fn">useState</span>(<span class="kw">true</span>)
+  <span class="kw">const</span> [error, setError]       = <span class="fn">useState</span>(<span class="kw">null</span>)
+
+  useEffect(() =&gt; {
+    <span class="fn">fetch</span>(<span class="str">'https://jsonplaceholder.typicode.com/users'</span>)
+      .then(res =&gt; {
+        <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> <span class="fn">Error</span>(<span class="str">`HTTP error: ${res.status}`</span>)
+        <span class="kw">return</span> res.<span class="fn">json</span>()
+      })
+      .then(data =&gt; { setUsers(data); setLoading(<span class="kw">false</span>) })
+      .catch(err  =&gt; { setError(err.message); setLoading(<span class="kw">false</span>) })
+  }, [])  <span class="cm">// empty array = run once on mount</span>
+
+  <span class="kw">if</span> (isLoading) <span class="kw">return</span> &lt;<span class="tag">p</span>&gt;Loading...&lt;/<span class="tag">p</span>&gt;
+  <span class="kw">if</span> (error)     <span class="kw">return</span> &lt;<span class="tag">p</span>&gt;Error: {error}&lt;/<span class="tag">p</span>&gt;
+  <span class="kw">return</span> &lt;<span class="tag">ul</span>&gt;{users.map(u =&gt; &lt;<span class="tag">li</span> <span class="attr">key</span>={u.id}&gt;{u.name}&lt;/<span class="tag">li</span>&gt;)}&lt;/<span class="tag">ul</span>&gt;
+}</pre>
+    </div>
+    <div class="callout tip"><span class="icon">💡</span><p>Always check <code>res.ok</code> — a 404 or 500 response does NOT throw by itself. You must throw manually to trigger the <code>.catch()</code>.</p></div>
+  </section>
+
+  <section id="useeffect-fetch">
+    <h2>2. Fetching in useEffect</h2>
+    <p>The <code>useEffect</code> dependency array controls <em>when</em> the fetch runs:</p>
+    <div class="code-block">
+      <div class="cb-header"><span>Dependency array examples</span></div>
+      <pre><span class="cm">// Run once on mount (component loads)</span>
+useEffect(() =&gt; { fetch(...) }, [])
+
+<span class="cm">// Run every time 'userId' changes</span>
+useEffect(() =&gt; { fetch(<span class="str">`/api/users/${userId}`</span>) }, [userId])
+
+<span class="cm">// WRONG — no dependency array: runs on EVERY render!</span>
+useEffect(() =&gt; { fetch(...) })</pre>
+    </div>
+
+    <h3>async/await style inside useEffect</h3>
+    <p>You cannot make the effect callback itself <code>async</code> (effects must return a cleanup function or nothing, not a Promise). Define an inner async function instead:</p>
+    <div class="code-block">
+      <div class="cb-header"><span>async/await inside useEffect</span></div>
+      <pre>useEffect(() =&gt; {
+  <span class="kw">const</span> <span class="fn">loadPosts</span> = <span class="kw">async</span> () =&gt; {
+    <span class="kw">try</span> {
+      setLoading(<span class="kw">true</span>)
+      <span class="kw">const</span> res  = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/api/posts'</span>)
+      <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> <span class="fn">Error</span>(<span class="str">'Failed to load'</span>)
+      <span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>()
+      setPosts(data)
+    } <span class="kw">catch</span> (e) {
+      setError(e.message)
+    } <span class="kw">finally</span> {
+      setLoading(<span class="kw">false</span>)
+    }
+  }
+  <span class="fn">loadPosts</span>()
+}, [])</pre>
+    </div>
+  </section>
+
+  <section id="cleanup">
+    <h2>3. Cleanup with AbortController</h2>
+    <p>If the user navigates away before a fetch completes, the component unmounts. Setting state on an unmounted component causes warnings and potential bugs. <code>AbortController</code> lets you cancel in-flight requests:</p>
+    <div class="code-block">
+      <div class="cb-header"><span>AbortController cleanup pattern</span></div>
+      <pre>useEffect(() =&gt; {
+  <span class="kw">const</span> controller = <span class="kw">new</span> <span class="fn">AbortController</span>()
+
+  <span class="kw">const</span> <span class="fn">load</span> = <span class="kw">async</span> () =&gt; {
+    <span class="kw">try</span> {
+      <span class="kw">const</span> res  = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/api/data'</span>, { signal: controller.signal })
+      <span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>()
+      setData(data)
+    } <span class="kw">catch</span> (e) {
+      <span class="kw">if</span> (e.name === <span class="str">'AbortError'</span>) <span class="kw">return</span>  <span class="cm">// intentional cancel — ignore</span>
+      setError(e.message)
+    }
+  }
+
+  <span class="fn">load</span>()
+
+  <span class="kw">return</span> () =&gt; controller.<span class="fn">abort</span>()  <span class="cm">// cleanup: cancel fetch on unmount</span>
+}, [])</pre>
+    </div>
+    <div class="callout info"><span class="icon">ℹ️</span><p>The function returned from <code>useEffect</code> is the cleanup function. React calls it when the component unmounts or before re-running the effect. Abort errors are normal here — always check for them separately.</p></div>
+  </section>
+
+  <section id="post-data">
+    <h2>4. Sending Data (POST / PUT / DELETE)</h2>
+    <div class="code-block">
+      <div class="cb-header"><span>POST — create a new resource</span></div>
+      <pre><span class="kw">const</span> <span class="fn">createPost</span> = <span class="kw">async</span> (title, body) =&gt; {
+  <span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'https://jsonplaceholder.typicode.com/posts'</span>, {
+    method:  <span class="str">'POST'</span>,
+    headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> },
+    body:    JSON.<span class="fn">stringify</span>({ title, body, userId: <span class="num">1</span> })
+  })
+  <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> <span class="fn">Error</span>(<span class="str">'Create failed'</span>)
+  <span class="kw">return</span> res.<span class="fn">json</span>()  <span class="cm">// returns the new object with generated id</span>
+}
+
+<span class="cm">// PUT — replace a resource</span>
+<span class="kw">const</span> <span class="fn">updatePost</span> = <span class="kw">async</span> (id, data) =&gt; {
+  <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`/api/posts/${id}`</span>, {
+    method: <span class="str">'PUT'</span>,
+    headers: { <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span> },
+    body:   JSON.<span class="fn">stringify</span>(data)
+  })
+}
+
+<span class="cm">// DELETE — remove a resource</span>
+<span class="kw">const</span> <span class="fn">deletePost</span> = <span class="kw">async</span> (id) =&gt; {
+  <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`/api/posts/${id}`</span>, { method: <span class="str">'DELETE'</span> })
+}</pre>
+    </div>
+    <div class="callout warn"><span class="icon">⚠️</span><p>Always set <code>Content-Type: application/json</code> when sending JSON. Without this header, many servers reject the body or parse it incorrectly.</p></div>
+  </section>
+
+  <section id="cors">
+    <h2>5. CORS Basics</h2>
+    <p><strong>CORS (Cross-Origin Resource Sharing)</strong> is a browser security feature that blocks JavaScript from reading responses from a different origin (domain/port/protocol) unless the server explicitly allows it.</p>
+    <ul>
+      <li>Your React app on <code>localhost:5173</code> fetching from <code>api.example.com</code> → CORS applies</li>
+      <li>The server must respond with <code>Access-Control-Allow-Origin: *</code> (or your domain)</li>
+      <li>CORS is enforced by the <strong>browser</strong>, not Node.js or cURL — server-to-server calls are never blocked by CORS</li>
+    </ul>
+    <div class="callout danger"><span class="icon">🚫</span><p>If you get a CORS error, it's the <strong>server</strong> that needs to be fixed (add the header), not your React code. You can proxy API calls through your Vite dev server to bypass CORS in development.</p></div>
+
+    <h3>Environment variables for API keys</h3>
+    <div class="code-block">
+      <div class="cb-header"><span>.env (Vite project root — never commit this file!)</span></div>
+      <pre>VITE_API_KEY=abc123secretkey
+VITE_API_BASE_URL=https://api.example.com</pre>
+    </div>
+    <div class="code-block">
+      <div class="cb-header"><span>Reading env variables in React (Vite)</span></div>
+      <pre><span class="kw">const</span> apiKey  = import.meta.env.VITE_API_KEY
+<span class="kw">const</span> baseUrl = import.meta.env.VITE_API_BASE_URL
+
+<span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">`${baseUrl}/data?key=${apiKey}`</span>)</pre>
+    </div>
+    <div class="callout tip"><span class="icon">💡</span><p>Add <code>.env</code> to <code>.gitignore</code>. Commit a <code>.env.example</code> file with placeholder values so teammates know what variables to set.</p></div>
+  </section>
+
+  <section id="exercises">
+    <h2>Practice Exercises</h2>
+
+    <div class="exercise">
+      <h4>Exercise 1</h4>
+      <h3>Why can't you mark the useEffect callback itself as async?</h3>
+      <details><summary>Show answer</summary>
+        <div class="answer">An async function implicitly returns a Promise. React expects the effect callback to return either nothing (<code>undefined</code>) or a cleanup function. If React receives a Promise, it ignores it, which means your cleanup function never runs — causing memory leaks and potential "setState on unmounted component" warnings. The fix: define an inner async function and call it immediately inside the effect.</div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <h4>Exercise 2</h4>
+      <h3>Write a component that fetches post #1 from JSONPlaceholder when it mounts, and shows the title or an error message.</h3>
+      <details><summary>Show answer</summary>
+        <div class="answer">
+          <pre style="background:transparent;padding:0;font-size:13px"><code>function PostDetail() {
+  const [post, setPost]     = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError]   = useState(null)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const load = async () => {
+      try {
+        const res = await fetch(
+          'https://jsonplaceholder.typicode.com/posts/1',
+          { signal: controller.signal }
+        )
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        const data = await res.json()
+        setPost(data)
+      } catch (e) {
+        if (e.name !== 'AbortError') setError(e.message)
+      } finally {
+        setLoading(false)
+      }
+    }
+    load()
+    return () => controller.abort()
+  }, [])
+
+  if (loading) return &lt;p&gt;Loading...&lt;/p&gt;
+  if (error)   return &lt;p&gt;Error: {error}&lt;/p&gt;
+  return &lt;h2&gt;{post.title}&lt;/h2&gt;
+}</code></pre>
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <h4>Exercise 3</h4>
+      <h3>What is the difference between <code>JSON.parse(text)</code> and <code>response.json()</code>?</h3>
+      <details><summary>Show answer</summary>
+        <div class="answer">
+          <strong>response.json()</strong> is a Fetch API method that reads the response body stream and parses it as JSON. It returns a Promise.<br><br>
+          <strong>JSON.parse(text)</strong> is a synchronous method that parses a string you already have in memory.<br><br>
+          In a fetch workflow, use <code>await res.json()</code> (not <code>JSON.parse(await res.text())</code> — although that also works, it's verbose and unnecessary).
+        </div>
+      </details>
+    </div>
+
+    <div class="exercise">
+      <h4>Exercise 4</h4>
+      <h3>Your fetch succeeds (HTTP 200) but the data looks wrong. You add a console.log and see the response body. How would you check the status code and content-type programmatically?</h3>
+      <details><summary>Show answer</summary>
+        <div class="answer">
+          <pre style="background:transparent;padding:0;font-size:13px"><code>const res = await fetch('/api/data')
+console.log(res.status)                      // e.g. 200, 404, 500
+console.log(res.headers.get('content-type')) // e.g. "application/json"
+if (!res.ok) throw new Error(`HTTP error: ${res.status}`)
+const data = await res.json()</code></pre>
+          <code>res.ok</code> is <code>true</code> for status codes 200–299. Always check it before parsing.
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="cheatsheet">
+    <div class="cheatsheet">
+      <h2>🌐 API Integration Cheat Sheet</h2>
+      <div class="cs-grid">
+        <div class="cs-card">
+          <h4>3-State pattern</h4>
+          <code>const [data, setData] = useState([])</code>
+          <code>const [loading, setLoading] = useState(true)</code>
+          <code>const [error, setError] = useState(null)</code>
+        </div>
+        <div class="cs-card">
+          <h4>GET inside useEffect</h4>
+          <code>useEffect(() => { fetch('/api/x').then(r=>r.json()).then(setData) }, [])</code>
+        </div>
+        <div class="cs-card">
+          <h4>Check res.ok</h4>
+          <code>if (!res.ok) throw new Error(`${res.status}`)</code>
+        </div>
+        <div class="cs-card">
+          <h4>POST JSON</h4>
+          <code>fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(obj) })</code>
+        </div>
+        <div class="cs-card">
+          <h4>AbortController</h4>
+          <code>const ctrl = new AbortController()</code>
+          <code>fetch(url, { signal: ctrl.signal })</code>
+          <code>return () => ctrl.abort()</code>
+        </div>
+        <div class="cs-card">
+          <h4>Env variables (Vite)</h4>
+          <code>VITE_KEY=abc  (in .env)</code>
+          <code>import.meta.env.VITE_KEY</code>
+        </div>
+        <div class="cs-card">
+          <h4>REST verbs</h4>
+          <code>GET    — read</code>
+          <code>POST   — create</code>
+          <code>PUT    — replace</code>
+          <code>PATCH  — partial update</code>
+          <code>DELETE — remove</code>
+        </div>
+        <div class="cs-card">
+          <h4>CORS rule</h4>
+          <code>Server sets: Access-Control-Allow-Origin</code>
+          <code>Browser enforces it (not Node/curl)</code>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+function toggleTheme(){const r=document.documentElement,b=document.querySelector('.theme-btn');if(r.getAttribute('data-theme')==='dark'){r.removeAttribute('data-theme');b.textContent='🌙 Dark';}else{r.setAttribute('data-theme','dark');b.textContent='☀️ Light';}}
+</script>
+</body>
+</html>

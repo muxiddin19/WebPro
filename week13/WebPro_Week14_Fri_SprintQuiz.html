@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sprint Quiz — Node.js · Week 14 Fri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0f4ff;--surf:#fff;--surf2:#e8eefa;--brd:#c8d4f0;--tx:#1a2340;--mu:#5a6a8a;--ac:#22c55e;--acl:#dcfce7;--ok:#16a34a;--okl:#dcfce7;--er:#dc2626;--erl:#fee2e2;--node:#68a063}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#060d16;--surf:#0d1b2a;--surf2:#122236;--brd:#1e3256;--tx:#dbeafe;--mu:#6080b0;--ac:#4ade80;--acl:#052e16;--ok:#4ade80;--okl:#052e16;--er:#f87171;--erl:#450a0a}}
+:root[data-theme=dark]{--bg:#060d16;--surf:#0d1b2a;--surf2:#122236;--brd:#1e3256;--tx:#dbeafe;--mu:#6080b0;--ac:#4ade80;--acl:#052e16;--ok:#4ade80;--okl:#052e16;--er:#f87171;--erl:#450a0a}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6}
+.header{background:var(--surf);border-bottom:2px solid var(--node);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.badge{background:var(--node);color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;padding:4px 10px;border-radius:6px;font-size:15px}
+.hdr-info{margin-left:14px;flex:1}
+.hdr-info h1{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700}
+.hdr-info p{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em}
+.theme-btn{background:var(--surf2);border:1px solid var(--brd);color:var(--tx);padding:5px 12px;border-radius:16px;cursor:pointer;font-size:12px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+.info-box{background:var(--surf);border:1px solid var(--brd);border-radius:12px;padding:20px 24px;margin-bottom:24px}
+.info-box h2{font-family:'Space Grotesk',sans-serif;font-size:16px;margin-bottom:12px;color:var(--node)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.fields{grid-template-columns:1fr}}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mu)}
+.fields input{padding:9px 12px;border:1px solid var(--brd);border-radius:8px;background:var(--surf2);color:var(--tx);font-size:15px}
+.fields input:focus{outline:2px solid var(--node)}
+.q-card{background:var(--surf);border:1px solid var(--brd);border-radius:12px;padding:20px 22px;margin-bottom:16px}
+.q-num{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);margin-bottom:6px}
+.q-text{font-size:15px;font-weight:600;margin-bottom:14px;line-height:1.5}
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:10px;cursor:pointer;padding:9px 12px;border-radius:8px;border:1px solid var(--brd);transition:background .15s}
+.opt:hover{background:var(--surf2)}.opt input[type=radio]{margin-top:3px;accent-color:var(--node);flex-shrink:0}
+.opt-label{font-size:14px;line-height:1.5}
+.opt.correct{background:var(--okl);border-color:var(--ok)}.opt.wrong{background:var(--erl);border-color:var(--er)}.opt.reveal-correct{background:var(--okl);border-color:var(--ok)}
+.explanation{font-size:13px;color:var(--mu);margin-top:10px;padding:10px 14px;background:var(--surf2);border-radius:8px;border-left:3px solid var(--node);display:none}
+.explanation.show{display:block}
+.submit-row{text-align:center;margin:28px 0 16px}
+.submit-btn{background:var(--node);color:#fff;border:none;padding:13px 36px;border-radius:10px;font-size:16px;font-weight:700;font-family:'Space Grotesk',sans-serif;cursor:pointer}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed}
+.result-box{background:var(--surf);border:2px solid var(--node);border-radius:14px;padding:28px;text-align:center;display:none;margin-bottom:24px}
+.result-box.show{display:block}
+.score-big{font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:700;color:var(--node);line-height:1.1}
+.score-label{font-size:14px;color:var(--mu);margin-top:4px}
+.sync-msg{font-size:13px;margin-top:12px;padding:8px 14px;border-radius:8px}
+.sync-ok{background:var(--okl);color:var(--ok)}.sync-err{background:var(--erl);color:var(--er)}
+</style>
+</head>
+<body>
+<div class="header">
+  <span class="badge">⬡ Node</span>
+  <div class="hdr-info">
+    <h1>Sprint Quiz — Introduction to Node.js</h1>
+    <p>Web Programming K0126_002 · Week 14 · Friday · 12 Questions</p>
+  </div>
+  <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+</div>
+<div class="wrap">
+  <div class="info-box">
+    <h2>Student Information</h2>
+    <div class="fields">
+      <label>Gachon Student ID<input type="number" id="studentId" placeholder="e.g. 202312345"></label>
+      <label>Full Name<input type="text" id="studentName" placeholder="e.g. Choi Suyeon"></label>
+    </div>
+    <p style="font-size:12px;color:var(--mu);margin-top:8px">Enter your 10-digit Gachon student ID.</p>
+  </div>
+  <div id="quiz-container"></div>
+  <div class="submit-row"><button class="submit-btn" id="submitBtn" onclick="submitQuiz()">Submit Quiz</button></div>
+  <div class="result-box" id="resultBox">
+    <div class="score-big" id="scoreBig"></div>
+    <div class="score-label" id="scoreLabel"></div>
+    <div class="sync-msg" id="syncMsg"></div>
+  </div>
+</div>
+<script>
+const GAS_URL = 'YOUR_GAS_ENDPOINT_URL';
+const WEEK_NUM = 14, SESSION = 2;
+
+const QUESTIONS = [
+  {
+    q:"What is Node.js?",
+    opts:["A JavaScript framework for building UI components","A JavaScript runtime built on Chrome's V8 engine that runs JS outside the browser","A server-side language similar to PHP with its own syntax","A database management system"],
+    ans:1,
+    exp:"Node.js is a runtime environment, not a framework or language. It uses Google's V8 engine (the same one in Chrome) to execute JavaScript on the server."
+  },
+  {
+    q:"Which of the following is available in a browser but NOT in Node.js?",
+    opts:["JSON","setTimeout()","document.getElementById()","Array.map()"],
+    ans:2,
+    exp:"document is a browser DOM API — it doesn't exist in Node.js. JSON, setTimeout, and Array.map are part of the JavaScript language and available in both environments."
+  },
+  {
+    q:"Node.js is single-threaded but handles many requests efficiently. What mechanism enables this?",
+    opts:["Multi-core CPU usage via built-in threading","A queue-based event loop with non-blocking I/O","Shared memory between parallel Node processes","Garbage collection running in a separate thread"],
+    ans:1,
+    exp:"Node.js delegates I/O operations (file reads, network calls) to the OS and continues executing other code. When the OS signals completion, the event loop runs the callback — no threads needed."
+  },
+  {
+    q:"Which call BLOCKS the entire Node.js process until the file is read?",
+    opts:["fs.readFile('data.txt', callback)","await fs.promises.readFile('data.txt')","fs.readFileSync('data.txt')","fs.createReadStream('data.txt')"],
+    ans:2,
+    exp:"readFileSync is synchronous — it pauses execution until complete. The other options are all asynchronous and do not block the event loop."
+  },
+  {
+    q:"In CommonJS (the default Node.js module system), how do you export a function called greet?",
+    opts:["export function greet() {}","export default greet","module.exports = { greet }","exports default { greet }"],
+    ans:2,
+    exp:"CommonJS uses module.exports for exporting. ES module syntax (export / export default) requires .mjs files or \"type\":\"module\" in package.json."
+  },
+  {
+    q:"In CommonJS, how do you import a local file called utils.js?",
+    opts:["import { fn } from './utils.js'","const { fn } = require('./utils')","const { fn } = import('./utils')","using('./utils')"],
+    ans:1,
+    exp:"require() is the CommonJS import function. File extensions are optional for .js files. For built-in modules use require('fs'), for npm packages require('express')."
+  },
+  {
+    q:"What is the purpose of the path module's path.join() method?",
+    opts:[
+      "It downloads files from a URL path",
+      "It concatenates URL segments for fetch requests",
+      "It builds file system paths using the correct OS separator (/ or \\)",
+      "It resolves a relative URL to absolute"
+    ],
+    ans:2,
+    exp:"path.join() combines path segments with the correct separator for the current OS (/ on Unix, \\ on Windows), preventing bugs from string concatenation like '/users' + '/john'."
+  },
+  {
+    q:"What command initializes a new Node.js project and creates package.json with default settings?",
+    opts:["node create app","npm start","npm init -y","node init project"],
+    ans:2,
+    exp:"npm init -y generates a package.json with default values. Without -y, npm asks interactive questions. package.json tracks your project name, version, scripts, and dependencies."
+  },
+  {
+    q:"What is the difference between 'dependencies' and 'devDependencies' in package.json?",
+    opts:[
+      "There is no difference — they are aliases",
+      "dependencies are installed on the server; devDependencies only locally",
+      "dependencies are needed in production; devDependencies are only needed during development",
+      "devDependencies load faster than dependencies"
+    ],
+    ans:2,
+    exp:"dependencies (like express) are needed to run your app. devDependencies (like nodemon, eslint, jest) are only needed during development. npm install --save-dev adds to devDependencies."
+  },
+  {
+    q:"Why should the node_modules folder be added to .gitignore?",
+    opts:[
+      "It contains private keys that shouldn't be shared",
+      "It can be very large and is completely regenerated by running npm install",
+      "Git cannot track binary files like those in node_modules",
+      "node_modules contains the Node.js runtime itself"
+    ],
+    ans:1,
+    exp:"node_modules can hold thousands of files and hundreds of MB. Since package.json and package-lock.json record all dependencies, any teammate can run 'npm install' to recreate it exactly."
+  },
+  {
+    q:"Which built-in Node.js module provides utilities for working with file and directory paths?",
+    opts:["url","path","dir","filepath"],
+    ans:1,
+    exp:"The path module provides path.join(), path.resolve(), path.extname(), path.basename(), path.dirname(), and more."
+  },
+  {
+    q:"To use ES module syntax (import/export) in a Node.js .js file, what do you need to add to package.json?",
+    opts:[
+      "\"module\": true",
+      "\"type\": \"module\"",
+      "\"esm\": \"enabled\"",
+      "\"syntax\": \"esmodule\""
+    ],
+    ans:1,
+    exp:"Adding \"type\": \"module\" to package.json tells Node.js to treat all .js files as ES modules. Alternatively, use the .mjs extension for individual files."
+  }
+];
+
+function renderQuiz(){
+  const c=document.getElementById('quiz-container');
+  QUESTIONS.forEach((q,i)=>{
+    const card=document.createElement('div');card.className='q-card';card.id='q-'+i;
+    const opts=q.opts.map((o,j)=>`<label class="opt" id="opt-${i}-${j}"><input type="radio" name="q${i}" value="${j}"><span class="opt-label">${o}</span></label>`).join('');
+    card.innerHTML=`<div class="q-num">Question ${i+1} of ${QUESTIONS.length}</div><div class="q-text">${q.q}</div><div class="options">${opts}</div><div class="explanation" id="exp-${i}">${q.exp}</div>`;
+    c.appendChild(card);
+  });
+}
+
+function submitQuiz(){
+  const sid=document.getElementById('studentId').value.trim();
+  const name=document.getElementById('studentName').value.trim();
+  if(!sid||!name){alert('Please enter your Student ID and Name.');return;}
+  let correct=0;
+  QUESTIONS.forEach((q,i)=>{
+    const sel=document.querySelector(`input[name="q${i}"]:checked`);
+    const chosen=sel?parseInt(sel.value):-1;
+    q.opts.forEach((_,j)=>{const el=document.getElementById(`opt-${i}-${j}`);el.style.pointerEvents='none';if(j===q.ans)el.classList.add('reveal-correct');});
+    if(chosen===q.ans){correct++;if(sel)document.getElementById(`opt-${i}-${chosen}`).classList.add('correct');}
+    else{if(sel)document.getElementById(`opt-${i}-${chosen}`).classList.add('wrong');document.getElementById(`exp-${i}`).classList.add('show');}
+  });
+  document.getElementById('submitBtn').disabled=true;
+  const pct=Math.round(correct/QUESTIONS.length*100);
+  const score=Math.round(correct/QUESTIONS.length*1000)/100;
+  document.getElementById('scoreBig').textContent=`${correct}/${QUESTIONS.length}`;
+  document.getElementById('scoreLabel').textContent=`${pct}% · Quiz Score: ${score.toFixed(1)}/10`;
+  document.getElementById('resultBox').classList.add('show');
+  document.getElementById('resultBox').scrollIntoView({behavior:'smooth',block:'center'});
+  const payload={studentId:sid,studentName:name,weekNum:WEEK_NUM,session:SESSION,quizScore:score,pct,submittedAt:new Date().toISOString()};
+  if(!GAS_URL||GAS_URL==='YOUR_GAS_ENDPOINT_URL'){setSync(false,'Score not synced — GAS URL not configured.');return;}
+  fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    .then(r=>r.json()).then(()=>setSync(true,'Score synced to grade book!'))
+    .catch(()=>setSync(false,'Sync failed — show this screen to your instructor.'));
+}
+function setSync(ok,msg){const el=document.getElementById('syncMsg');el.textContent=msg;el.className='sync-msg '+(ok?'sync-ok':'sync-err');}
+function toggleTheme(){const r=document.documentElement,b=document.querySelector('.theme-btn');if(r.getAttribute('data-theme')==='dark'){r.removeAttribute('data-theme');b.textContent='🌙';}else{r.setAttribute('data-theme','dark');b.textContent='☀️';}}
+renderQuiz();
+</script>
+</body>
+</html>
