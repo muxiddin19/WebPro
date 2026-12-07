@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Express.js & REST APIs · Week 15 Mon Video Lecture</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#0a0f1e;--surf:#111827;--surf2:#1f2937;--brd:#374151;--tx:#f1f5f9;--mu:#94a3b8;--ac:#c4b5fd;--ac2:#a78bfa;--acl:#1e1b4b;--exp:#7c3aed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:100;background:#060b14;border-bottom:2px solid var(--exp);display:flex;align-items:center;justify-content:space-between;padding:10px 20px}
+.badge{background:var(--exp);color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;padding:4px 12px;border-radius:6px}
+.hdr-label{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
+.hdr-title{font-size:14px;font-weight:600;color:var(--tx)}
+#counter{font-family:'Space Grotesk',sans-serif;font-size:14px;color:var(--mu)}
+.progress-wrap{position:fixed;bottom:72px;left:0;right:0;height:3px;background:var(--surf2)}
+#progress-bar{height:3px;background:var(--exp);transition:width .3s}
+nav{position:fixed;bottom:0;left:0;right:0;background:#060b14;border-top:1px solid var(--brd);display:flex;justify-content:center;gap:12px;padding:14px}
+.btn{background:var(--surf2);border:1px solid var(--brd);color:var(--tx);padding:8px 24px;border-radius:8px;cursor:pointer;font-size:14px;font-family:'Inter',sans-serif}
+.btn:hover{background:var(--brd)}.btn.primary{background:var(--exp);color:#fff;border-color:var(--exp);font-weight:600}
+#slides{flex:1;padding-bottom:120px}
+.slide{display:none;min-height:calc(100vh - 160px);padding:3rem 2rem;max-width:860px;margin:0 auto;animation:fadeIn .25s ease}
+.slide.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-family:'Space Grotesk',sans-serif;font-size:2.6rem;font-weight:700;color:var(--ac2);line-height:1.2;margin-bottom:.6rem}
+h2{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;font-weight:700;color:var(--ac2);margin-bottom:1.2rem;padding-bottom:.5rem;border-bottom:2px solid var(--acl)}
+h3{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:600;color:var(--ac);margin:1.2rem 0 .6rem}
+p{color:var(--mu);line-height:1.75;margin-bottom:1rem}
+ul,ol{padding-left:1.4rem;color:var(--mu);line-height:1.9;margin-bottom:1rem}
+li strong{color:var(--tx)}
+pre{background:var(--surf2);border:1px solid var(--brd);border-radius:10px;padding:1.4rem;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:#e2e8f0;line-height:1.65;margin:1rem 0}
+code{font-family:'JetBrains Mono',monospace;font-size:.82rem;background:var(--surf2);padding:1px 6px;border-radius:4px;color:var(--ac)}
+.subtitle{font-size:1.2rem;color:var(--mu);margin-top:.4rem}.instructor{margin-top:1.2rem;font-size:.95rem;color:var(--mu)}
+.agenda-list{list-style:none;padding:0;counter-reset:agenda}
+.agenda-list li{counter-increment:agenda;padding:.7rem 1rem .7rem 3.5rem;position:relative;background:var(--surf);border:1px solid var(--brd);border-radius:8px;margin-bottom:.6rem;color:var(--tx)}
+.agenda-list li::before{content:counter(agenda);position:absolute;left:.9rem;top:.65rem;background:var(--exp);color:#fff;font-weight:700;font-size:.85rem;width:1.6rem;height:1.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.card{background:var(--surf);border:1px solid var(--brd);border-radius:10px;padding:1.4rem;margin-bottom:1rem}
+.card-title{font-weight:600;color:var(--ac2);margin-bottom:.5rem;font-family:'Space Grotesk',sans-serif}
+.tip{background:var(--acl);border-left:3px solid var(--exp);border-radius:0 8px 8px 0;padding:.8rem 1rem;margin:1rem 0;color:var(--tx);font-size:.93rem}
+.practice-box{background:#160d2a;border:2px dashed var(--exp);border-radius:10px;padding:1.4rem;margin:1rem 0}
+.practice-box h3{color:var(--ac2);margin-top:0}
+.key-point{display:flex;align-items:flex-start;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--brd)}
+.key-point:last-child{border-bottom:none}
+.kp-num{background:var(--exp);color:#fff;font-weight:700;font-size:.8rem;min-width:1.6rem;height:1.6rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;flex-shrink:0;margin-top:.1rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+@media(max-width:600px){.two-col{grid-template-columns:1fr}h1{font-size:1.8rem}h2{font-size:1.4rem}}
+.comment{color:#6b7280}.kw{color:#f97316}.fn{color:#a78bfa}.str{color:#34d399}.num{color:#fb923c}.tag{color:#f87171}.mth{color:#38bdf8}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="badge">Express.js</span>
+    <div>
+      <div class="hdr-label">Web Programming K0126_002 · Week 15 Monday</div>
+      <div class="hdr-title">Express.js &amp; REST APIs</div>
+    </div>
+  </div>
+  <span id="counter">1 / 15</span>
+</header>
+<div id="slides">
+
+<div class="slide active" id="slide-1">
+  <div style="display:flex;flex-direction:column;justify-content:center;min-height:60vh;text-align:center">
+    <div style="font-size:4rem;margin-bottom:1rem">⚡</div>
+    <h1>Express.js<br>&amp; REST APIs</h1>
+    <p class="subtitle">Build real web servers and APIs with Node.js + Express</p>
+    <p class="instructor">Web Programming K0126_002 · Week 15 Monday<br>Dr. Mukhiddin Toshpulatov · Gachon University</p>
+    <div class="tip" style="max-width:500px;margin:2rem auto 0">Use <strong>← →</strong> arrow keys or the buttons below to navigate.</div>
+  </div>
+</div>
+
+<div class="slide" id="slide-2">
+  <h2>📋 Today's Agenda</h2>
+  <ol class="agenda-list">
+    <li>What is Express.js and why use it?</li>
+    <li>Setup: npm install + first server</li>
+    <li>Routing: GET, POST, PUT, DELETE</li>
+    <li>Route parameters and query strings</li>
+    <li>Reading request body (JSON)</li>
+    <li>Middleware concept and app.use()</li>
+    <li>Sending responses: status codes + JSON</li>
+    <li>Complete CRUD API example</li>
+    <li>Error handling middleware</li>
+    <li>Practice: Build a Students API</li>
+  </ol>
+</div>
+
+<div class="slide" id="slide-3">
+  <h2>⚡ What is Express.js?</h2>
+  <p>Express is a <strong>minimal, fast web framework for Node.js</strong>. It wraps Node's raw <code>http</code> module with a clean, expressive API for routing, middleware, and responses.</p>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Raw Node.js http</div>
+      <pre style="margin:0;font-size:.78rem"><span class="kw">const</span> http = require(<span class="str">'http'</span>);
+http.createServer((req, res) =&gt; {
+  <span class="comment">// manual URL parsing,</span>
+  <span class="comment">// manual method checks,</span>
+  <span class="comment">// manual JSON parsing...</span>
+}).listen(<span class="num">3000</span>);</pre>
+    </div>
+    <div class="card">
+      <div class="card-title">With Express</div>
+      <pre style="margin:0;font-size:.78rem"><span class="kw">const</span> express = require(<span class="str">'express'</span>);
+<span class="kw">const</span> app = express();
+
+app.<span class="mth">get</span>(<span class="str">'/hello'</span>, (req, res) =&gt; {
+  res.<span class="mth">json</span>({ message: <span class="str">'Hi!'</span> });
+});
+app.<span class="mth">listen</span>(<span class="num">3000</span>);</pre>
+    </div>
+  </div>
+  <div class="tip">Express is downloaded <strong>50+ million times per week</strong> on npm. It's the backbone of countless production APIs.</div>
+</div>
+
+<div class="slide" id="slide-4">
+  <h2>🚀 Setup &amp; First Server</h2>
+  <pre><span class="comment"># 1. Create a project folder and initialize npm</span>
+mkdir my-api &amp;&amp; cd my-api
+npm init -y
+
+<span class="comment"># 2. Install Express</span>
+npm install express
+
+<span class="comment"># 3. Create app.js</span></pre>
+  <pre><span class="comment">// app.js</span>
+<span class="kw">const</span> express = require(<span class="str">'express'</span>);
+<span class="kw">const</span> app     = express();
+<span class="kw">const</span> PORT    = process.env.PORT || <span class="num">3000</span>;
+
+<span class="comment">// Parse incoming JSON bodies</span>
+app.<span class="mth">use</span>(express.<span class="fn">json</span>());
+
+<span class="comment">// A simple route</span>
+app.<span class="mth">get</span>(<span class="str">'/'</span>, (req, res) =&gt; {
+  res.<span class="mth">json</span>({ message: <span class="str">'Server is running!'</span>, status: <span class="str">'ok'</span> });
+});
+
+app.<span class="mth">listen</span>(PORT, () =&gt; {
+  console.log(<span class="str">`🚀 Server running on http://localhost:${PORT}`</span>);
+});</pre>
+  <pre><span class="comment"># Run it:</span>
+node app.js
+<span class="comment"># → 🚀 Server running on http://localhost:3000</span></pre>
+</div>
+
+<div class="slide" id="slide-5">
+  <h2>🛣️ Routing: HTTP Methods</h2>
+  <p>Express maps HTTP methods to route handlers. The pattern: <code>app.METHOD(path, handler)</code>.</p>
+  <pre><span class="comment">// GET — read data</span>
+app.<span class="mth">get</span>(<span class="str">'/students'</span>, (req, res) =&gt; {
+  res.<span class="mth">json</span>(students); <span class="comment">// send array of students</span>
+});
+
+<span class="comment">// POST — create new data</span>
+app.<span class="mth">post</span>(<span class="str">'/students'</span>, (req, res) =&gt; {
+  <span class="kw">const</span> newStudent = req.body;
+  students.<span class="mth">push</span>(newStudent);
+  res.<span class="mth">status</span>(<span class="num">201</span>).<span class="mth">json</span>(newStudent);
+});
+
+<span class="comment">// PUT — replace a resource entirely</span>
+app.<span class="mth">put</span>(<span class="str">'/students/:id'</span>, (req, res) =&gt; { <span class="comment">/* ... */</span> });
+
+<span class="comment">// PATCH — update part of a resource</span>
+app.<span class="mth">patch</span>(<span class="str">'/students/:id'</span>, (req, res) =&gt; { <span class="comment">/* ... */</span> });
+
+<span class="comment">// DELETE — remove a resource</span>
+app.<span class="mth">delete</span>(<span class="str">'/students/:id'</span>, (req, res) =&gt; { <span class="comment">/* ... */</span> });</pre>
+</div>
+
+<div class="slide" id="slide-6">
+  <h2>🔑 Route Parameters &amp; Query Strings</h2>
+  <pre><span class="comment">// Route parameter — dynamic segment in the URL</span>
+<span class="comment">// GET /students/20231001  →  req.params.id = '20231001'</span>
+app.<span class="mth">get</span>(<span class="str">'/students/:id'</span>, (req, res) =&gt; {
+  <span class="kw">const</span> { id } = req.params;
+  <span class="kw">const</span> student = students.<span class="mth">find</span>(s =&gt; s.id === id);
+
+  <span class="kw">if</span> (!student) {
+    <span class="kw">return</span> res.<span class="mth">status</span>(<span class="num">404</span>).<span class="mth">json</span>({ error: <span class="str">'Student not found'</span> });
+  }
+  res.<span class="mth">json</span>(student);
+});
+
+<span class="comment">// Query string — optional filters after '?'</span>
+<span class="comment">// GET /students?dept=CS&amp;year=3  →  req.query = { dept:'CS', year:'3' }</span>
+app.<span class="mth">get</span>(<span class="str">'/students'</span>, (req, res) =&gt; {
+  <span class="kw">const</span> { dept, year } = req.query;
+  <span class="kw">let</span> result = students;
+  <span class="kw">if</span> (dept)  result = result.<span class="mth">filter</span>(s =&gt; s.dept === dept);
+  <span class="kw">if</span> (year)  result = result.<span class="mth">filter</span>(s =&gt; s.year === year);
+  res.<span class="mth">json</span>(result);
+});</pre>
+</div>
+
+<div class="slide" id="slide-7">
+  <h2>📥 Request Body (JSON)</h2>
+  <p>Use <code>express.json()</code> middleware to parse JSON bodies from POST/PUT/PATCH requests.</p>
+  <pre><span class="comment">// MUST add this middleware BEFORE routes:</span>
+app.<span class="mth">use</span>(express.<span class="fn">json</span>());
+
+<span class="comment">// Now req.body is a parsed JS object</span>
+app.<span class="mth">post</span>(<span class="str">'/students'</span>, (req, res) =&gt; {
+  <span class="kw">const</span> { name, studentId, dept, year } = req.body;
+
+  <span class="comment">// Basic validation</span>
+  <span class="kw">if</span> (!name || !studentId) {
+    <span class="kw">return</span> res.<span class="mth">status</span>(<span class="num">400</span>).<span class="mth">json</span>({
+      error: <span class="str">'name and studentId are required'</span>
+    });
+  }
+
+  <span class="kw">const</span> newStudent = { id: studentId, name, dept, year };
+  students.<span class="mth">push</span>(newStudent);
+  res.<span class="mth">status</span>(<span class="num">201</span>).<span class="mth">json</span>(newStudent);
+});</pre>
+  <div class="tip">Without <code>express.json()</code>, <code>req.body</code> will be <code>undefined</code>. Always add it before your routes.</div>
+</div>
+
+<div class="slide" id="slide-8">
+  <h2>🧩 Middleware</h2>
+  <p>Middleware are functions that run <strong>between the request arriving and the response being sent</strong>. They can read, modify, or end the request-response cycle.</p>
+  <pre><span class="comment">// Middleware signature: (req, res, next)</span>
+<span class="comment">// Call next() to pass control to the next middleware/route</span>
+
+<span class="comment">// Logger middleware — runs on every request</span>
+app.<span class="mth">use</span>((req, res, next) =&gt; {
+  <span class="kw">const</span> now = <span class="kw">new</span> Date().<span class="mth">toISOString</span>();
+  console.log(<span class="str">`[${now}] ${req.method} ${req.url}`</span>);
+  <span class="mth">next</span>(); <span class="comment">// MUST call next() or the request hangs!</span>
+});
+
+<span class="comment">// Built-in middleware</span>
+app.<span class="mth">use</span>(express.<span class="fn">json</span>());       <span class="comment">// parse JSON bodies</span>
+app.<span class="mth">use</span>(express.<span class="fn">static</span>(<span class="str">'public'</span>)); <span class="comment">// serve static files</span>
+
+<span class="comment">// Route-specific middleware (runs only for this route)</span>
+<span class="kw">function</span> <span class="fn">requireAuth</span>(req, res, next) {
+  <span class="kw">if</span> (!req.headers.authorization) {
+    <span class="kw">return</span> res.<span class="mth">status</span>(<span class="num">401</span>).<span class="mth">json</span>({ error: <span class="str">'Unauthorized'</span> });
+  }
+  <span class="mth">next</span>();
+}
+app.<span class="mth">get</span>(<span class="str">'/admin'</span>, requireAuth, (req, res) =&gt; { <span class="comment">/* ... */</span> });</pre>
+</div>
+
+<div class="slide" id="slide-9">
+  <h2>📡 HTTP Status Codes</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:.86rem">
+    <tr style="background:var(--surf2)"><th style="padding:.5rem .8rem;text-align:left;border:1px solid var(--brd);color:var(--ac2)">Code</th><th style="padding:.5rem .8rem;text-align:left;border:1px solid var(--brd);color:var(--ac2)">Meaning</th><th style="padding:.5rem .8rem;text-align:left;border:1px solid var(--brd);color:var(--ac2)">When to use</th></tr>
+    <tr><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:#34d399;font-weight:700">200</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--tx)">OK</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">GET/PUT/PATCH success</td></tr>
+    <tr><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:#34d399;font-weight:700">201</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--tx)">Created</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">POST success (resource created)</td></tr>
+    <tr><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:#34d399;font-weight:700">204</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--tx)">No Content</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">DELETE success (nothing to return)</td></tr>
+    <tr><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:#fb923c;font-weight:700">400</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--tx)">Bad Request</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">Invalid input from client</td></tr>
+    <tr><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:#fb923c;font-weight:700">401</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--tx)">Unauthorized</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">Not authenticated</td></tr>
+    <tr><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:#fb923c;font-weight:700">403</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--tx)">Forbidden</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">Authenticated but no permission</td></tr>
+    <tr><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:#f87171;font-weight:700">404</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--tx)">Not Found</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">Resource doesn't exist</td></tr>
+    <tr><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:#f87171;font-weight:700">500</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--tx)">Internal Server Error</td><td style="padding:.5rem .8rem;border:1px solid var(--brd);color:var(--mu)">Unexpected server-side failure</td></tr>
+  </table>
+  <pre style="margin-top:1rem"><span class="comment">// Always set appropriate status codes:</span>
+res.<span class="mth">status</span>(<span class="num">201</span>).<span class="mth">json</span>({ id: newItem.id });  <span class="comment">// Created</span>
+res.<span class="mth">status</span>(<span class="num">404</span>).<span class="mth">json</span>({ error: <span class="str">'Not found'</span> }); <span class="comment">// Not Found</span>
+res.<span class="mth">sendStatus</span>(<span class="num">204</span>);                           <span class="comment">// No Content</span></pre>
+</div>
+
+<div class="slide" id="slide-10">
+  <h2>📚 Complete CRUD API</h2>
+  <pre><span class="comment">// In-memory "database" for the demo</span>
+<span class="kw">let</span> students = [
+  { id: <span class="str">'20231001'</span>, name: <span class="str">'김민준'</span>, dept: <span class="str">'CS'</span>, gpa: <span class="num">3.8</span> },
+  { id: <span class="str">'20231002'</span>, name: <span class="str">'이서연'</span>, dept: <span class="str">'IT'</span>, gpa: <span class="num">4.0</span> },
+];
+
+<span class="comment">// READ all</span>
+app.<span class="mth">get</span>(<span class="str">'/api/students'</span>, (req, res) =&gt; res.<span class="mth">json</span>(students));
+
+<span class="comment">// READ one</span>
+app.<span class="mth">get</span>(<span class="str">'/api/students/:id'</span>, (req, res) =&gt; {
+  <span class="kw">const</span> s = students.<span class="mth">find</span>(s =&gt; s.id === req.params.id);
+  <span class="kw">if</span> (!s) <span class="kw">return</span> res.<span class="mth">status</span>(<span class="num">404</span>).<span class="mth">json</span>({ error: <span class="str">'Not found'</span> });
+  res.<span class="mth">json</span>(s);
+});
+
+<span class="comment">// CREATE</span>
+app.<span class="mth">post</span>(<span class="str">'/api/students'</span>, (req, res) =&gt; {
+  <span class="kw">const</span> student = { ...req.body };
+  students.<span class="mth">push</span>(student);
+  res.<span class="mth">status</span>(<span class="num">201</span>).<span class="mth">json</span>(student);
+});
+
+<span class="comment">// UPDATE (PATCH)</span>
+app.<span class="mth">patch</span>(<span class="str">'/api/students/:id'</span>, (req, res) =&gt; {
+  <span class="kw">const</span> idx = students.<span class="mth">findIndex</span>(s =&gt; s.id === req.params.id);
+  <span class="kw">if</span> (idx === -<span class="num">1</span>) <span class="kw">return</span> res.<span class="mth">status</span>(<span class="num">404</span>).<span class="mth">json</span>({ error: <span class="str">'Not found'</span> });
+  students[idx] = { ...students[idx], ...req.body };
+  res.<span class="mth">json</span>(students[idx]);
+});
+
+<span class="comment">// DELETE</span>
+app.<span class="mth">delete</span>(<span class="str">'/api/students/:id'</span>, (req, res) =&gt; {
+  students = students.<span class="mth">filter</span>(s =&gt; s.id !== req.params.id);
+  res.<span class="mth">sendStatus</span>(<span class="num">204</span>);
+});</pre>
+</div>
+
+<div class="slide" id="slide-11">
+  <h2>🛡️ Error Handling Middleware</h2>
+  <p>Express has a special 4-argument middleware form for catching errors: <code>(err, req, res, next)</code>.</p>
+  <pre><span class="comment">// Async wrapper — catches errors in async routes</span>
+<span class="kw">const</span> <span class="fn">asyncHandler</span> = fn =&gt; (req, res, next) =&gt;
+  Promise.<span class="mth">resolve</span>(<span class="fn">fn</span>(req, res, next)).<span class="mth">catch</span>(next);
+
+<span class="comment">// Use it to wrap async routes:</span>
+app.<span class="mth">get</span>(<span class="str">'/api/data'</span>, asyncHandler(<span class="kw">async</span> (req, res) =&gt; {
+  <span class="kw">const</span> data = <span class="kw">await</span> fetchFromDatabase(); <span class="comment">// if this throws...</span>
+  res.<span class="mth">json</span>(data);
+})); <span class="comment">// ...it goes to the error handler below</span>
+
+<span class="comment">// Error handling middleware — MUST have 4 params</span>
+<span class="comment">// Place AFTER all other routes</span>
+app.<span class="mth">use</span>((err, req, res, next) =&gt; {
+  console.error(err.stack);
+  res.<span class="mth">status</span>(err.status || <span class="num">500</span>).<span class="mth">json</span>({
+    error: err.message || <span class="str">'Internal Server Error'</span>
+  });
+});
+
+<span class="comment">// 404 catch-all (put just before error handler)</span>
+app.<span class="mth">use</span>((req, res) =&gt; {
+  res.<span class="mth">status</span>(<span class="num">404</span>).<span class="mth">json</span>({ error: <span class="str">`Route ${req.url} not found`</span> });
+});</pre>
+</div>
+
+<div class="slide" id="slide-12">
+  <h2>📂 Express Router (Organizing Routes)</h2>
+  <p>For larger apps, split routes into separate files using <code>express.Router()</code>.</p>
+  <pre><span class="comment">// routes/students.js</span>
+<span class="kw">const</span> router = require(<span class="str">'express'</span>).<span class="fn">Router</span>();
+<span class="kw">let</span> students = [];
+
+router.<span class="mth">get</span>(<span class="str">'/'</span>,      (req, res) =&gt; res.<span class="mth">json</span>(students));
+router.<span class="mth">post</span>(<span class="str">'/'</span>,     (req, res) =&gt; {
+  students.<span class="mth">push</span>(req.body);
+  res.<span class="mth">status</span>(<span class="num">201</span>).<span class="mth">json</span>(req.body);
+});
+router.<span class="mth">get</span>(<span class="str">'/:id'</span>,   (req, res) =&gt; { <span class="comment">/* find by id */</span> });
+router.<span class="mth">patch</span>(<span class="str">'/:id'</span>, (req, res) =&gt; { <span class="comment">/* update */</span> });
+router.<span class="mth">delete</span>(<span class="str">'/:id'</span>,(req, res) =&gt; { <span class="comment">/* delete */</span> });
+
+module.exports = router;
+
+<span class="comment">// app.js — mount the router</span>
+<span class="kw">const</span> studentsRouter = require(<span class="str">'./routes/students'</span>);
+app.<span class="mth">use</span>(<span class="str">'/api/students'</span>, studentsRouter);
+<span class="comment">// Now: GET /api/students → router GET '/'</span>
+<span class="comment">//      GET /api/students/123 → router GET '/:id'</span></pre>
+</div>
+
+<div class="slide" id="slide-13">
+  <h2>🔗 CORS (Cross-Origin Resource Sharing)</h2>
+  <p>When your React app (port 5173) calls your Express API (port 3000), the browser blocks it — different origins. Fix with the <code>cors</code> package.</p>
+  <pre><span class="comment"># Install cors</span>
+npm install cors</pre>
+  <pre><span class="kw">const</span> cors = require(<span class="str">'cors'</span>);
+
+<span class="comment">// Allow ALL origins (dev only)</span>
+app.<span class="mth">use</span>(<span class="fn">cors</span>());
+
+<span class="comment">// Allow specific origin (production)</span>
+app.<span class="mth">use</span>(<span class="fn">cors</span>({
+  origin: <span class="str">'https://your-react-app.com'</span>,
+  methods: [<span class="str">'GET'</span>, <span class="str">'POST'</span>, <span class="str">'PUT'</span>, <span class="str">'PATCH'</span>, <span class="str">'DELETE'</span>],
+  allowedHeaders: [<span class="str">'Content-Type'</span>, <span class="str">'Authorization'</span>],
+}));
+
+<span class="comment">// In Vite (React dev), you can also use a proxy instead:</span>
+<span class="comment">// vite.config.js</span>
+<span class="comment">// server: { proxy: { '/api': 'http://localhost:3000' } }</span></pre>
+  <div class="tip">Always use <code>cors()</code> before defining routes. Put it immediately after creating the express app.</div>
+</div>
+
+<div class="slide" id="slide-14">
+  <h2>💻 Practice Challenge</h2>
+  <div class="practice-box">
+    <h3>🎯 Build a Courses REST API</h3>
+    <p>Create an Express API that manages a list of courses for Gachon University:</p>
+    <ol style="color:var(--ac);padding-left:1.4rem;line-height:2.2">
+      <li><code>GET /api/courses</code> — return all courses (support <code>?dept=CS</code> filter)</li>
+      <li><code>GET /api/courses/:code</code> — return one course by code</li>
+      <li><code>POST /api/courses</code> — create a course (validate: code, name, credits required)</li>
+      <li><code>PATCH /api/courses/:code</code> — update course fields</li>
+      <li><code>DELETE /api/courses/:code</code> — delete a course</li>
+    </ol>
+    <pre style="background:#0d0825;border-color:var(--exp);color:#e9d5ff"><span class="comment">// Sample course object:</span>
+{
+  "code": <span class="str">"CS101"</span>,
+  "name": <span class="str">"Introduction to Computer Science"</span>,
+  "credits": <span class="num">3</span>,
+  "dept": <span class="str">"CS"</span>,
+  "instructor": <span class="str">"Dr. Toshpulatov"</span>
+}
+
+<span class="comment">// Test with curl or Postman/Insomnia</span>
+<span class="comment">// curl http://localhost:3000/api/courses</span></pre>
+    <p style="margin-top:.8rem"><strong>Bonus:</strong> Add a logger middleware that prints method + url + response time for every request.</p>
+  </div>
+</div>
+
+<div class="slide" id="slide-15">
+  <h2>✅ Summary — Key Takeaways</h2>
+  <div class="key-point"><span class="kp-num">1</span><div><strong>Express.js</strong> wraps Node.js's http module with clean routing, middleware, and response helpers.</div></div>
+  <div class="key-point"><span class="kp-num">2</span><div><strong>Routes</strong>: <code>app.get/post/put/patch/delete(path, handler)</code> — map HTTP methods to handler functions.</div></div>
+  <div class="key-point"><span class="kp-num">3</span><div><strong>req.params</strong> for URL segments (<code>/students/:id</code>), <strong>req.query</strong> for query strings (<code>?dept=CS</code>), <strong>req.body</strong> for JSON bodies.</div></div>
+  <div class="key-point"><span class="kp-num">4</span><div><strong>Middleware</strong>: functions with <code>(req, res, next)</code> that run before routes. Add <code>express.json()</code> to parse bodies.</div></div>
+  <div class="key-point"><span class="kp-num">5</span><div><strong>Status codes matter</strong>: 200 (OK), 201 (Created), 204 (No Content), 400 (Bad Request), 404 (Not Found), 500 (Error).</div></div>
+  <div class="key-point"><span class="kp-num">6</span><div><strong>CORS</strong>: Use <code>cors()</code> middleware to let your React frontend talk to your Express backend across ports.</div></div>
+  <div class="key-point"><span class="kp-num">7</span><div><strong>Router</strong>: Organize routes by resource in separate files using <code>express.Router()</code>.</div></div>
+  <div class="tip" style="margin-top:1.4rem"><strong>Next class (Week 15 Fri):</strong> Capstone Review &amp; Portfolio — bring your best work! 🎓</div>
+</div>
+
+</div>
+<div class="progress-wrap"><div id="progress-bar" style="width:6.67%"></div></div>
+<nav>
+  <button class="btn" id="prev-btn" onclick="navigate(-1)">← Previous</button>
+  <button class="btn primary" id="next-btn" onclick="navigate(1)">Next →</button>
+</nav>
+<script>
+let current=1;const total=15;
+function show(n){if(n<1||n>total)return;document.getElementById('slide-'+current).classList.remove('active');current=n;document.getElementById('slide-'+current).classList.add('active');document.getElementById('counter').textContent=current+' / '+total;document.getElementById('progress-bar').style.width=(current/total*100)+'%';document.getElementById('prev-btn').disabled=current===1;document.getElementById('next-btn').textContent=current===total?'✓ Done':'Next →';window.scrollTo(0,0);}
+function navigate(dir){show(current+dir);}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown')navigate(1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')navigate(-1);});show(1);
+</script>
+</body>
+</html>
