@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WebPro Week 12: React State (useState) + React Effects (useEffect) | K0126_002 -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/Week12 React useState and useEffect Hooks</text></category>
+    <info format="html"><text></text></info>
+  </question>
+
+  <!-- SECTION A: Weekly Quiz (useState - Mon) — 7 questions from real sprint quiz -->
+  <question type="multichoice">
+    <name><text>W12-A1: useState return value</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>const [count, setCount] = useState(0)</code> return?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[useState returns an array of exactly two items: [currentState, setterFunction]. The first is the current state value (initially 0 here). The second is a function to update it. Array destructuring with [count, setCount] is the standard pattern — you can use any variable names.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[An array: <code>[currentState, setterFunction]</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[An object: <code>{ value: 0, update: fn }</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The initial value only: <code>0</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A Promise that resolves to the state value]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-A2: updating state</text></name>
+    <questiontext format="html"><text><![CDATA[Given <code>const [count, setCount] = useState(0)</code>, how do you correctly increment count by 1?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Call the setter function with the new value: setCount(count + 1). Never mutate state directly (count++ or count = count + 1 do nothing — React won't re-render). The setter schedules a re-render with the new value.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>setCount(count + 1)</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>count++</code>]]></text><feedback format="html"><text>Incorrect — directly mutating state does not trigger a re-render.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>count = count + 1</code>]]></text><feedback format="html"><text>Incorrect — reassigning the state variable doesn't trigger a re-render.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useState(count + 1)</code>]]></text><feedback format="html"><text>Incorrect — calling useState again creates a new state, not updating the existing one.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-A3: calling the setter</text></name>
+    <questiontext format="html"><text><![CDATA[What happens when you call a state setter function (e.g., <code>setCount(5)</code>)?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Calling a setter function schedules a re-render of the component with the new state value. The update is asynchronous — the state isn't updated immediately in the current render. React batches multiple state updates together for efficiency.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The component re-renders with the new state value on the next render cycle]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The state updates immediately in the current render]]></text><feedback format="html"><text>Incorrect — state updates are asynchronous and batched.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Only child components re-render; the current component does not]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The entire React application re-renders from the root]]></text><feedback format="html"><text>Incorrect — only the component (and its children) re-renders.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-A4: updating object state</text></name>
+    <questiontext format="html"><text><![CDATA[Given <code>const [user, setUser] = useState({ name: 'Kim', age: 20 })</code>, how do you correctly update only the age to 21?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[State must be treated as immutable. Create a new object using spread: setUser({ ...user, age: 21 }). This copies all existing properties and overrides age. Never mutate directly: user.age = 21 won't trigger a re-render.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>setUser({ ...user, age: 21 })</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>user.age = 21</code>]]></text><feedback format="html"><text>Incorrect — directly mutating state does not trigger a re-render.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>setUser({ age: 21 })</code>]]></text><feedback format="html"><text>Incorrect — this replaces the entire user object with just { age: 21 }, losing the name property.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>setUser.age(21)</code>]]></text><feedback format="html"><text>Incorrect — setUser is a function that takes the new state value, not an object with sub-setters.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-A5: where to call useState</text></name>
+    <questiontext format="html"><text><![CDATA[Where must <code>useState</code> (and all React hooks) be called?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[React hooks must be called at the top level of a function component (or custom hook) — never inside loops, conditions, or nested functions. This "Rules of Hooks" ensures React can maintain the correct hook call order between renders, which is how React tracks hook state.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[At the top level of a function component or custom hook — never inside loops, conditions, or nested functions]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Inside event handlers for best performance]]></text><feedback format="html"><text>Incorrect — this violates the Rules of Hooks.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Inside <code>useEffect</code> to avoid extra re-renders]]></text><feedback format="html"><text>Incorrect — calling hooks inside other hooks is not allowed.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[In any JavaScript function, including utility functions]]></text><feedback format="html"><text>Incorrect — hooks can only be called in React function components or custom hooks.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-A6: lifting state up</text></name>
+    <questiontext format="html"><text><![CDATA[When two sibling components need to share state, what is the React pattern for managing it?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Lifting state up: move the shared state to the nearest common ancestor component. The parent holds the state and passes it down to both siblings as props, and passes setter callbacks so siblings can update it. This is the fundamental React data-sharing pattern.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA["Lifting state up" — move state to the nearest common ancestor and pass it down as props]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Store state in localStorage so both components can read it]]></text><feedback format="html"><text>Incorrect — this bypasses React's state management and causes sync issues.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Let each sibling maintain its own copy of the state and sync them manually]]></text><feedback format="html"><text>Incorrect — duplicate state leads to inconsistencies.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Use a global CSS variable to pass data between components]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-A7: functional updater</text></name>
+    <questiontext format="html"><text><![CDATA[When should you use the functional update form <code>setCount(prev => prev + 1)</code> instead of <code>setCount(count + 1)</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Use the functional form when the new state depends on the previous state, especially in event handlers called multiple times or in async contexts. setCount(count + 1) captures count from the render closure — if called multiple times before a re-render, they all use the same stale count. The functional form always gets the most recent state.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[When the new value depends on the previous state (guarantees access to the latest state, avoiding stale closures)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Only when the setter is called inside <code>useEffect</code>]]></text><feedback format="html"><text>Incorrect — it's needed in any context where stale state could be an issue.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Only when the state is an object or array, not a primitive]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Functional updates are always required — <code>setCount(count + 1)</code> is never correct]]></text><feedback format="html"><text>Incorrect — direct value is fine in many cases.</text></feedback></answer>
+  </question>
+
+  <!-- SECTION B: Sprint Quiz (from WebPro_Week12_Fri_SprintQuiz.html — real questions about useEffect) -->
+  <question type="multichoice">
+    <name><text>W12-B1: What is a side effect?</text></name>
+    <questiontext format="html"><text><![CDATA[In React, what is a "side effect"?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[A side effect is any operation that affects something outside the component's render (pure function). Examples: network requests, timers, direct DOM manipulation, subscriptions, localStorage. useEffect is React's way to run side effects safely after the DOM has updated.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Operations outside the component's render: network requests, timers, direct DOM manipulation, subscriptions]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[An unintended bug caused by state mutations]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A CSS side effect like an unexpected layout change]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[State updates that happen outside the component tree]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-B2: useEffect with empty deps</text></name>
+    <questiontext format="html"><text><![CDATA[When does <code>useEffect(fn, [])</code> run?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[useEffect(fn, []) with an empty dependency array runs ONCE after the first render (mount). It is equivalent to componentDidMount in class components. The empty array means no dependencies to watch — it won't re-run on subsequent re-renders.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Once, after the first render only (equivalent to componentDidMount)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[After every render]]></text><feedback format="html"><text>Incorrect — that is useEffect(fn) with no dependency array.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Never — an empty dependency array disables the effect]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Only when the component unmounts]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-B3: useEffect no deps array</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>useEffect(fn)</code> with NO dependency array do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Without a dependency array, useEffect runs after EVERY render (initial + every re-render). This is rarely what you want for data fetching — it would fetch on every keystroke if the component has any state. Always provide a dependency array.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Runs after EVERY render (initial render and every re-render)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Runs only on the first render]]></text><feedback format="html"><text>Incorrect — that requires an empty array [].</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Never runs — the dependency array is required]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Runs only when the component unmounts]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-B4: cleanup function</text></name>
+    <questiontext format="html"><text><![CDATA[What does the function returned from <code>useEffect</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The returned function is the cleanup function. It runs before the NEXT effect runs (to clean up the previous effect) AND when the component unmounts. Used to cancel subscriptions, timers, or fetch requests to prevent memory leaks and state updates on unmounted components.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[It is a cleanup function that runs before the next effect AND when the component unmounts]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[It schedules the next execution of the effect]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[It pauses the effect until a dependency changes]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[It has no effect — the return value of useEffect is ignored]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-B5: infinite loop in useEffect</text></name>
+    <questiontext format="html"><text><![CDATA[Which <code>useEffect</code> will cause an infinite loop?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[useEffect(() => { setCount(c + 1); }, [count]) causes an infinite loop: the effect runs → updates count → triggers re-render → count changes → effect runs again... To run once: use [], or only run when other (non-state) values change.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>useEffect(() =&gt; { setCount(c + 1); }, [count])</code>]]></text><feedback format="html"><text>✓ Correct! Each render changes count, which triggers the effect again.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useEffect(() =&gt; { console.log('hi'); }, [count])</code>]]></text><feedback format="html"><text>Incorrect — this only logs, it doesn't change state.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useEffect(() =&gt; { setCount(0); }, [])</code>]]></text><feedback format="html"><text>Incorrect — with [], it only runs once on mount.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useEffect(() =&gt; { document.title = count; }, [count])</code>]]></text><feedback format="html"><text>Incorrect — setting document.title doesn't cause a re-render.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-B6: async in useEffect</text></name>
+    <questiontext format="html"><text><![CDATA[Why can't you make the <code>useEffect</code> callback itself an <code>async</code> function?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[useEffect expects the callback to return either nothing or a cleanup function. An async function always returns a Promise (not a cleanup function), which confuses React. Solution: define an inner async function and call it immediately inside the effect.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[An async function returns a Promise, but useEffect expects either nothing or a cleanup function]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[React does not support async operations inside components]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[async useEffect would block the main thread]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[await is not supported inside functional components]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-B7: cleanup setInterval</text></name>
+    <questiontext format="html"><text><![CDATA[How do you properly clean up a <code>setInterval</code> inside <code>useEffect</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Store the interval ID returned by setInterval, then return a cleanup function that calls clearInterval(id). Without cleanup, the interval keeps running after the component unmounts, causing memory leaks and errors if it tries to update state on an unmounted component.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>const id = setInterval(fn, 1000); return () =&gt; clearInterval(id);</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>setInterval(fn, 1000, { cleanup: true });</code>]]></text><feedback format="html"><text>Incorrect — setInterval has no cleanup option.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useEffect.cleanup(() =&gt; clearInterval());</code>]]></text><feedback format="html"><text>Incorrect — there is no useEffect.cleanup method.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[React automatically clears intervals when the component unmounts]]></text><feedback format="html"><text>Incorrect — you must manually return a cleanup function.</text></feedback></answer>
+  </question>
+
+  <!-- SECTION C: Slide Quiz -->
+  <question type="multichoice">
+    <name><text>W12-C1: useState no arg</text></name>
+    <questiontext format="html"><text><![CDATA[What is the initial state value when you call <code>useState()</code> with no argument?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[useState() with no argument initializes state to undefined. It's equivalent to useState(undefined). Always provide a meaningful initial value: useState(0), useState(''), useState([]), useState(null), etc., to make intent clear and avoid unintended undefined checks.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>undefined</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>null</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>0</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A syntax error — useState requires an argument]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-C2: re-fetch on dependency change</text></name>
+    <questiontext format="html"><text><![CDATA[How do you re-fetch user data whenever the <code>userId</code> prop changes?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Include userId in the dependency array: useEffect(() => { fetch(...userId); }, [userId]). React compares the dependency values after each render. If userId changed, the effect re-runs. This is how you sync effects with props or state.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>useEffect(() =&gt; { /* fetch */ }, [userId])</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useEffect(() =&gt; { /* fetch */ }, [])</code>]]></text><feedback format="html"><text>Incorrect — empty array runs only on mount, missing subsequent userId changes.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useEffect(userId, () =&gt; { /* fetch */ })</code>]]></text><feedback format="html"><text>Incorrect — the arguments are in the wrong order.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[React automatically re-fetches when props change — no dependency array needed]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-C3: add to array state</text></name>
+    <questiontext format="html"><text><![CDATA[How do you correctly add an item to an array stored in state?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Never use .push() — it mutates the array in place and React won't detect the change. Create a new array with the spread operator: setItems([...items, newItem]). This creates a new reference, which React detects as a state change.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>setItems([...items, newItem])</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>items.push(newItem); setItems(items);</code>]]></text><feedback format="html"><text>Incorrect — push mutates the array; React may not detect the change.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>setItems(items.add(newItem))</code>]]></text><feedback format="html"><text>Incorrect — arrays don't have an .add() method.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>items[items.length] = newItem; setItems(items);</code>]]></text><feedback format="html"><text>Incorrect — same mutation problem as push.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-C4: one-way data flow</text></name>
+    <questiontext format="html"><text><![CDATA[In React, how does state flow through the component tree?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[State flows down via props (parent to child). Events flow up via callback functions (child to parent). This one-way data flow makes React applications predictable — you can always trace where data comes from and where changes are made.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[State flows down via props; events flow up via callback functions passed as props]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Both state and events can flow in any direction between any components]]></text><feedback format="html"><text>Incorrect — React enforces one-way data flow.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[State flows up via context; events flow down via props]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[State is global by default and accessible to all components]]></text><feedback format="html"><text>Incorrect — useState creates local component state.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-C5: componentDidMount equivalent</text></name>
+    <questiontext format="html"><text><![CDATA[Which <code>useEffect</code> pattern is equivalent to the class component's <code>componentDidMount</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[componentDidMount runs once after the initial render. useEffect(fn, []) with an empty dependency array runs exactly once after the first render. This is used for initial data fetching, subscriptions, and other setup that should happen once on mount.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>useEffect(fn, [])</code> — runs once after the first render]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useEffect(fn)</code> — runs after every render]]></text><feedback format="html"><text>Incorrect — this is equivalent to componentDidUpdate on every update.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useEffect(fn, null)</code>]]></text><feedback format="html"><text>Incorrect — null is not a valid dependency array.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useState(fn)</code>]]></text><feedback format="html"><text>Incorrect — useState with a function uses lazy initialization, not lifecycle.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W12-C6: remove from array state</text></name>
+    <questiontext format="html"><text><![CDATA[How do you remove the item with <code>id === 3</code> from an array in state?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[filter() creates a new array excluding the matched item — the correct immutable approach. setItems(items.filter(item => item.id !== 3)) removes the item with id=3. Never use splice() — it mutates the array in place.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>setItems(items.filter(item =&gt; item.id !== 3))</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>items.splice(items.findIndex(i =&gt; i.id === 3), 1); setItems(items);</code>]]></text><feedback format="html"><text>Incorrect — splice mutates the array.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>delete items[2]; setItems(items);</code>]]></text><feedback format="html"><text>Incorrect — delete leaves an empty slot and mutates the array.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>setItems(items.remove(item =&gt; item.id === 3))</code>]]></text><feedback format="html"><text>Incorrect — arrays have no .remove() method.</text></feedback></answer>
+  </question>
+
+</quiz>

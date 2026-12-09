@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WebPro Week 4: JavaScript DOM & Events | K0126_002 -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/Week4 JavaScript DOM and Events</text></category>
+    <info format="html"><text></text></info>
+  </question>
+
+  <!-- SECTION A: Weekly Quiz -->
+  <question type="multichoice">
+    <name><text>W4-A1: Select element by ID</text></name>
+    <questiontext format="html"><text><![CDATA[Which JavaScript method selects an element by its <code>id</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[document.getElementById('myId') returns the single element with the matching id. It returns null if not found. querySelector('#myId') also works but is slower. getElementById is faster and more concise for ID selection.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>document.getElementById('id')</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>document.getElement('id')</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>document.findById('id')</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>document.select('#id')</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-A2: addEventListener</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>element.addEventListener('click', handler)</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[addEventListener registers an event listener that runs the handler function when the specified event occurs. Multiple listeners can be added for the same event. It is preferred over onclick = fn because it allows multiple handlers and is easier to remove.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Registers a function that runs every time the element is clicked]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Fires the click event immediately once]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Removes the existing click handler and replaces it]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Adds a CSS hover animation to the element]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-A3: innerHTML vs textContent</text></name>
+    <questiontext format="html"><text><![CDATA[What is the difference between <code>innerHTML</code> and <code>textContent</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[innerHTML parses HTML tags — setting it can inject HTML structure (but risk XSS if the content is from user input). textContent treats everything as plain text — no HTML is parsed. Use textContent when setting user-provided strings to prevent XSS.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>innerHTML</code> parses HTML tags; <code>textContent</code> treats content as plain text (safer for user data)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>textContent</code> includes hidden text; <code>innerHTML</code> does not]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical in behavior]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>innerHTML</code> returns only the element itself; <code>textContent</code> returns all descendants]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-A4: Event bubbling</text></name>
+    <questiontext format="html"><text><![CDATA[What is event bubbling in JavaScript?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Event bubbling means that when an event fires on a child element, it propagates (bubbles) up through the DOM to its ancestors. For example, clicking a <button> inside a <div> will also fire the click event on the <div>. Use event.stopPropagation() to prevent bubbling.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[When an event on a child element propagates upward through its ancestors in the DOM]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[When a click event fires multiple times on the same element]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[When CSS animations cause events to trigger]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[When JavaScript automatically handles browser errors]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-A5: createElement and appendChild</text></name>
+    <questiontext format="html"><text><![CDATA[Which code correctly creates a new <code>&lt;p&gt;</code> element with text "Hello" and appends it to <code>&lt;div id="box"&gt;</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The correct sequence: (1) createElement creates a new DOM element in memory, (2) textContent sets its text, (3) appendChild adds it to the target element in the page. These are the fundamental DOM manipulation steps.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>const p = document.createElement('p'); p.textContent = 'Hello'; document.getElementById('box').appendChild(p);</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>document.getElementById('box').innerHTML = new Element('p', 'Hello');</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>document.createElement('p', 'Hello').addTo('#box');</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>document.getElementById('box').newChild('p').text = 'Hello';</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-A6: classList methods</text></name>
+    <questiontext format="html"><text><![CDATA[Which method toggles a CSS class on an element (adds it if absent, removes it if present)?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[element.classList.toggle('class-name') adds the class if it doesn't exist, removes it if it does. Other classList methods: .add() always adds, .remove() always removes, .contains() checks for the class.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>element.classList.toggle('active')</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>element.classList.switch('active')</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>element.classList.flip('active')</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>element.classList.addRemove('active')</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-A7: querySelector</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>document.querySelectorAll('.card')</code> return?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[querySelectorAll returns a static NodeList of ALL elements matching the CSS selector. It is not a live array — changes to the DOM after the call are not reflected. Use Array.from() or spread to convert it to an array and use .forEach(), .map(), etc.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A static NodeList of all elements with class "card"]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Only the first element with class "card"]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A live HTMLCollection that updates automatically]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[An array of all elements with class "card"]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION B: Sprint Quiz -->
+  <question type="multichoice">
+    <name><text>W4-B1: event.target</text></name>
+    <questiontext format="html"><text><![CDATA[Inside an event handler function, what does <code>event.target</code> refer to?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[event.target is the element that actually triggered the event (the clicked element). event.currentTarget is the element the listener is attached to. They differ when event bubbling is involved.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The specific element that triggered the event (the clicked/focused element)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The element the event listener is attached to]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The document object]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The CSS selector string used to find the element]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-B2: DOMContentLoaded</text></name>
+    <questiontext format="html"><text><![CDATA[What does the <code>DOMContentLoaded</code> event signal?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[DOMContentLoaded fires when the HTML has been fully parsed and the DOM is ready, without waiting for stylesheets, images, or other resources. Use it to safely access DOM elements. The 'load' event fires after all resources (images, etc.) finish loading.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The HTML has been fully parsed and the DOM is ready (before images and stylesheets finish loading)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[All page resources (images, stylesheets, scripts) have finished loading]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The CSS has been applied to the DOM]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The user has scrolled to the bottom of the page]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-B3: DOM tree</text></name>
+    <questiontext format="html"><text><![CDATA[What does DOM stand for and what does it represent?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[DOM = Document Object Model. It is a tree-like in-memory representation of the HTML document that JavaScript can read and modify. Each HTML element becomes a node in the tree. Modifying the DOM updates what the user sees.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Document Object Model — a tree-like in-memory representation of the HTML page that JavaScript can modify]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Domain Object Mapper — maps CSS styles to HTML elements]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Document Object Management — manages file storage in the browser]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Dynamic Output Machine — renders HTML to the screen]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-B4: removeEventListener</text></name>
+    <questiontext format="html"><text><![CDATA[To successfully remove an event listener with <code>removeEventListener</code>, the callback function must be:]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[removeEventListener requires the EXACT same function reference used in addEventListener. Anonymous functions cannot be removed because each creates a new reference. Store the handler in a variable: const handler = () => {}; then addEventListener and removeEventListener both use 'handler'.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The same named function reference used when the listener was added]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Any function with the same body content]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[An anonymous arrow function]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The event type string (e.g. 'click')]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-B5: data attributes</text></name>
+    <questiontext format="html"><text><![CDATA[How do you read the value of <code>data-user-id="42"</code> from an element in JavaScript?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[HTML data-* attributes are accessed via element.dataset. Hyphens in attribute names become camelCase in JavaScript: data-user-id becomes element.dataset.userId. All values are strings.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>element.dataset.userId</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>element.getAttribute('userId')</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>element.data['user-id']</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>element.userData.id</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-B6: event delegation</text></name>
+    <questiontext format="html"><text><![CDATA[What is event delegation?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Event delegation attaches ONE listener to a parent element and uses event bubbling to handle events from many child elements. It is more efficient than adding individual listeners to each child, especially for dynamic content added after page load.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Attaching one listener to a parent element to handle events from multiple child elements via bubbling]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Passing event handling responsibilities to a third-party library]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Automatically sharing event listeners across multiple browser tabs]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Using async/await to handle events asynchronously]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-B7: style manipulation</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>element.style.backgroundColor = 'red'</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[element.style sets inline styles directly on the element. CSS property names with hyphens become camelCase in JavaScript (background-color → backgroundColor). Using classList.add/toggle is preferred for most styling — keep CSS in stylesheets.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Sets an inline background-color: red style directly on the element]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Updates the element's CSS class to include a red background]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Throws an error because CSS properties use hyphens, not camelCase]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Changes the background of the entire page to red]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION C: Slide Quiz -->
+  <question type="multichoice">
+    <name><text>W4-C1: Difference querySelector vs getElementById</text></name>
+    <questiontext format="html"><text><![CDATA[When should you use <code>querySelector</code> instead of <code>getElementById</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[querySelector accepts any CSS selector, making it flexible: you can select by class, attribute, nested structure, pseudo-classes, etc. getElementById only selects by ID. querySelector is slightly slower but much more versatile.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[When you need to select by class, attribute, nesting, or any CSS selector beyond just an ID]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[querySelector is always preferred because it is faster than getElementById]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[querySelector only works with IDs; getElementById works with all selectors]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[querySelector is for React; getElementById is for vanilla JS]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-C2: Prevent default behavior</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>event.preventDefault()</code> do in a form submit handler?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[event.preventDefault() cancels the browser's default action for the event. For a form submit, the default is to reload the page by sending a GET/POST request. preventDefault stops that, keeping control in JavaScript.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Stops the browser from reloading/navigating the page when the form is submitted]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Removes all existing event listeners from the form]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Prevents JavaScript from running in the browser]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Clears the form input fields]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-C3: insertAdjacentHTML</text></name>
+    <questiontext format="html"><text><![CDATA[Which method inserts HTML string content at a specific position relative to an element WITHOUT replacing existing content?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[insertAdjacentHTML(position, html) inserts HTML at: 'beforebegin' (before the element), 'afterbegin' (inside at start), 'beforeend' (inside at end), 'afterend' (after the element). Unlike innerHTML = ..., it does not destroy existing children.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>element.insertAdjacentHTML('beforeend', htmlString)</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>element.innerHTML += htmlString</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>element.insertHTML(htmlString, 'end')</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>element.addHTML(htmlString)</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-C4: Keyboard events</text></name>
+    <questiontext format="html"><text><![CDATA[Which event fires continuously while a keyboard key is held down?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[keydown fires when a key is pressed and repeats while held. keyup fires once when the key is released. keypress is deprecated. For most input handling, keydown or the 'input' event are preferred.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>keydown</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>keyup</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>keyhold</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>keypress</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-C5: Modify attribute</text></name>
+    <questiontext format="html"><text><![CDATA[Which JavaScript method sets the <code>src</code> attribute of an <code>&lt;img&gt;</code> element?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Both setAttribute('src', value) and element.src = value work. setAttribute is the generic approach; direct property access (element.src) is more concise for standard attributes. Both update the attribute in the DOM.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>img.setAttribute('src', 'new-image.jpg')</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>img.changeAttribute('src', 'new-image.jpg')</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>img.src.set('new-image.jpg')</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>img.updateSrc('new-image.jpg')</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W4-C6: setTimeout</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>setTimeout(fn, 2000)</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[setTimeout schedules a function to run ONCE after a minimum of 2000ms (2 seconds). It is non-blocking — the rest of the script continues running. It returns a timer ID that can be used with clearTimeout() to cancel it.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Schedules the function <code>fn</code> to run once after at least 2 seconds]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Pauses JavaScript execution for 2 seconds, then continues]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Repeats <code>fn</code> every 2 seconds indefinitely]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sets the page load timeout to 2 seconds]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+</quiz>

@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WebPro Week 13: React Forms & Controlled Components + React Router & Navigation | K0126_002 -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/Week13 React Forms and React Router</text></category>
+    <info format="html"><text></text></info>
+  </question>
+
+  <!-- SECTION A: Weekly Quiz (from WebPro_Week13_Mon_SprintQuiz.html — React Forms real questions) -->
+  <question type="multichoice">
+    <name><text>W13-A1: controlled input</text></name>
+    <questiontext format="html"><text><![CDATA[What makes an input element "controlled" in React?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[A controlled input has its value driven by React state: value={state} and an onChange handler that updates state. React is the "single source of truth" for the input's value. Uncontrolled inputs store their value in the DOM (using refs or defaultValue).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Its value is bound to React state via <code>value={state}</code> and an <code>onChange</code> handler]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[It uses the browser's built-in validation (required, pattern, etc.)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[It has a <code>ref</code> attribute to access its DOM node]]></text><feedback format="html"><text>Incorrect — that describes an uncontrolled input.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[It disables user input until a condition is met]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-A2: preventDefault in form</text></name>
+    <questiontext format="html"><text><![CDATA[Why do you call <code>e.preventDefault()</code> in a React form's submit handler?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[e.preventDefault() stops the browser's default form submission behavior — it would otherwise reload the page by sending a GET/POST request to the action URL. In React SPA apps, we handle submission with JavaScript (fetch, axios) instead, so we prevent the default.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[To stop the browser from reloading the page (default form submission behavior)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To prevent React from re-rendering the component on submit]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To disable all event listeners after submission]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To clear the form fields automatically]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-A3: controlled checkbox</text></name>
+    <questiontext format="html"><text><![CDATA[Which prop controls a checkbox's checked state in a controlled React input?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[For checkboxes, use the checked prop (not value) for controlled behavior: <input type="checkbox" checked={isChecked} onChange={e => setIsChecked(e.target.checked)} />. The value prop for checkboxes is what gets submitted in a traditional form — not useful for controlled state.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>checked</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>value</code>]]></text><feedback format="html"><text>Incorrect — value is for text/number inputs; checkboxes use checked.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>selected</code>]]></text><feedback format="html"><text>Incorrect — selected is for &lt;option&gt; elements in a &lt;select&gt;.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>active</code>]]></text><feedback format="html"><text>Incorrect — there is no active prop in React.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-A4: e.target.name</text></name>
+    <questiontext format="html"><text><![CDATA[In an onChange handler, what does <code>e.target.name</code> give you?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[e.target.name gives the value of the name attribute of the input that triggered the event. Combined with e.target.value, you can write a single generic handler for all form fields: const { name, value } = e.target; setForm(prev => ({ ...prev, [name]: value })).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The value of the <code>name</code> attribute of the input element that triggered the event]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The component function's name]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The input's current value (same as e.target.value)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The event type (e.g., 'change', 'input')]]></text><feedback format="html"><text>Incorrect — that is e.type.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-A5: computed property name</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>{ [name]: value }</code> do in JavaScript?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[This is a computed property name — the variable name's VALUE becomes the object key. If name = "email", then { [name]: "hi@example.com" } creates { email: "hi@example.com" }. Used in generic form handlers to dynamically update any field.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Creates an object where the VALUE of the variable <code>name</code> is used as the property key (computed property name)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates an array with <code>name</code> as index and <code>value</code> as the element]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates a shorthand property with the variable <code>name</code> as both key and value]]></text><feedback format="html"><text>Incorrect — shorthand is { name } not { [name]: value }.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Checks if the property <code>name</code> exists in an object]]></text><feedback format="html"><text>Incorrect — that is the <code>in</code> operator.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-A6: update single field in form state</text></name>
+    <questiontext format="html"><text><![CDATA[Given <code>const [form, setForm] = useState({ name: '', email: '' })</code>, how do you update only the <code>name</code> field to "Amir"?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Use spread with the functional updater: setForm(prev => ({ ...prev, name: "Amir" })). The functional form ensures you have the latest state. The spread copies all existing fields; name: "Amir" overrides only the name property.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>setForm(prev =&gt; ({ ...prev, name: "Amir" }))</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>form.name = "Amir"; setForm(form);</code>]]></text><feedback format="html"><text>Incorrect — directly mutating state doesn't trigger a re-render.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>setForm({ name: "Amir" })</code>]]></text><feedback format="html"><text>Incorrect — this replaces the entire form object, losing the email field.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>setForm.name("Amir")</code>]]></text><feedback format="html"><text>Incorrect — setForm is not an object with sub-setters.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-A7: controlled select</text></name>
+    <questiontext format="html"><text><![CDATA[In a controlled React form, where do you set the value for a <code>&lt;select&gt;</code> dropdown?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[In React, the value prop goes on the <select> element itself (not on the <option>). React matches the value to the selected option. onChange updates state. This differs from plain HTML where the selected attribute goes on the <option>.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[On the <code>&lt;select&gt;</code> element via the <code>value</code> prop]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[On the matching <code>&lt;option&gt;</code> element via the <code>selected</code> prop]]></text><feedback format="html"><text>Incorrect — React's approach uses value on &lt;select&gt;, not selected on &lt;option&gt;.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[In the <code>defaultOption</code> prop on <code>&lt;select&gt;</code>]]></text><feedback format="html"><text>Incorrect — there is no defaultOption prop.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[In the <code>initialValue</code> prop on <code>&lt;select&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <!-- SECTION B: Sprint Quiz (from WebPro_Week13_Fri_SprintQuiz.html — React Router real questions) -->
+  <question type="multichoice">
+    <name><text>W13-B1: BrowserRouter wraps app</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>&lt;BrowserRouter&gt;</code> do when it wraps your React app?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[BrowserRouter provides the routing context (history, location, match) to all descendant components using the HTML5 History API. It must wrap the entire app (or the routing portion) for React Router hooks like useNavigate and useParams to work.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Provides routing context (history, location) to all descendant components using the HTML5 History API]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Renders all routes as browser tabs]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates a sandboxed iframe for client-side routing]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Automatically fetches page content from the server on navigation]]></text><feedback format="html"><text>Incorrect — it is client-side routing.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-B2: Routes vs Switch</text></name>
+    <questiontext format="html"><text><![CDATA[In React Router v6, what replaced <code>&lt;Switch&gt;</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[React Router v6 replaced <Switch> with <Routes>. <Routes> is smarter: it picks the BEST matching route (not just the first), supports relative paths in nested routes, and requires element={} prop instead of component={}. All direct children of <Routes> must be <Route> elements.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;Routes&gt;</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;Router&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;Navigate&gt;</code>]]></text><feedback format="html"><text>Incorrect — Navigate is for programmatic redirection.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;Outlet&gt;</code>]]></text><feedback format="html"><text>Incorrect — Outlet renders nested routes.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-B3: Link vs anchor tag</text></name>
+    <questiontext format="html"><text><![CDATA[Why use <code>&lt;Link to='/dashboard'&gt;</code> instead of <code>&lt;a href='/dashboard'&gt;</code> in React Router?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<Link> performs client-side navigation without a full page reload — it updates the URL and renders the new route component in-memory. <a href> causes a full HTTP request and page reload, losing all React state and triggering a fresh load. Use <Link> for internal navigation.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;Link&gt;</code> navigates without a page reload (client-side); <code>&lt;a href&gt;</code> causes a full page reload]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;Link&gt;</code> is styled differently than <code>&lt;a&gt;</code> by default]]></text><feedback format="html"><text>Incorrect — it renders an &lt;a&gt; tag with the same default styling.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;Link&gt;</code> can navigate to external URLs; <code>&lt;a&gt;</code> cannot]]></text><feedback format="html"><text>Incorrect — it's the opposite.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;Link&gt;</code> prefetches the route before the user clicks]]></text><feedback format="html"><text>Incorrect — basic Link doesn't prefetch.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-B4: dynamic route parameter</text></name>
+    <questiontext format="html"><text><![CDATA[How do you define a dynamic route parameter in React Router v6?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Use a colon prefix: <Route path="/blog/:id" element={<BlogPost />} />. The :id part is a dynamic parameter. To access it in the component, use the useParams() hook: const { id } = useParams(). The parameter value is always a string.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;Route path="/blog/:id" element={&lt;BlogPost /&gt;} /&gt;</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;Route path="/blog/{id}" element={&lt;BlogPost /&gt;} /&gt;</code>]]></text><feedback format="html"><text>Incorrect — React Router uses : not {}.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;Route path="/blog/[id]" element={&lt;BlogPost /&gt;} /&gt;</code>]]></text><feedback format="html"><text>Incorrect — that is Next.js syntax, not React Router.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;Route path="/blog/*" param="id" element={&lt;BlogPost /&gt;} /&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-B5: useParams hook</text></name>
+    <questiontext format="html"><text><![CDATA[Given <code>&lt;Route path="/post/:postId"&gt;</code>, how do you access the <code>postId</code> value inside the component?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[useParams() returns an object containing all URL parameters for the current route. The destructuring { postId } extracts the value. Note: URL parameters are always strings — convert with parseInt(postId) if you need a number.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>const { postId } = useParams()</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>const postId = useRoute().params.postId</code>]]></text><feedback format="html"><text>Incorrect — there is no useRoute hook in React Router.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>const postId = props.match.params.postId</code>]]></text><feedback format="html"><text>Incorrect — this was the v5 class component API; v6 uses useParams.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>const { postId } = useLocation()</code>]]></text><feedback format="html"><text>Incorrect — useLocation gives pathname/search/state, not route params.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-B6: navigate replace</text></name>
+    <questiontext format="html"><text><![CDATA[How do you navigate to <code>/home</code> without adding to the browser's history (so the back button doesn't go to the previous page)?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[navigate('/home', { replace: true }) replaces the current history entry instead of pushing a new one. The browser's back button skips this navigation. Used after login (replace the login page so back doesn't return to it) or for redirects.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>navigate('/home', { replace: true })</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>navigate('/home', { noHistory: true })</code>]]></text><feedback format="html"><text>Incorrect — noHistory is not a valid option.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>navigate('/home'); history.clear();</code>]]></text><feedback format="html"><text>Incorrect — there is no history.clear() in React Router.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;Navigate to="/home" /&gt;</code>]]></text><feedback format="html"><text>Incorrect — this would still push to history by default without replace prop.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-B7: catch-all route</text></name>
+    <questiontext format="html"><text><![CDATA[How do you create a 404 "Not Found" page that displays for unmatched routes?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[In React Router v6, use path="*" as the last <Route> inside <Routes>. The * wildcard matches any path not matched by previous routes. It must be last — Routes picks the best match, so more specific routes above it take priority.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;Route path="*" element={&lt;NotFound /&gt;} /&gt;</code> as the last route]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;Route path="/404" element={&lt;NotFound /&gt;} /&gt;</code>]]></text><feedback format="html"><text>Incorrect — this only matches /404, not all unmatched routes.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;Route default element={&lt;NotFound /&gt;} /&gt;</code>]]></text><feedback format="html"><text>Incorrect — there is no default prop on Route.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;Route path="/" exact={false} element={&lt;NotFound /&gt;} /&gt;</code>]]></text><feedback format="html"><text>Incorrect — exact is not needed in v6; path="*" is the correct approach.</text></feedback></answer>
+  </question>
+
+  <!-- SECTION C: Slide Quiz -->
+  <question type="multichoice">
+    <name><text>W13-C1: uncontrolled defaultValue</text></name>
+    <questiontext format="html"><text><![CDATA[What is the difference between <code>value</code> and <code>defaultValue</code> props on a React input?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[value makes the input controlled — React manages its value via state and onChange. defaultValue makes it uncontrolled — sets the initial value but then React leaves DOM in control. Use defaultValue for simple cases; controlled inputs for form validation and programmatic control.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>value</code> = controlled (React manages it); <code>defaultValue</code> = uncontrolled (sets initial value, DOM manages it)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical — <code>defaultValue</code> is just a React alias for the HTML <code>value</code> attribute]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>defaultValue</code> is used for server-side rendering; <code>value</code> is for client-side only]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>value</code> is for text inputs; <code>defaultValue</code> is for checkboxes and radio buttons]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-C2: Outlet for nested routes</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>&lt;Outlet /&gt;</code> do in a React Router v6 layout component?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<Outlet /> is a placeholder where nested child routes render. When you have a parent <Route> with children routes, the parent's component contains <Outlet /> where the matching child route's element appears. This enables layout components (nav + sidebar + content area).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Renders the matching child (nested) route's element in the parent component]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates a dropdown menu for all available routes]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Provides a loading placeholder while the route's component loads]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Redirects to the first child route automatically]]></text><feedback format="html"><text>Incorrect — that is what index routes do.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-C3: Link vs NavLink</text></name>
+    <questiontext format="html"><text><![CDATA[What additional behavior does <code>&lt;NavLink&gt;</code> provide over <code>&lt;Link&gt;</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[NavLink automatically adds an "active" class (or the class you specify) to the link when its to path matches the current URL. This makes it easy to style active navigation items (highlighted tab, bold text). Link doesn't add any active class automatically.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Automatically adds an "active" CSS class when its path matches the current URL]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[NavLink supports external URLs; Link only supports internal routes]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[NavLink is accessible (has aria attributes); Link is not]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[NavLink uses the History API; Link uses hash routing]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-C4: useSearchParams</text></name>
+    <questiontext format="html"><text><![CDATA[Which React Router hook reads URL query parameters like <code>?page=2&sort=asc</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[useSearchParams() returns [searchParams, setSearchParams]. Read values with searchParams.get('page'). Update with setSearchParams({ page: 3 }). This is similar to useState but for the URL query string — allows shareable/bookmarkable filtered/paginated views.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>useSearchParams()</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useQueryString()</code>]]></text><feedback format="html"><text>Incorrect — this hook doesn't exist in React Router.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useParams()</code>]]></text><feedback format="html"><text>Incorrect — useParams reads path parameters (:id), not query strings.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useLocation().query</code>]]></text><feedback format="html"><text>Incorrect — useLocation() has .search (the raw string), not .query.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-C5: form validation pattern</text></name>
+    <questiontext format="html"><text><![CDATA[What is the common pattern for custom form validation in React?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Build an errors object in the submit handler: check each field, add to errors if invalid, call setErrors(errors), and return early if errors is non-empty. Display errors next to fields using {errors.email && <span>{errors.email}</span>}. This keeps validation logic centralized.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Build an errors object, call setErrors(), return early if errors exist, display errors next to fields]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Use the HTML required attribute and rely on the browser to validate]]></text><feedback format="html"><text>Incorrect — this is HTML validation, not custom React validation.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Throw an error from the onChange handler when validation fails]]></text><feedback format="html"><text>Incorrect — throwing in event handlers causes crashes.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Use setCustomValidity() on each input ref]]></text><feedback format="html"><text>Incorrect — that is for the Constraint Validation API, not standard React validation.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W13-C6: useRef in forms</text></name>
+    <questiontext format="html"><text><![CDATA[What is a good use case for <code>useRef</code> in React forms?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[useRef gives you direct DOM access without causing re-renders. In forms: programmatically focusing an input (inputRef.current.focus()), accessing form values in uncontrolled inputs (inputRef.current.value), or measuring element dimensions. Unlike useState, changing a ref's .current doesn't trigger a re-render.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Programmatically focusing an input field or accessing its DOM value without causing a re-render]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Storing form validation rules that persist between renders]]></text><feedback format="html"><text>Incorrect — that would use useState or useMemo.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Submitting the form automatically without a button]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creating a controlled input that tracks all user keystrokes]]></text><feedback format="html"><text>Incorrect — that would cause re-renders and uses useState.</text></feedback></answer>
+  </question>
+
+</quiz>

@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WebPro Week 8: Fetch API & async/await + Lab: API Project | K0126_002 -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/Week8 Fetch API and Async Await</text></category>
+    <info format="html"><text></text></info>
+  </question>
+
+  <!-- SECTION A: Weekly Quiz -->
+  <question type="multichoice">
+    <name><text>W8-A1: fetch returns</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>fetch(url)</code> return?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[fetch() returns a Promise that resolves to a Response object. The Response contains status, headers, and methods like .json() or .text() to read the body. The Promise rejects only on network errors — HTTP errors (404, 500) still resolve, so you must check response.ok.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A Promise that resolves to a Response object]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The JSON data from the URL directly]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[An XMLHttpRequest object]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A callback function to handle the response]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-A2: async function</text></name>
+    <questiontext format="html"><text><![CDATA[What does the <code>async</code> keyword before a function declaration do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[async makes a function automatically return a Promise. Inside the function, await can be used to pause execution until a Promise resolves. Even if you return a plain value, the function wraps it in a resolved Promise.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Makes the function return a Promise and allows use of <code>await</code> inside it]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Makes the function run in a separate thread]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Prevents the function from blocking the UI]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Allows the function to accept callback parameters]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-A3: await keyword</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>await</code> do inside an async function?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[await pauses execution of the async function until the Promise resolves, then returns the resolved value. The event loop is not blocked — other code can run while waiting. It makes asynchronous code read like synchronous code.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Pauses the async function until the Promise resolves, returning the resolved value]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Blocks the entire JavaScript event loop until the Promise completes]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates a new Promise from the value that follows it]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Converts a callback-based function to return a Promise]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-A4: response.ok check</text></name>
+    <questiontext format="html"><text><![CDATA[Why must you check <code>response.ok</code> after <code>await fetch(url)</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[fetch() only rejects on network failures (no internet, DNS failure). HTTP error responses (404 Not Found, 500 Server Error) still resolve the Promise — response.ok is false and you must handle them manually. Without checking, you'd silently process error responses as valid data.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[fetch() doesn't reject on HTTP errors (404, 500) — only network failures reject; response.ok detects HTTP errors]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[response.ok tells you if the JSON was parsed correctly]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[fetch() rejects on all errors; response.ok just confirms the status code]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[response.ok is needed to unlock the response body for reading]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-A5: Promise.all</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>Promise.all([p1, p2, p3])</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Promise.all runs all promises concurrently and resolves with an array of results when ALL resolve. If ANY promise rejects, Promise.all immediately rejects. Use it when you need multiple independent async operations all to succeed.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Runs all promises concurrently, resolving with all results when all succeed; rejects if any fail]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Runs promises sequentially and resolves when the first one succeeds]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates a new promise from an array of plain values]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Resolves with the fastest-completing promise and cancels the others]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-A6: try/catch with async/await</text></name>
+    <questiontext format="html"><text><![CDATA[How do you handle errors in an <code>async/await</code> function?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Wrap await calls in try/catch. The catch block receives the rejection reason (error). This handles both network errors and manually thrown errors (e.g., throw new Error('Not found') after checking !response.ok). The finally block runs regardless of success/failure.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Wrap <code>await</code> calls in a <code>try/catch</code> block]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Add a <code>.catch()</code> after the <code>await</code> expression]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Use <code>window.onerror</code> to globally catch all async errors]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[async functions cannot throw errors — they always succeed]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-A7: JSON.parse</text></name>
+    <questiontext format="html"><text><![CDATA[When using <code>fetch</code>, why do you call <code>response.json()</code> and not <code>JSON.parse(response)</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[response.json() reads the response body stream and parses it as JSON, returning a Promise. The body is a ReadableStream, not a string. JSON.parse() expects a string — passing the Response object would fail. response.text() gives the raw string if needed.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The response body is a ReadableStream; <code>response.json()</code> reads and parses it asynchronously as a Promise]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>JSON.parse()</code> is deprecated in modern browsers]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>response.json()</code> validates the JSON schema; <code>JSON.parse()</code> does not]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They work the same way — either can be used]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION B: Sprint Quiz -->
+  <question type="multichoice">
+    <name><text>W8-B1: Promise chaining</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>.then(callback)</code> return when called on a Promise?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[.then() returns a new Promise that resolves with the callback's return value. This enables chaining: p.then(a).then(b).then(c). If the callback returns a Promise, the chain waits for it to settle before continuing.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A new Promise that resolves with the callback's return value (enabling chaining)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The same Promise the original .then() was called on]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The callback's return value directly (not a Promise)]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[undefined]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-B2: REST API GET request with headers</text></name>
+    <questiontext format="html"><text><![CDATA[Which fetch options object sends a GET request with an Authorization header?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[GET is the default method, but headers must be passed explicitly. The options object has method, headers, and body properties. GET requests cannot have a body. Bearer tokens go in the Authorization header.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>{ method: 'GET', headers: { 'Authorization': 'Bearer token' } }</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>{ type: 'GET', auth: 'Bearer token' }</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>{ method: 'GET', body: { Authorization: 'Bearer token' } }</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>{ request: 'GET', token: 'Bearer token' }</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-B3: POST with JSON body</text></name>
+    <questiontext format="html"><text><![CDATA[What is the correct way to send JSON data in a POST request with fetch?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[To POST JSON: set method to 'POST', Content-Type header to 'application/json', and body to JSON.stringify(data). The server uses Content-Type to know how to parse the body. Forgetting JSON.stringify sends the string "[object Object]".]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>{ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>{ method: 'POST', json: data }</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>{ method: 'POST', body: data }</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>{ method: 'POST', data: JSON.stringify(data), type: 'json' }</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-B4: Promise.race</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>Promise.race([p1, p2])</code> resolve with?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Promise.race resolves or rejects with the result of whichever promise settles first. Use it for timeout patterns: race a fetch against a timer Promise that rejects after N seconds. The other promises continue running (they cannot be cancelled) but are ignored.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The result of whichever promise settles first (resolves or rejects)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[An array of all settled promise results]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Only if all promises resolve successfully]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The slowest promise to ensure complete data]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-B5: event loop</text></name>
+    <questiontext format="html"><text><![CDATA[Why can JavaScript handle asynchronous operations without multiple threads?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[JavaScript is single-threaded but uses the event loop. Async operations (timers, fetch, I/O) are offloaded to browser APIs. When complete, their callbacks are queued in the macrotask/microtask queue. The event loop picks them up when the call stack is empty. No multi-threading needed.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The event loop queues async callbacks and executes them when the call stack is empty]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[JavaScript uses hidden worker threads managed by the browser]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[async functions run on the GPU for parallel processing]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[JavaScript pauses all synchronous code when an async operation starts]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-B6: AbortController</text></name>
+    <questiontext format="html"><text><![CDATA[What is an <code>AbortController</code> used for with the Fetch API?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[AbortController provides a signal that can cancel an in-flight fetch. Pass signal: controller.signal to fetch(), then call controller.abort() to cancel. The fetch Promise rejects with an AbortError. Used to cancel requests when a component unmounts (React useEffect cleanup) or when a user navigates away.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[To cancel an in-flight fetch request (by passing its signal and calling .abort())]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To set a custom timeout for fetch requests]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To retry failed requests automatically]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To queue multiple fetch requests and execute them in order]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-B7: Promise.allSettled</text></name>
+    <questiontext format="html"><text><![CDATA[How does <code>Promise.allSettled()</code> differ from <code>Promise.all()</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Promise.allSettled waits for ALL promises to settle (resolve OR reject) and always resolves with an array of {status, value/reason} objects. It never rejects. Promise.all rejects immediately if any promise rejects. allSettled is better when you want results for all even if some fail.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[allSettled always resolves with results for all promises (success or failure); Promise.all rejects on first failure]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[allSettled runs promises sequentially; Promise.all runs them in parallel]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[allSettled only resolves if at least one promise succeeds]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical — allSettled is just an alias for Promise.all]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION C: Slide Quiz -->
+  <question type="multichoice">
+    <name><text>W8-C1: REST API methods</text></name>
+    <questiontext format="html"><text><![CDATA[In a REST API, which HTTP method is used to UPDATE an entire resource?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[REST conventions: GET=read, POST=create, PUT=replace entire resource, PATCH=update part of resource, DELETE=delete. PUT typically requires sending the full resource body. PATCH sends only the changed fields.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[PUT (replaces the entire resource)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[POST (creates a new resource)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[GET (retrieves the resource)]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[SEND (custom method for updates)]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-C2: JSON.stringify</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>JSON.stringify({ name: 'Kim', age: 20 })</code> return?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[JSON.stringify converts a JavaScript object to a JSON string. The result is '{"name":"Kim","age":20}'. Functions, undefined, and symbols are omitted. This is what you must pass as the fetch body — the network can only transport strings/bytes, not JS objects.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The string <code>'{"name":"Kim","age":20}'</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A new JavaScript object (copy of the original)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A Base64-encoded string of the object]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>'[object Object]'</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-C3: HTTP status codes</text></name>
+    <questiontext format="html"><text><![CDATA[Which HTTP status code indicates a successfully created resource?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[201 Created is the standard response for a successful POST that created a resource. 200 OK is for general success. 204 No Content is for DELETE/PUT with no response body. 400 Bad Request is for invalid input.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[201 Created]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[200 OK]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[204 No Content]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[301 Moved Permanently]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-C4: loading state pattern</text></name>
+    <questiontext format="html"><text><![CDATA[When fetching data in a web app, what three states should you typically track in the UI?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The three states: loading (show spinner), error (show error message), and data/success (show the fetched data). Without these, users see a blank screen or stale data while waiting. This pattern is fundamental in React and vanilla JS data fetching.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Loading, error, and data (success)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Pending, resolved, and rejected]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Start, progress, and complete]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Request, response, and render]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-C5: CORS preflight</text></name>
+    <questiontext format="html"><text><![CDATA[What triggers a CORS preflight OPTIONS request?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[A preflight OPTIONS request is sent before "non-simple" requests: those with methods other than GET/POST/HEAD, custom headers (like Authorization or Content-Type: application/json), or request bodies with non-standard content types. The server must respond with appropriate Access-Control headers.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Non-simple requests: custom headers (like Authorization), PUT/DELETE methods, or Content-Type: application/json]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Every cross-origin request automatically sends a preflight]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Only when the server returns a 403 Forbidden error]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Only when the user is not authenticated]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W8-C6: async IIFE</text></name>
+    <questiontext format="html"><text><![CDATA[Why do developers sometimes use <code>(async () => { await ...; })()</code> at module level?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[await cannot be used at the top level of a regular script (only inside async functions). An immediately-invoked async function expression (IIFE) wraps top-level async code, enabling await without top-level await support. Modern ES modules now support top-level await natively.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[To use <code>await</code> at the top level where it is not natively supported (non-module scripts)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To run code before the DOM is loaded]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To prevent variable name conflicts in global scope]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To ensure the function only runs once per page load]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+</quiz>

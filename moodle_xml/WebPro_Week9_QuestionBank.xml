@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WebPro Week 9: Git & Version Control + GitHub Pages & Deployment | K0126_002 -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/Week9 Git Version Control and GitHub Pages</text></category>
+    <info format="html"><text></text></info>
+  </question>
+
+  <!-- SECTION A: Weekly Quiz -->
+  <question type="multichoice">
+    <name><text>W9-A1: git init</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>git init</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[git init creates a new, empty Git repository in the current directory (creates a hidden .git folder). This is the starting point for version controlling a project. It does not connect to any remote repository.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Creates a new, empty Git repository (hidden .git folder) in the current directory]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Clones a repository from GitHub to your machine]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates the first commit in a repository]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Initializes a connection to a remote repository]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-A2: staging area</text></name>
+    <questiontext format="html"><text><![CDATA[What is the purpose of the Git staging area (index)?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The staging area (index) is an intermediate step between your working directory and the commit history. You stage files with git add to prepare exactly what will go into the next commit. This allows you to commit only some changed files, not everything at once.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[An intermediate area where you prepare exactly which changes will go into the next commit]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A backup copy of the repository stored on GitHub]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A list of commits waiting to be pushed to remote]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A temporary branch for untested code]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-A3: git commit</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>git commit -m "Add login form"</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[git commit saves the staged changes as a permanent snapshot in the repository's history with the given message. Each commit has a unique SHA hash. The message should describe WHAT changed and WHY. Commits are local until pushed to a remote.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Saves the staged changes as a permanent snapshot in the local repository history]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Saves changes and immediately pushes them to GitHub]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates a new branch named "Add login form"]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Stages all modified files for the next commit]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-A4: branching</text></name>
+    <questiontext format="html"><text><![CDATA[What is the purpose of Git branches?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Branches allow parallel development — each branch is an independent line of work. Teams use branches for features, bug fixes, and experiments without affecting the main/stable branch. Branches are lightweight pointers to commits and are cheap to create and merge.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[To enable parallel, independent lines of development without affecting the main branch]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To back up the repository to multiple servers simultaneously]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To encrypt different parts of the codebase separately]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To split large files into smaller chunks for storage]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-A5: merge vs rebase</text></name>
+    <questiontext format="html"><text><![CDATA[What is the key difference between <code>git merge</code> and <code>git rebase</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[merge combines branches by creating a merge commit, preserving the full history of both branches. rebase replays commits on top of another branch, creating a linear history. Use merge for shared branches (preserve history), rebase for local/feature branches (clean history). Never rebase public commits.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[merge preserves full branch history with a merge commit; rebase replays commits for a linear history]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[merge is for local changes; rebase is for pushing to remote]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[merge squashes all commits into one; rebase preserves each commit]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical — rebase is just faster than merge]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-A6: GitHub Pages deployment</text></name>
+    <questiontext format="html"><text><![CDATA[What type of sites can GitHub Pages host for free?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[GitHub Pages hosts static sites — HTML, CSS, and JavaScript files. It cannot run server-side code (Node.js, PHP, Python, databases). Perfect for portfolios, documentation, and project demos. The URL follows the pattern: username.github.io/repo-name.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Static sites only (HTML, CSS, JavaScript — no server-side code or databases)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Full-stack sites with Node.js and MongoDB]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[PHP and MySQL sites]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Python Flask and Django applications]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-A7: .gitignore</text></name>
+    <questiontext format="html"><text><![CDATA[What is the purpose of a <code>.gitignore</code> file?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[.gitignore lists patterns of files and directories that Git should NOT track. Common entries: node_modules/ (huge, regenerable), .env (secrets), .DS_Store (OS files), dist/ (build output). Ignored files are not staged, committed, or pushed to remote.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Specifies file/directory patterns that Git should not track or commit (e.g., node_modules, .env)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Hides sensitive files from other developers on GitHub]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Tells Git which files to delete after committing]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Configures which branches are ignored during merge]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION B: Sprint Quiz -->
+  <question type="multichoice">
+    <name><text>W9-B1: git clone</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>git clone https://github.com/user/repo.git</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[git clone creates a local copy of the remote repository, including all branches, commits, and history. It automatically sets up origin as the remote alias. After cloning, you can immediately start working.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Creates a local copy of the remote repository with all history and sets origin remote]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Downloads only the latest commit without history]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates a fork of the repository on GitHub]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Copies the repository to a new branch]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-B2: git pull</text></name>
+    <questiontext format="html"><text><![CDATA[What is <code>git pull</code> equivalent to?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[git pull = git fetch + git merge. fetch downloads remote changes without applying them. merge integrates them into your current branch. Using git fetch + git merge separately gives you more control — you can inspect changes before merging.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>git fetch</code> + <code>git merge</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>git clone</code> + <code>git checkout</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>git add</code> + <code>git commit</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>git push</code> in reverse]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-B3: git status</text></name>
+    <questiontext format="html"><text><![CDATA[What information does <code>git status</code> show?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[git status shows: (1) the current branch, (2) staged changes (ready to commit), (3) unstaged modifications to tracked files, and (4) untracked files. It's the first command to run to understand your working tree state.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Current branch, staged changes, unstaged modifications, and untracked files]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The commit history of the current branch]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The diff of all changes since the last push]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The list of remote branches on GitHub]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-B4: fork vs clone</text></name>
+    <questiontext format="html"><text><![CDATA[What is the difference between forking and cloning a GitHub repository?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Fork: creates a copy of a repository in your own GitHub account (server-side). Used to contribute to someone else's project (fork → clone → change → pull request). Clone: creates a local copy on your machine. You clone your fork or the original repo to work on it locally.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Fork copies the repo to your GitHub account; clone copies it to your local machine]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are the same — both create a local copy]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Fork creates a local branch; clone creates a remote copy]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Clone requires write access; fork does not]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-B5: conflict resolution</text></name>
+    <questiontext format="html"><text><![CDATA[When does a merge conflict occur in Git?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[A merge conflict occurs when two branches have changed the SAME line of the SAME file differently. Git cannot automatically decide which version to keep. The file is marked with conflict markers (<<<<<<<, =======, >>>>>>>) that you must manually resolve before completing the merge.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[When two branches have conflicting changes to the same lines of the same file]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[When you try to push to a branch you don't have write access to]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[When you have too many commits in a branch before merging]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[When you merge a branch with a different number of files]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-B6: git log</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>git log --oneline</code> display?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[git log --oneline shows a compact view: each commit on one line with its short SHA hash and commit message. Great for a quick overview of the commit history. Add --graph for ASCII branch visualization, and --all to see all branches.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A compact list of commits with short SHA hash and message, one commit per line]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The diff of the last commit only]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A list of all branches in the repository]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The number of commits made by each contributor]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-B7: pull request</text></name>
+    <questiontext format="html"><text><![CDATA[What is a Pull Request (PR) on GitHub?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[A Pull Request is a proposal to merge changes from one branch into another. It allows team members to review code, discuss changes, run automated tests, and approve before merging. PRs are the central collaboration mechanism in GitHub-based workflows.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A proposal to merge branch changes with a code review discussion before merging]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A request to pull (download) the latest changes from a remote to your local machine]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A GitHub notification that a collaborator has changed your repository]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[An automatic merge performed when two branches are compatible]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION C: Slide Quiz -->
+  <question type="multichoice">
+    <name><text>W9-C1: git stash</text></name>
+    <questiontext format="html"><text><![CDATA[When would you use <code>git stash</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[git stash temporarily saves uncommitted changes (staged and unstaged) so you can switch branches with a clean working directory. Use git stash pop to restore them. Useful when you need to quickly switch context without committing half-finished work.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[To temporarily save uncommitted changes so you can switch branches with a clean working directory]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To save a copy of the repository to a USB drive]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To encrypt sensitive files before committing]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To delete the last commit without losing the files]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-C2: GitHub Actions</text></name>
+    <questiontext format="html"><text><![CDATA[What is GitHub Actions used for?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[GitHub Actions is a CI/CD platform that automates workflows triggered by GitHub events (push, PR, release). Common uses: running tests on every push, building and deploying to GitHub Pages or cloud platforms, linting code, sending notifications.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Automating workflows (CI/CD) triggered by GitHub events like push or pull request]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Managing user permissions on a GitHub repository]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Automatically resolving merge conflicts]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Tracking issues and project milestones]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-C3: semantic versioning</text></name>
+    <questiontext format="html"><text><![CDATA[In semantic versioning (SemVer), what does the MINOR version bump indicate in <code>v2.3.0</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[SemVer format: MAJOR.MINOR.PATCH. MAJOR = breaking change. MINOR = new backward-compatible features. PATCH = backward-compatible bug fix. v2.3.0 → v2.4.0 means new features were added without breaking existing API.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[New backward-compatible features were added (the "3" in v2.3.0)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A breaking change that is incompatible with previous versions]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A backward-compatible bug fix]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Security patches only]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-C4: git revert vs reset</text></name>
+    <questiontext format="html"><text><![CDATA[Why is <code>git revert</code> preferred over <code>git reset</code> for undoing changes on a shared branch?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[git revert creates a NEW commit that undoes the changes, preserving history — safe for shared branches. git reset moves the branch pointer backward, rewriting history — dangerous on shared branches because it conflicts with others' copies. Only reset local/private branches.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[revert adds a new commit to undo changes (safe, history preserved); reset rewrites history (dangerous on shared branches)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[revert is faster; reset requires more disk space]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[revert works on remote branches; reset only works locally]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical — revert is just the alias for reset --soft]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-C5: custom domain GitHub Pages</text></name>
+    <questiontext format="html"><text><![CDATA[How do you configure a custom domain (e.g., mysite.com) for a GitHub Pages site?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Add a CNAME file containing your custom domain to the repository root, then configure your domain registrar's DNS to point to GitHub's IP addresses (A records for apex domain, or CNAME for subdomain). GitHub Pages generates a free TLS certificate automatically.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Add a CNAME file with the domain and update DNS records at your registrar to point to GitHub]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Purchase the domain from GitHub and it configures automatically]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Set the custom domain in package.json under "homepage"]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Custom domains require a GitHub Pro paid plan]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W9-C6: commit message best practice</text></name>
+    <questiontext format="html"><text><![CDATA[Which commit message follows Git best practices?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Best practices: (1) Subject line ≤50 characters, imperative mood ("Add" not "Added"), no period. (2) Blank line, then body explaining WHY. Avoid vague messages like "fix", "update", "changes". The subject should complete "If applied, this commit will: <message>".]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA["Add user authentication with JWT tokens"]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA["fix"]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA["updated some stuff and also changed a few things in the login page and also the registration form now works better than before"]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA["WIP"]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+</quiz>

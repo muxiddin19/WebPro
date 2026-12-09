@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WebPro Week 14: API Integration with React + Introduction to Node.js | K0126_002 -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/Week14 API Integration React and Node.js Introduction</text></category>
+    <info format="html"><text></text></info>
+  </question>
+
+  <!-- SECTION A: Weekly Quiz (from WebPro_Week14_Mon_SprintQuiz.html — API Integration real questions) -->
+  <question type="multichoice">
+    <name><text>W14-A1: hook for fetch in React</text></name>
+    <questiontext format="html"><text><![CDATA[Which React hook is used to fetch data when a component mounts?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[useEffect with [] (empty dependency array) is the standard hook for fetching data on component mount. It runs once after the first render — equivalent to componentDidMount. The fetch happens after the component renders, so you need loading/error states.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>useEffect</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useState</code>]]></text><feedback format="html"><text>Incorrect — useState stores data, not fetches it.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useFetch</code>]]></text><feedback format="html"><text>Incorrect — there is no built-in useFetch hook in React.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>useCallback</code>]]></text><feedback format="html"><text>Incorrect — useCallback memoizes functions, it doesn't run side effects.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-A2: empty deps in useEffect for fetch</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>useEffect(() =&gt; { fetch(...) }, [])</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[useEffect with an empty dependency array runs ONCE after the initial render, equivalent to componentDidMount. Perfect for one-time data fetching when the component loads. It won't re-fetch on subsequent re-renders unless the component is unmounted and remounted.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Fetches once after the initial render (like componentDidMount)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Fetches on every render]]></text><feedback format="html"><text>Incorrect — that is useEffect without a dependency array.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Never fetches — an empty array disables the effect]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Fetches when the component unmounts]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-A3: parsing JSON response</text></name>
+    <questiontext format="html"><text><![CDATA[After <code>const res = await fetch(url)</code>, how do you get the JSON data?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[await res.json() reads the response body stream and parses it as JSON. It returns a Promise, so you must await it. The body can only be read once — calling .json() a second time throws an error.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>const data = await res.json()</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>const data = JSON.parse(res)</code>]]></text><feedback format="html"><text>Incorrect — res is a Response object, not a string.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>const data = res.data</code>]]></text><feedback format="html"><text>Incorrect — Response objects have no .data property (that is Axios syntax).</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>const data = await res.text(); JSON.parse(data)</code>]]></text><feedback format="html"><text>Incorrect — this works but is unnecessarily verbose; res.json() is the standard.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-A4: response.ok check</text></name>
+    <questiontext format="html"><text><![CDATA[How do you detect HTTP errors (like 404 or 500) after a fetch call?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Check if response.ok is false. response.ok is true for 200-299 status codes. For 400+ and 500+ codes, response.ok is false but the Promise still resolves (doesn't throw). You must manually check: if (!res.ok) throw new Error(res.status).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Check <code>if (!response.ok)</code> — HTTP errors don't reject the fetch Promise]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Catch the error in the catch block — HTTP errors automatically throw]]></text><feedback format="html"><text>Incorrect — only network failures cause rejection.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Check <code>response.status === 200</code> only for success]]></text><feedback format="html"><text>Incorrect — response.ok is cleaner (covers all 200-299 codes).</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Set <code>errorMode: 'throw'</code> in the fetch options]]></text><feedback format="html"><text>Incorrect — no such option exists in fetch.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-A5: AbortController on unmount</text></name>
+    <questiontext format="html"><text><![CDATA[Why use <code>AbortController</code> in a React useEffect data fetch?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[When a component unmounts before a fetch completes (e.g., user navigates away), the fetch callback may still try to call setState on the unmounted component. AbortController cancels the in-flight request in the cleanup function, preventing this memory leak and "can't perform state update on unmounted component" warnings.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[To cancel the in-flight request when the component unmounts, preventing state updates on unmounted components]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To set a custom timeout for the fetch request]]></text><feedback format="html"><text>Incorrect — AbortController cancels requests, not sets timeouts (though it can be used for timeouts too).</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To retry the request automatically on failure]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To speed up the fetch by prioritizing it in the network queue]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-A6: POST creates resource</text></name>
+    <questiontext format="html"><text><![CDATA[In REST conventions, which HTTP method creates a new resource?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[POST is used to create new resources. The request body contains the resource data. A successful response is typically 201 Created with the created resource in the body. GET reads, POST creates, PUT/PATCH updates, DELETE removes.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[POST]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[PUT]]></text><feedback format="html"><text>Incorrect — PUT replaces an existing resource.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[CREATE]]></text><feedback format="html"><text>Incorrect — CREATE is not an HTTP method.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[GET]]></text><feedback format="html"><text>Incorrect — GET retrieves resources without modifying them.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-A7: Vite env variable</text></name>
+    <questiontext format="html"><text><![CDATA[In a Vite + React project, how do you define and access a client-side environment variable for an API key?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[In Vite, only variables prefixed with VITE_ are exposed to the browser. Define: VITE_API_KEY=abc in .env. Access: import.meta.env.VITE_API_KEY. Never commit .env to git — add it to .gitignore. For secrets, keep them server-side.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Define <code>VITE_KEY=value</code> in <code>.env</code>; access with <code>import.meta.env.VITE_KEY</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Define <code>REACT_APP_KEY=value</code> in <code>.env</code>; access with <code>process.env.REACT_APP_KEY</code>]]></text><feedback format="html"><text>Incorrect — that is Create React App syntax, not Vite.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Define <code>KEY=value</code> anywhere in <code>.env</code>; all variables are automatically available]]></text><feedback format="html"><text>Incorrect — only VITE_ prefixed variables are exposed to the browser.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Import the .env file directly: <code>import env from '.env'</code>]]></text><feedback format="html"><text>Incorrect — .env files are processed by Vite at build time, not imported.</text></feedback></answer>
+  </question>
+
+  <!-- SECTION B: Sprint Quiz (from WebPro_Week14_Fri_SprintQuiz.html — Node.js real questions) -->
+  <question type="multichoice">
+    <name><text>W14-B1: CommonJS export</text></name>
+    <questiontext format="html"><text><![CDATA[In Node.js CommonJS modules, how do you export a function named <code>greet</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[CommonJS exports: module.exports = { greet } (or module.exports.greet = greet). The require() function on the other end receives this exports object. This differs from ES module syntax (export function greet...) which uses import/export keywords.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>module.exports = { greet }</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>export function greet() {}</code>]]></text><feedback format="html"><text>Incorrect — this is ES module syntax, not CommonJS.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>exports.default = { greet }</code>]]></text><feedback format="html"><text>Incorrect — that is a named export of default, mixing CommonJS patterns.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>global.greet = greet</code>]]></text><feedback format="html"><text>Incorrect — this pollutes the global namespace, not a module export.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-B2: CommonJS require</text></name>
+    <questiontext format="html"><text><![CDATA[How do you import a function <code>fn</code> from <code>./utils.js</code> using CommonJS?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[CommonJS imports use require(): const { fn } = require('./utils'). Node.js adds .js extension automatically, so './utils' and './utils.js' both work. require() is synchronous — the module is loaded and evaluated before code continues.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>const { fn } = require('./utils')</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>import { fn } from './utils'</code>]]></text><feedback format="html"><text>Incorrect — this is ES module syntax.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>const fn = load('./utils').fn</code>]]></text><feedback format="html"><text>Incorrect — load() doesn't exist in Node.js.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>include './utils' as { fn }</code>]]></text><feedback format="html"><text>Incorrect — include is not JavaScript syntax.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-B3: path.join</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>path.join()</code> do in Node.js?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[path.join() combines path segments using the correct OS separator (/ on Unix, \ on Windows). It also normalizes ./ and ../ segments. Always use path.join() instead of string concatenation for file paths — otherwise your code breaks when deployed to a different OS.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Joins path segments using the correct OS-specific separator (/ or \)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sends a file over HTTP using the Node.js built-in server]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Checks if a file path exists on the filesystem]]></text><feedback format="html"><text>Incorrect — that is fs.existsSync().</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates all missing directories in a path]]></text><feedback format="html"><text>Incorrect — that is fs.mkdirSync() with recursive option.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-B4: npm init -y</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>npm init -y</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[npm init -y creates a package.json file with default values (name from folder, version 1.0.0, etc.) without asking any prompts. The -y flag answers "yes" to all questions. package.json is the Node.js project manifest — it tracks name, version, scripts, and dependencies.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Creates a <code>package.json</code> with default values without interactive prompts]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Installs all packages listed in an existing <code>package.json</code>]]></text><feedback format="html"><text>Incorrect — that is <code>npm install</code>.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates a new Git repository with a default Node.js .gitignore]]></text><feedback format="html"><text>Incorrect — npm does not manage git.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Initializes a Yarn workspace with default configuration]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-B5: dependencies vs devDependencies</text></name>
+    <questiontext format="html"><text><![CDATA[What is the difference between <code>dependencies</code> and <code>devDependencies</code> in <code>package.json</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[dependencies are required for the app to run in production (express, react). devDependencies are only needed during development (jest, eslint, nodemon). npm install --save-dev adds to devDependencies. In production deployment, you can skip devDeps with npm install --production.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[dependencies are needed in production; devDependencies are only needed during development (testing, linting, build tools)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[dependencies are frontend packages; devDependencies are backend packages]]></text><feedback format="html"><text>Incorrect — the distinction is production vs development, not frontend vs backend.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical — the split is just for organization]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[devDependencies are installed globally; dependencies are local to the project]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-B6: .gitignore node_modules</text></name>
+    <questiontext format="html"><text><![CDATA[Why should you add <code>node_modules/</code> to <code>.gitignore</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[node_modules can contain tens of thousands of files and hundreds of MB. It's regenerated from package.json by running npm install. Committing it wastes space, slows down git operations, and causes merge conflicts. Anyone cloning the repo runs npm install to get dependencies.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[It can be very large and is regenerated from package.json via <code>npm install</code> — no need to commit it]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[node_modules contains private code that cannot be shared publicly]]></text><feedback format="html"><text>Incorrect — it contains open-source packages, not private code.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Git cannot track binary files inside node_modules]]></text><feedback format="html"><text>Incorrect — git can track any file; we just choose not to for size reasons.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[node_modules is automatically synced by npm from the registry without git]]></text><feedback format="html"><text>Incorrect — npm doesn't auto-sync; you run npm install manually.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-B7: enabling ES modules in Node</text></name>
+    <questiontext format="html"><text><![CDATA[How do you enable ES module syntax (<code>import</code>/<code>export</code>) in a Node.js <code>.js</code> file?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Add "type": "module" to package.json. Then all .js files in the project use ES module syntax. Without it, Node.js defaults to CommonJS (require/module.exports). Alternatively, use .mjs extension for individual ES module files.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Add <code>"type": "module"</code> to <code>package.json</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Add <code>"modules": true</code> to <code>package.json</code>]]></text><feedback format="html"><text>Incorrect — the correct key is "type": "module".</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Run node with the <code>--es-modules</code> flag]]></text><feedback format="html"><text>Incorrect — no such flag exists.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Import Babel and configure it to transform ES modules]]></text><feedback format="html"><text>Incorrect — modern Node.js supports ES modules natively without Babel.</text></feedback></answer>
+  </question>
+
+  <!-- SECTION C: Slide Quiz -->
+  <question type="multichoice">
+    <name><text>W14-C1: loading/error/data pattern</text></name>
+    <questiontext format="html"><text><![CDATA[What three state variables are typically used for data fetching in React?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Standard pattern: const [loading, setLoading] = useState(true); const [data, setData] = useState(null); const [error, setError] = useState(null). This covers all three states: initial/loading (show spinner), success (show data), failure (show error message).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>loading</code>, <code>error</code>, and <code>data</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>pending</code>, <code>resolved</code>, and <code>rejected</code>]]></text><feedback format="html"><text>Incorrect — those are Promise states, not React state variable names.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>fetching</code>, <code>success</code>, and <code>failure</code>]]></text><feedback format="html"><text>Incorrect — while valid names, loading/data/error is the most common convention.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>request</code>, <code>response</code>, and <code>status</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-C2: Node.js event loop</text></name>
+    <questiontext format="html"><text><![CDATA[What makes Node.js suitable for handling many concurrent requests?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Node.js uses a single-threaded, non-blocking event loop. I/O operations (file reads, network, database) are offloaded to the OS or worker threads; callbacks run when complete. This allows handling thousands of concurrent connections without spawning a thread per request (unlike traditional web servers).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Non-blocking I/O with a single-threaded event loop — I/O operations don't block while waiting for results]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Multi-threading — it spawns a new thread for each request]]></text><feedback format="html"><text>Incorrect — that is traditional server models, not Node.js.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[It runs in the browser alongside client code, sharing resources]]></text><feedback format="html"><text>Incorrect — Node.js runs on the server.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[It pre-fetches all data before the server starts accepting requests]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-C3: CORS header</text></name>
+    <questiontext format="html"><text><![CDATA[How does a server allow cross-origin requests from a React frontend?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The server must respond with the Access-Control-Allow-Origin header. In Express, use the cors npm package: app.use(cors()). CORS is enforced by the browser — the server must explicitly allow it. Without it, the browser blocks the response even if it arrives.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Set <code>Access-Control-Allow-Origin</code> response header on the server (e.g., using the Express cors middleware)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Disable CORS checking in the React app with a flag]]></text><feedback format="html"><text>Incorrect — CORS is enforced by the browser, not the client app.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Set <code>mode: 'no-cors'</code> in the fetch options]]></text><feedback format="html"><text>Incorrect — no-cors hides the response body, it doesn't fix CORS.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Use HTTPS instead of HTTP on both sides]]></text><feedback format="html"><text>Incorrect — CORS applies to same and different protocols.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-C4: POST Content-Type header</text></name>
+    <questiontext format="html"><text><![CDATA[When sending a POST request with JSON body using fetch, which header is required?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Content-Type: application/json tells the server how to parse the request body. Without it, the server may not parse the body correctly (or at all). Express's express.json() middleware reads this header to decide whether to parse the body as JSON.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>'Content-Type': 'application/json'</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>'Accept': 'application/json'</code>]]></text><feedback format="html"><text>Incorrect — Accept tells the server what format you WANT; Content-Type says what you're SENDING.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>'Authorization': 'Bearer token'</code>]]></text><feedback format="html"><text>Incorrect — that is for authentication, not content format.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>'X-JSON-Body': 'true'</code>]]></text><feedback format="html"><text>Incorrect — this is not a real HTTP header.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-C5: npm script</text></name>
+    <questiontext format="html"><text><![CDATA[In <code>package.json</code>, what does the <code>"scripts"</code> field allow you to do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The scripts field defines short command aliases you run with npm run <name>. Common scripts: start (run the server), dev (development mode), test (run tests), build (compile for production). npm start and npm test are shortcuts (no "run" needed).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Define short command aliases (e.g., start, test, build) run with <code>npm run &lt;name&gt;</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[List the JavaScript files that Node.js should execute at startup]]></text><feedback format="html"><text>Incorrect — that is the "main" field.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Define environment variables for the application]]></text><feedback format="html"><text>Incorrect — env vars go in .env files.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Specify which npm packages should be installed globally]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W14-C6: custom React hook</text></name>
+    <questiontext format="html"><text><![CDATA[What is a custom React hook and what naming rule must it follow?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[A custom hook is a JavaScript function that uses other React hooks inside it. The name MUST start with "use" (useFetch, useAuth, useDebounce) — this is required for the React linter to enforce the Rules of Hooks. Custom hooks allow sharing stateful logic between components without duplicating code.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A function that uses React hooks inside it; must start with "use" (e.g., useFetch)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A React component that accepts hook configurations as props]]></text><feedback format="html"><text>Incorrect — custom hooks are functions, not components.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A HOC (Higher Order Component) that wraps components with extra functionality]]></text><feedback format="html"><text>Incorrect — HOCs are a different pattern.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A utility function registered with React.registerHook()]]></text><feedback format="html"><text>Incorrect — no such registration is needed.</text></feedback></answer>
+  </question>
+
+</quiz>

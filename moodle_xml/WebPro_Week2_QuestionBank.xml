@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WebPro Week 2: HTML Core Elements & Semantic HTML | K0126_002 -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/Week2 HTML Core Elements and Semantic HTML</text></category>
+    <info format="html"><text></text></info>
+  </question>
+
+  <!-- SECTION A: Weekly Quiz -->
+  <question type="multichoice">
+    <name><text>W2-A1: Hyperlink tag</text></name>
+    <questiontext format="html"><text><![CDATA[Which HTML tag is used to create a hyperlink?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The <a> (anchor) tag creates hyperlinks. The href attribute specifies the destination URL. Example: <a href="https://gachon.ac.kr">Gachon University</a>]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;a&gt;</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;link&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;href&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;nav&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-A2: div vs span</text></name>
+    <questiontext format="html"><text><![CDATA[What is the key difference between <code>&lt;div&gt;</code> and <code>&lt;span&gt;</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<div> is a block-level element — it starts on a new line and takes up the full width available. <span> is an inline element — it flows within text without breaking to a new line.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;div&gt;</code> is block-level (starts on a new line); <code>&lt;span&gt;</code> is inline (flows within text)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;div&gt;</code> is for styling; <code>&lt;span&gt;</code> is for layout]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;div&gt;</code> is deprecated; use <code>&lt;span&gt;</code> instead]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical — both create block containers]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-A3: alt attribute on img</text></name>
+    <questiontext format="html"><text><![CDATA[What is the purpose of the <code>alt</code> attribute on an <code>&lt;img&gt;</code> tag?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The alt attribute provides alternative text for an image. It is displayed when the image cannot load, read aloud by screen readers for visually impaired users, and used by search engines for indexing. It is essential for accessibility.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Provides alternative text shown when the image fails to load and read by screen readers for accessibility]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Specifies the image file format (PNG, JPG, etc.)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sets the image dimensions in pixels]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Adds a tooltip that appears when hovering over the image]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-A4: Semantic article tag</text></name>
+    <questiontext format="html"><text><![CDATA[Which semantic HTML5 tag should be used to wrap a self-contained piece of content such as a blog post or news article?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The <article> element represents self-contained content that could independently be distributed or reused — a blog post, news article, forum post, or comment. <section> groups thematically related content within a page.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;article&gt;</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;section&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;div&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;content&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-A5: Ordered vs unordered list</text></name>
+    <questiontext format="html"><text><![CDATA[Which tag creates a numbered (ordered) list in HTML?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<ol> creates an ordered list with numbered items. <ul> creates an unordered list with bullet points. Both use <li> for list items.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;ol&gt;</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;ul&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;list&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;nl&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-A6: DOCTYPE declaration</text></name>
+    <questiontext format="html"><text><![CDATA[What is the purpose of <code>&lt;!DOCTYPE html&gt;</code> at the top of an HTML file?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<!DOCTYPE html> tells the browser to render the page in standards mode (HTML5). Without it, the browser may fall into quirks mode and render inconsistently across browsers.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Tells the browser to render the page in HTML5 standards mode]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Links the HTML file to its CSS stylesheet]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Declares the page title shown in the browser tab]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Specifies the character encoding of the document]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-A7: Semantic header vs heading</text></name>
+    <questiontext format="html"><text><![CDATA[What is the difference between <code>&lt;header&gt;</code> and <code>&lt;h1&gt;</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<header> is a semantic container element representing the introductory area of a page or section (may contain logos, nav, search). <h1>–<h6> are heading tags that define text headings at different levels (h1 = most important).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;header&gt;</code> is a semantic container for introductory content; <code>&lt;h1&gt;</code> is the top-level text heading]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;header&gt;</code> makes text bold; <code>&lt;h1&gt;</code> creates a page section]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are equivalent — both display large bold text at the top]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;header&gt;</code> is deprecated in HTML5; use <code>&lt;h1&gt;</code> instead]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION B: Sprint Quiz -->
+  <question type="multichoice">
+    <name><text>W2-B1: HTML table structure</text></name>
+    <questiontext format="html"><text><![CDATA[In an HTML table, which tag is used for a table data cell?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<td> (table data) creates a regular cell. <th> creates a header cell (bold and centred by default). Both go inside <tr> (table row), which goes inside <table>.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;td&gt;</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;cell&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;tc&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;th&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-B2: Self-closing tags</text></name>
+    <questiontext format="html"><text><![CDATA[Which of the following is a self-closing (void) HTML element?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<br> (line break), <img>, <input>, <hr>, and <meta> are void elements — they have no content and no closing tag. <div>, <p>, and <span> all require closing tags.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;br&gt;</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;div&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;p&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;span&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-B3: Character encoding meta tag</text></name>
+    <questiontext format="html"><text><![CDATA[Which meta tag in the <code>&lt;head&gt;</code> ensures Korean characters display correctly?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<meta charset="UTF-8"> sets the character encoding to UTF-8, which supports all Korean characters (Hangul), Chinese, Japanese, Arabic, and virtually all world scripts. Always include this in every HTML page.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;meta charset="UTF-8"&gt;</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;meta lang="ko"&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;meta encoding="korean"&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;charset UTF-8&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-B4: nav element</text></name>
+    <questiontext format="html"><text><![CDATA[What is the semantic meaning of the <code>&lt;nav&gt;</code> element?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<nav> defines a section of the page that contains navigation links (menus, breadcrumbs, etc.). Using it helps screen readers identify navigation areas and skip to main content.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A section of the page containing navigation links (menus, breadcrumbs)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A container for the page's main content area]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A tag that creates a navigation bar with built-in CSS styling]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A tag equivalent to &lt;div class="nav"&gt;]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-B5: Nesting rules</text></name>
+    <questiontext format="html"><text><![CDATA[Which of the following HTML nesting examples is CORRECT?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[HTML elements must be properly nested — the last opened tag must be the first closed. Inline elements cannot contain block elements. <p> cannot contain <div> or <h1>.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;p&gt;&lt;strong&gt;Bold text&lt;/strong&gt;&lt;/p&gt;</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;p&gt;&lt;div&gt;Block inside paragraph&lt;/div&gt;&lt;/p&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;strong&gt;&lt;p&gt;text&lt;/strong&gt;&lt;/p&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;a&gt;&lt;a&gt;nested links&lt;/a&gt;&lt;/a&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-B6: main element</text></name>
+    <questiontext format="html"><text><![CDATA[What does the <code>&lt;main&gt;</code> semantic element represent?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<main> represents the dominant content of a page — the central topic. There should be only one <main> per page (not hidden). It helps screen reader users jump directly to the main content.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The dominant, central content of the page (there should be only one per page)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The main JavaScript file linked at the bottom of the page]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A container for navigation links and logos]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The first section of content visible above the fold]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-B7: footer element</text></name>
+    <questiontext format="html"><text><![CDATA[What type of content typically goes inside a <code>&lt;footer&gt;</code> element?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<footer> contains information about the author, copyright, contact links, and related documents. It can appear as a page footer or as the footer of a <section> or <article>.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Copyright information, contact links, author details, and related documents]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The page's main navigation menu]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The page's hero banner and introductory content]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Only the page title and language settings]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION C: Slide Quiz -->
+  <question type="multichoice">
+    <name><text>W2-C1: Semantic vs non-semantic</text></name>
+    <questiontext format="html"><text><![CDATA[Which of the following is a SEMANTIC HTML5 element (conveys meaning about its content)?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Semantic elements clearly describe their meaning: <article>, <section>, <aside>, <figure>, <time>, <nav>, <header>, <footer>, <main>. Non-semantic elements like <div> and <span> convey no meaning about content.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;aside&gt;</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;div&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;span&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;b&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-C2: strong vs b</text></name>
+    <questiontext format="html"><text><![CDATA[What is the difference between <code>&lt;strong&gt;</code> and <code>&lt;b&gt;</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<strong> conveys semantic importance (the content matters, screen readers may emphasise it). <b> is purely presentational (bold for style with no extra meaning). Use <strong> for important content.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;strong&gt;</code> conveys semantic importance; <code>&lt;b&gt;</code> is purely visual bold styling]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;b&gt;</code> is for important text; <code>&lt;strong&gt;</code> is for styling]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical — just aliases for each other]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;strong&gt;</code> works only inside <code>&lt;header&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-C3: target="_blank" risk</text></name>
+    <questiontext format="html"><text><![CDATA[When using <code>target="_blank"</code> on a link, which additional attribute should you add for security?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<a href="..." target="_blank" rel="noopener noreferrer"> prevents the opened tab from accessing window.opener (a security vulnerability called reverse tabnapping). Always add rel="noopener noreferrer" with target="_blank".]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>rel="noopener noreferrer"</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>secure="true"</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>sandbox="allow-scripts"</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>crossorigin="anonymous"</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-C4: figure and figcaption</text></name>
+    <questiontext format="html"><text><![CDATA[What is the correct way to associate a caption with an image in semantic HTML5?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<figure> wraps self-contained media content. <figcaption> provides its caption. This pairing makes the relationship explicit for screen readers and search engines.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Wrap the image in <code>&lt;figure&gt;</code> and add a <code>&lt;figcaption&gt;</code> inside it]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Add a <code>caption</code> attribute to the <code>&lt;img&gt;</code> tag]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Place a <code>&lt;p&gt;</code> tag below the <code>&lt;img&gt;</code> tag]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Use the <code>title</code> attribute on the <code>&lt;img&gt;</code> tag]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-C5: Why semantic HTML matters for SEO</text></name>
+    <questiontext format="html"><text><![CDATA[Why does using semantic HTML improve Search Engine Optimization (SEO)?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Search engine crawlers understand semantic elements (h1, article, nav, etc.) and use them to identify content hierarchy and importance. Properly structured semantic HTML helps search engines index pages more accurately, potentially improving ranking.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Search engine crawlers use semantic elements to understand content hierarchy and relevance, improving indexing]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Semantic tags load faster than <code>&lt;div&gt;</code> tags, improving page speed scores]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Semantic HTML automatically generates a sitemap.xml file]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Semantic HTML prevents duplicate content penalties from search engines]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W2-C6: time element</text></name>
+    <questiontext format="html"><text><![CDATA[What is the purpose of the HTML5 <code>&lt;time&gt;</code> element?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<time datetime="2026-11-25">November 25</time> represents a date/time in a machine-readable format via the datetime attribute. This helps search engines and calendar apps parse dates correctly from your content.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[To represent a date/time in a machine-readable format via the <code>datetime</code> attribute]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To display a countdown timer on the page]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To set the page's cache expiry time]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To add a visual clock widget to the page]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+</quiz>

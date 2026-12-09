@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WebPro Week 5: Responsive Design (Media Queries) & CSS Animation | K0126_002 -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/Week5 Responsive Design and CSS Animation</text></category>
+    <info format="html"><text></text></info>
+  </question>
+
+  <!-- SECTION A: Weekly Quiz -->
+  <question type="multichoice">
+    <name><text>W5-A1: What is a media query?</text></name>
+    <questiontext format="html"><text><![CDATA[What is a CSS media query used for?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Media queries apply CSS rules only when certain conditions are true — typically screen width, but also orientation, resolution, print vs screen, and more. They are the foundation of responsive web design.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[To apply CSS rules conditionally based on device characteristics like screen width or orientation]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To embed media files (video, audio) in HTML]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To detect the user's browser and apply vendor prefixes]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To query a media API for available video formats]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-A2: Viewport meta tag</text></name>
+    <questiontext format="html"><text><![CDATA[Which meta tag is required for media queries to work correctly on mobile devices?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Without <meta name="viewport" content="width=device-width, initial-scale=1">, mobile browsers zoom out to show the full desktop layout, making media queries ineffective. This tag tells the browser to match the CSS pixel width to the device's physical width.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;meta name="mobile" content="responsive"&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;meta name="screen" content="device-width"&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;meta name="responsive" content="true"&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-A3: Mobile-first vs desktop-first</text></name>
+    <questiontext format="html"><text><![CDATA[In a mobile-first responsive design approach, which CSS media query pattern is used?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Mobile-first: write base CSS for small screens, then use min-width media queries to add styles for larger screens. Desktop-first does the opposite with max-width. Mobile-first is recommended — it prioritizes the most constrained experience.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Base CSS for small screens + <code>@media (min-width: ...)</code> for larger screens]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Base CSS for large screens + <code>@media (max-width: ...)</code> for smaller screens]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Separate HTML files for mobile and desktop with JavaScript switching]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Using <code>@media (device: mobile)</code> to detect phone browsers]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-A4: CSS transition</text></name>
+    <questiontext format="html"><text><![CDATA[Which CSS property creates a smooth animated transition between two states?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The transition property animates changes between CSS property values. Example: transition: background-color 0.3s ease; smoothly fades the background color over 300ms when it changes (e.g., on :hover). Specify property, duration, and timing function.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>transition</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>animation</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>transform</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>keyframes</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-A5: @keyframes</text></name>
+    <questiontext format="html"><text><![CDATA[What does the CSS <code>@keyframes</code> rule define?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[@keyframes defines the intermediate steps (frames) in a CSS animation sequence. You name the animation and define styles at percentages (from/to or 0%/50%/100%). Then apply the animation with the animation property on an element.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The intermediate steps (frames) of a CSS animation sequence]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A JavaScript function that runs on each animation frame]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The list of elements to animate on page load]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A CSS import statement for external animation libraries]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-A6: Responsive units</text></name>
+    <questiontext format="html"><text><![CDATA[Which CSS unit is relative to the viewport WIDTH?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[vw = viewport width (1vw = 1% of viewport width). vh = viewport height. % = relative to parent. rem = relative to root font-size. Use vw for elements that should scale with the browser window.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>vw</code> (viewport width)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>%</code> (percentage of parent)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>em</code> (relative to parent font size)]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>px</code> (fixed pixels)]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-A7: Breakpoints</text></name>
+    <questiontext format="html"><text><![CDATA[In responsive design, what is a "breakpoint"?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[A breakpoint is a specific viewport width at which the layout changes to better suit that screen size. Common breakpoints: 480px (mobile), 768px (tablet), 1024px (desktop). They are defined in media queries.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A specific viewport width at which the layout changes to suit that screen size]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A JavaScript error that stops code execution]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The point where CSS transitions reach their final value]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A predefined CSS class for switching between dark and light themes]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION B: Sprint Quiz -->
+  <question type="multichoice">
+    <name><text>W5-B1: animation shorthand</text></name>
+    <questiontext format="html"><text><![CDATA[In CSS, the <code>animation</code> shorthand property combines several sub-properties. Which of these is NOT a valid CSS animation sub-property?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[animation sub-properties: animation-name, animation-duration, animation-timing-function, animation-delay, animation-iteration-count, animation-direction, animation-fill-mode, animation-play-state. There is no animation-color property.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>animation-color</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>animation-duration</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>animation-delay</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>animation-fill-mode</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-B2: transform translate</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>transform: translateX(50px)</code> do to an element?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[translateX(50px) moves the element 50px to the right along the X axis. Unlike changing left/margin, transform does not affect page flow — other elements are unaffected. Transforms are GPU-accelerated and efficient for animations.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Moves the element 50px to the right without affecting document flow]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sets the element's left margin to 50px]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Rotates the element 50 degrees around the X axis]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Scales the element's width to 50% of its original size]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-B3: animation-fill-mode forwards</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>animation-fill-mode: forwards</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[animation-fill-mode: forwards keeps the element at the styles defined in the LAST keyframe after the animation ends (instead of reverting to its original state). 'backwards' applies the first keyframe during delay. 'both' applies both behaviors.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The element stays in its final animation state after the animation completes]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The animation runs in reverse (from end to start)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The animation loops forward indefinitely]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The first keyframe is applied during the animation delay]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-B4: prefers-reduced-motion</text></name>
+    <questiontext format="html"><text><![CDATA[Which media query detects if the user has requested reduced motion (for accessibility)?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[@media (prefers-reduced-motion: reduce) detects the OS-level "reduce motion" setting. Users with vestibular disorders or motion sensitivity can disable animations. Always wrap heavy animations in this check.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>@media (prefers-reduced-motion: reduce)</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>@media (animation: disabled)</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>@media (motion: none)</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>@media (accessibility: reduce-motion)</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-B5: will-change</text></name>
+    <questiontext format="html"><text><![CDATA[What does the CSS property <code>will-change: transform</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[will-change hints to the browser that an element will change (animate) in the specified property, allowing it to optimize rendering by promoting the element to its own compositor layer. Use it sparingly — overuse wastes memory.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Hints to the browser to optimize rendering for an upcoming transform animation]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Locks the element's transform property to prevent changes]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sets a CSS variable that changes with every animation frame]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Automatically applies GPU rendering to all CSS transitions]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-B6: CSS clamp()</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>font-size: clamp(14px, 2vw, 20px)</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[clamp(min, preferred, max) clamps the value between a minimum and maximum. The preferred value (2vw) scales with viewport width, but it never goes below 14px or above 20px. This creates fluid typography without media query breakpoints.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Font size scales with viewport width (2vw) but never goes below 14px or above 20px]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Font size is set to exactly 2vw on all screen sizes]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Font size is clamped to 14px on mobile and 20px on desktop]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The clamp() function is not valid CSS — this will cause an error]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-B7: picture element</text></name>
+    <questiontext format="html"><text><![CDATA[Which HTML element allows serving different images based on screen size or pixel density?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The <picture> element with <source> children lets you serve different image files for different screen conditions. It enables art direction (different crops) and format selection (WebP with JPEG fallback). The <img> inside is the fallback.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;picture&gt;</code> with <code>&lt;source&gt;</code> elements and an <code>&lt;img&gt;</code> fallback]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;responsive-img&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;img srcset="mobile.jpg 480w, desktop.jpg 1200w"&gt;</code> using the <code>media</code> attribute]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;figure&gt;</code> with a <code>responsive</code> attribute]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION C: Slide Quiz -->
+  <question type="multichoice">
+    <name><text>W5-C1: animation-iteration-count</text></name>
+    <questiontext format="html"><text><![CDATA[Which value of <code>animation-iteration-count</code> makes an animation repeat forever?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[animation-iteration-count: infinite loops the animation indefinitely. A number like 3 plays it exactly 3 times. 0.5 plays half an animation cycle.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>infinite</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>forever</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>loop</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>-1</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-C2: Responsive image srcset</text></name>
+    <questiontext format="html"><text><![CDATA[What does the <code>srcset</code> attribute on <code>&lt;img&gt;</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[srcset provides a list of image sources with their widths (480w, 1200w) or pixel densities (1x, 2x). The browser picks the most appropriate one based on screen size and density. This reduces data usage on small screens.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Provides multiple image sources so the browser can pick the most appropriate one for the screen size/density]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sets multiple fallback URLs in case the primary image fails to load]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Displays different images at different scroll positions]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Specifies the image format (PNG, JPEG, WebP)]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-C3: transition vs animation</text></name>
+    <questiontext format="html"><text><![CDATA[What is the key difference between CSS <code>transition</code> and CSS <code>animation</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Transitions animate from one state to another on a triggering event (hover, focus, class change). Animations use @keyframes to define complex multi-step sequences that can run automatically without a trigger, loop, reverse, etc.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Transitions require a triggering state change; animations use @keyframes and can run automatically]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Animations are smoother; transitions are for text only]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical — both use @keyframes]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Transitions require JavaScript; animations are pure CSS]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-C4: Fluid vs fixed layout</text></name>
+    <questiontext format="html"><text><![CDATA[What is a fluid layout in web design?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[A fluid layout uses percentage-based widths (or fr units in grid) so elements resize proportionally with the viewport. A fixed layout uses pixel widths — elements stay the same size regardless of screen. Fluid layouts are foundational for responsive design.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A layout where element sizes are defined in percentages and scale proportionally with the viewport]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A layout that uses CSS animations to smoothly transition between breakpoints]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A layout where content flows in a single column on all devices]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A layout that adapts only via JavaScript, not CSS]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-C5: timing function ease-in-out</text></name>
+    <questiontext format="html"><text><![CDATA[What does the timing function <code>ease-in-out</code> mean in a CSS transition?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[ease-in-out starts slowly, speeds up in the middle, then slows down at the end — like a car accelerating then braking smoothly. ease-in starts slow and ends fast. ease-out starts fast and ends slow. linear is constant speed.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Starts slowly, speeds up in the middle, then slows down at the end]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Maintains constant speed throughout the animation]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Starts fast and ends slowly]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Starts slowly and ends fast]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W5-C6: Mobile-first benefit</text></name>
+    <questiontext format="html"><text><![CDATA[Why is mobile-first design considered a best practice?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Mobile-first forces you to focus on essential content and performance for constrained devices. It's also performance-efficient: mobile devices download only base CSS without large desktop styles. With min-width queries, desktop styles are added progressively.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[It forces focus on essential content, improves mobile performance, and progressively enhances for larger screens]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Mobile-first sites load faster because they use smaller images by default]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Google requires mobile-first design for all websites to pass its crawlers]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Desktop layouts are automatically generated from mobile CSS without extra code]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+</quiz>

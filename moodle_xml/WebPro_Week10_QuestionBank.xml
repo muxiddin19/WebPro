@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WebPro Week 10: JavaScript ES6+ Features + Promises & async/await Deep Dive | K0126_002 -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/Week10 JavaScript ES6 and Promises Deep Dive</text></category>
+    <info format="html"><text></text></info>
+  </question>
+
+  <!-- SECTION A: Weekly Quiz -->
+  <question type="multichoice">
+    <name><text>W10-A1: let vs const vs var</text></name>
+    <questiontext format="html"><text><![CDATA[What is the key difference between <code>let</code> and <code>const</code> in ES6?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Both let and const are block-scoped. The difference: let allows reassignment, const does not (the binding is fixed). Note: const objects/arrays can still have their contents mutated — only the variable binding is immutable. Prefer const by default; use let only when reassignment is needed.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Both are block-scoped; <code>let</code> allows reassignment, <code>const</code> does not]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>const</code> is function-scoped; <code>let</code> is block-scoped]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>const</code> prevents object mutations; <code>let</code> allows them]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical — <code>const</code> is an alias for <code>let</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-A2: arrow function</text></name>
+    <questiontext format="html"><text><![CDATA[How does an arrow function's <code>this</code> differ from a regular function's <code>this</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Arrow functions do not have their own this — they inherit it from the enclosing lexical scope (wherever the arrow function is defined). Regular functions have their own this, which depends on how the function is called. Arrow functions cannot be used as constructors.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Arrow functions inherit <code>this</code> from their enclosing scope; regular functions bind <code>this</code> at call time]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Arrow functions always bind <code>this</code> to <code>window</code>; regular functions bind to the caller]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are the same — both use dynamic <code>this</code> binding]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Arrow functions bind <code>this</code> at definition; regular functions do not have <code>this</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-A3: destructuring</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>const { name, age } = user</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Object destructuring extracts properties from an object into separate variables. It is equivalent to: const name = user.name; const age = user.age; You can rename, add defaults, and destructure nested objects. Array destructuring uses [] and extracts by position.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Creates variables <code>name</code> and <code>age</code> with values from the matching properties of <code>user</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates a new object with only <code>name</code> and <code>age</code> properties]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Removes <code>name</code> and <code>age</code> from the <code>user</code> object]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Checks whether <code>user</code> has <code>name</code> and <code>age</code> properties]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-A4: spread operator</text></name>
+    <questiontext format="html"><text><![CDATA[What does the spread operator (<code>...</code>) do when used with an array?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The spread operator expands an array's elements in place. Uses: [...arr1, ...arr2] concatenates arrays; fn(...args) spreads args as function parameters; [...arr] creates a shallow copy. It also works with strings and other iterables.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Expands the array's elements in place (for copying, concatenating, or passing as arguments)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates a deep copy of the array with all nested objects cloned]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Flattens nested arrays into a single-level array]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sorts the array elements alphabetically]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-A5: template literals</text></name>
+    <questiontext format="html"><text><![CDATA[What is the output of <code>`Hello, ${name}!`</code> when <code>name = 'Lee'</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Template literals (backtick strings) allow embedded expressions with ${} syntax. They support multi-line strings without \n escapes. Tagged template literals (fn`...`) pass the template to a function for custom processing.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>"Hello, Lee!"</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>"Hello, ${name}!"</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>"Hello, [name]!"</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A syntax error — template literals require double quotes]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-A6: Array methods map/filter/reduce</text></name>
+    <questiontext format="html"><text><![CDATA[Which array method returns a new array containing only elements that pass a test function?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[filter() returns a new array with only elements for which the callback returns true. map() transforms each element. reduce() accumulates a single value. find() returns the first matching element. forEach() iterates without returning a new array.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>filter()</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>map()</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>reduce()</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>find()</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-A7: modules import/export</text></name>
+    <questiontext format="html"><text><![CDATA[What is the difference between <code>export default</code> and named exports?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[export default: one per module, imported without braces with any name (import MyName from './file'). Named exports: multiple per module, imported with braces using the exact name (import { name } from './file') or renamed (import { name as n } from './file').]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[default: one per module, imported without braces. Named: multiple per module, imported with braces]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[default is for functions; named is for objects and classes only]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[default exports cannot be renamed; named exports can be]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical — default is just syntactic sugar for named exports]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION B: Sprint Quiz -->
+  <question type="multichoice">
+    <name><text>W10-B1: optional chaining</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>user?.address?.city</code> return if <code>user</code> is <code>null</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Optional chaining (?.) returns undefined if the value before it is null or undefined, instead of throwing a TypeError. user?.address?.city safely accesses nested properties. Without it: user.address.city would crash if user is null.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>undefined</code> (no error thrown)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A TypeError is thrown]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>null</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[An empty string <code>""</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-B2: nullish coalescing</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>const name = value ?? 'Guest'</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The nullish coalescing operator (??) returns the right-hand side only if the left-hand side is null or undefined. Unlike ||, it does NOT treat 0, '', or false as "nullish". So 0 ?? 'default' returns 0, while 0 || 'default' returns 'default'.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Sets name to <code>'Guest'</code> only if <code>value</code> is <code>null</code> or <code>undefined</code> (not 0 or empty string)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sets name to <code>'Guest'</code> if <code>value</code> is any falsy value (0, '', false, null, undefined)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Checks if <code>value</code> equals <code>'Guest'</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Throws an error if <code>value</code> is not a string]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-B3: rest parameters</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>function sum(...nums) {}</code> allow?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Rest parameters (...nums) collect all remaining arguments into a real array. Unlike the old arguments object, rest gives you a true Array with all array methods. Must be the last parameter. Example: sum(1,2,3) → nums = [1,2,3].]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Collects any number of arguments into an array called <code>nums</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Spreads the <code>nums</code> array into separate arguments when calling the function]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates a default value for the parameter <code>nums</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Restricts the function to exactly 3 parameters]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-B4: Promise constructor</text></name>
+    <questiontext format="html"><text><![CDATA[In <code>new Promise((resolve, reject) => { ... })</code>, when should you call <code>reject</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Call reject(reason) when the async operation fails. The reason (usually an Error object) is passed to .catch() handlers or the catch block after await. Only the first call to resolve or reject takes effect — subsequent calls are ignored.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[When the async operation fails (the reason is passed to .catch() handlers)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[When you want to skip .then() and jump to .finally()]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To cancel the Promise and free memory]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[When you want to return a partial result before the operation completes]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-B5: Symbol type</text></name>
+    <questiontext format="html"><text><![CDATA[What is a JavaScript <code>Symbol</code> and what is it used for?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Symbol is a primitive type that creates guaranteed-unique values. Symbol('key') !== Symbol('key'). Used as unique object property keys to avoid name collisions (especially in libraries). Well-known symbols (Symbol.iterator, Symbol.toPrimitive) customize built-in language behavior.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A primitive type for creating guaranteed-unique values, often used as unique object property keys]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A string with emoji support for user interface labels]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A cryptographic token for authentication]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A reference to a DOM element's CSS attribute]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-B6: generators</text></name>
+    <questiontext format="html"><text><![CDATA[What does the <code>function*</code> syntax define?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[function* defines a generator function. When called, it returns a Generator object (an iterator). The function body runs until yield, pausing and returning the yielded value. next() resumes it. Generators enable lazy sequences and async control flow (basis for async/await internals).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A generator function that returns an iterator; execution pauses at each <code>yield</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A function that generates random numbers]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A function that can only be called once]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A constructor function for class instances]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-B7: Proxy</text></name>
+    <questiontext format="html"><text><![CDATA[What is a JavaScript <code>Proxy</code> object?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[A Proxy wraps an object and intercepts operations on it (get, set, delete, has, etc.) via handler traps. Used for validation (reject invalid property values), observation (track changes), lazy loading, and virtual properties. The basis of Vue 3's reactivity system.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A wrapper around an object that intercepts operations (get, set, etc.) via handler traps]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A network proxy for routing fetch requests through a middleware server]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A deep copy of an object that cannot be modified]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A reference to a DOM element that lazy-loads its properties]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION C: Slide Quiz -->
+  <question type="multichoice">
+    <name><text>W10-C1: class syntax</text></name>
+    <questiontext format="html"><text><![CDATA[What does JavaScript's <code>class</code> keyword provide?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[ES6 class syntax is syntactic sugar over JavaScript's prototype-based inheritance. Classes have a constructor(), methods, static methods, and support extends for inheritance. Under the hood, they use the same prototype chain — it's cleaner syntax, not a new object model.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Syntactic sugar over prototype-based inheritance — same runtime model, cleaner syntax]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A new class-based object system that replaces prototype inheritance]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A way to create CSS classes dynamically from JavaScript]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A module system for organizing code into namespaces]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-C2: Map vs Object</text></name>
+    <questiontext format="html"><text><![CDATA[What advantage does a <code>Map</code> have over a plain object for key-value storage?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Map allows any type as keys (objects, functions, primitives), maintains insertion order, has a .size property, and is iterable. Plain objects have string/Symbol keys only, can inherit unexpected prototype properties, and have no built-in size. Use Map when keys are not strings or key order matters.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Map allows any type as keys, maintains insertion order, and has a built-in .size property]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Map is always faster than plain objects for all operations]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Map automatically JSON.stringifies its entries]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Map prevents duplicate values (like a Set)]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-C3: Set object</text></name>
+    <questiontext format="html"><text><![CDATA[What is a JavaScript <code>Set</code> and when is it useful?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Set is a collection of unique values (no duplicates). Adding the same value twice keeps only one. Useful for: deduplicating arrays ([...new Set(arr)]), tracking membership (set.has(val) is O(1)), and storing unique IDs. Set maintains insertion order.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A collection of unique values — useful for deduplication and O(1) membership testing]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A sorted array with built-in search methods]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A data structure for key-value pairs (like a Map)]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A group of CSS class names for an element]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-C4: WeakMap/WeakRef use case</text></name>
+    <questiontext format="html"><text><![CDATA[What is a main use case for <code>WeakMap</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[WeakMap holds weak references to its keys — if a key object has no other references, the GC can collect it and the WeakMap entry disappears. Used for private data associated with DOM elements, caching per-object without preventing garbage collection.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Storing private metadata associated with objects without preventing their garbage collection]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A Map that accepts only string keys (like a plain object)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A Map with encrypted values for secure storage]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Storing function references that run once and are then removed]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-C5: Array.from</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>Array.from({ length: 3 }, (_, i) => i * 2)</code> produce?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Array.from creates an array from an array-like or iterable. The optional map function (second arg) is called for each index. { length: 3 } is an array-like with 3 "empty" slots. The map function receives (value, index) — _ is a convention for unused first arg. Result: [0, 2, 4].]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>[0, 2, 4]</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>[2, 4, 6]</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>[0, 1, 2]</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A syntax error — Array.from requires an iterable, not an object]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W10-C6: logical assignment operators</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>a ||= b</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[a ||= b is equivalent to a || (a = b) — only assigns b to a if a is falsy. Logical assignment operators (||=, &&=, ??=) combine a logical operator with assignment. They short-circuit and only evaluate/assign the right side when needed.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Assigns <code>b</code> to <code>a</code> only if <code>a</code> is falsy (equivalent to <code>a = a || b</code>)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Checks whether <code>a</code> or <code>b</code> is defined]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sets <code>a</code> to <code>true</code> if either <code>a</code> or <code>b</code> is truthy]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[This is a syntax error — logical assignment is not valid JavaScript]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+</quiz>

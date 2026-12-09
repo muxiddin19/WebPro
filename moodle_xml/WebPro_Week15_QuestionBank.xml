@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WebPro Week 15: Express.js & REST APIs + Capstone Review & Portfolio | K0126_002 -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/Week15 Express REST APIs and Capstone Review</text></category>
+    <info format="html"><text></text></info>
+  </question>
+
+  <!-- SECTION A: Weekly Quiz (from WebPro_Week15_Mon_SprintQuiz.html — Express.js real questions) -->
+  <question type="multichoice">
+    <name><text>W15-A1: What is Express.js?</text></name>
+    <questiontext format="html"><text><![CDATA[What is Express.js?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Express.js is a minimal and flexible web application framework for Node.js. It provides a thin layer of features for building web apps and APIs: routing, middleware support, request/response helpers, and template rendering. "Minimal" means it doesn't impose architecture — you structure it how you want.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A minimal web application framework for Node.js used to build APIs and web apps]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A frontend JavaScript framework for building reactive user interfaces]]></text><feedback format="html"><text>Incorrect — that describes React/Vue/Angular.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A SQL database ORM for Node.js]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A testing framework for Node.js applications]]></text><feedback format="html"><text>Incorrect — that describes Jest or Mocha.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-A2: parsing JSON body</text></name>
+    <questiontext format="html"><text><![CDATA[Which Express middleware parses incoming JSON request bodies?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[app.use(express.json()) adds middleware that parses incoming requests with JSON bodies (Content-Type: application/json) and populates req.body. Without it, req.body is undefined for JSON POST/PUT requests. Must be registered before route handlers that use req.body.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>app.use(express.json())</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>app.use(express.parseJSON())</code>]]></text><feedback format="html"><text>Incorrect — no such method exists in Express.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>app.use(bodyParser.json())</code>]]></text><feedback format="html"><text>Incorrect — body-parser was the old way; express.json() is built-in since Express 4.16.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>app.json()</code>]]></text><feedback format="html"><text>Incorrect — this method doesn't exist on the app object.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-A3: req.params</text></name>
+    <questiontext format="html"><text><![CDATA[In Express, given the route <code>app.get('/users/:id', handler)</code>, how do you access the <code>id</code> value?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[req.params contains route parameters (the :name parts of the URL). req.params.id gives the value of :id from the URL. req.query has query string parameters (?key=value). req.body has the request body (for POST/PUT).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>req.params.id</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>req.query.id</code>]]></text><feedback format="html"><text>Incorrect — req.query is for query string params like ?id=5.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>req.body.id</code>]]></text><feedback format="html"><text>Incorrect — req.body is for POST/PUT request body data.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>req.id</code>]]></text><feedback format="html"><text>Incorrect — route params are on req.params, not directly on req.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-A4: 201 status for POST</text></name>
+    <questiontext format="html"><text><![CDATA[What HTTP status code should a successful POST (resource creation) endpoint return?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[201 Created is the semantically correct response for a successful POST that creates a new resource. 200 OK is for general success (GET, PUT). 204 No Content is for DELETE or PUT with no response body. Using the correct status codes helps API clients understand what happened.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[201 Created]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[200 OK]]></text><feedback format="html"><text>Incorrect — 200 is for general success, not specifically creation.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[204 No Content]]></text><feedback format="html"><text>Incorrect — 204 is typically for successful DELETE.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[202 Accepted]]></text><feedback format="html"><text>Incorrect — 202 means the request was accepted for async processing, not completed.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-A5: middleware signature</text></name>
+    <questiontext format="html"><text><![CDATA[What is the correct function signature for Express middleware?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Express middleware functions take three parameters: req (request), res (response), and next (a function to pass control to the next middleware). Call next() to continue the middleware chain, or next(error) to trigger error-handling middleware. If you don't call next() or send a response, the request hangs.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>(req, res, next) =&gt; {}</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>(request, response) =&gt; {}</code>]]></text><feedback format="html"><text>Incorrect — missing the next parameter, which is required for middleware chaining.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>(event, callback) =&gt; {}</code>]]></text><feedback format="html"><text>Incorrect — this is Node.js EventEmitter syntax, not Express middleware.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>(err, req, res, next) =&gt; {}</code>]]></text><feedback format="html"><text>Incorrect — that is specifically the error-handling middleware signature (4 params).</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-A6: query string access</text></name>
+    <questiontext format="html"><text><![CDATA[In Express, how do you read the value of <code>?category=books</code> from the URL?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[req.query contains all query string parameters as an object. req.query.category gives "books". Express automatically parses ?key=value&key2=value2 format. For route params (:id), use req.params. For the request body, use req.body.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>req.query.category</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>req.params.category</code>]]></text><feedback format="html"><text>Incorrect — req.params is for URL path parameters like /:category.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>req.body.category</code>]]></text><feedback format="html"><text>Incorrect — req.body is for POST/PUT request bodies.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>req.search.category</code>]]></text><feedback format="html"><text>Incorrect — there is no req.search in Express.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-A7: error handling middleware</text></name>
+    <questiontext format="html"><text><![CDATA[What makes a middleware function an "error handler" in Express?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Error-handling middleware has FOUR parameters: (err, req, res, next). Express identifies it as an error handler by the arity (number of params). It is registered after all other routes and middleware. Triggered by calling next(error) in any route or middleware.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[It has 4 parameters: <code>(err, req, res, next)</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[It is registered with <code>app.use('/error', handler)</code>]]></text><feedback format="html"><text>Incorrect — error handlers are not bound to a specific path.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[It has <code>errorHandler: true</code> in its options]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[It calls <code>res.status(500)</code> inside it]]></text><feedback format="html"><text>Incorrect — that is a convention inside error handlers, not what identifies them.</text></feedback></answer>
+  </question>
+
+  <!-- SECTION B: Sprint Quiz (more Express.js questions from Week15_Mon file + additional) -->
+  <question type="multichoice">
+    <name><text>W15-B1: missing next() behavior</text></name>
+    <questiontext format="html"><text><![CDATA[What happens if Express middleware neither calls <code>next()</code> nor sends a response?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[If middleware doesn't call next() AND doesn't send a response (res.json(), res.send(), etc.), the request hangs — the client waits forever and eventually times out. Always ensure every middleware either passes control with next() or terminates the request with a response.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The request hangs — the client waits indefinitely until timeout]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Express automatically sends a 404 response]]></text><feedback format="html"><text>Incorrect — Express only sends 404 for unmatched routes, not stuck middleware.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The middleware is called again after a 1-second delay]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Express skips to the next route automatically]]></text><feedback format="html"><text>Incorrect — only next() causes that.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-B2: express.json placement</text></name>
+    <questiontext format="html"><text><![CDATA[Where must you register <code>app.use(express.json())</code> relative to your routes?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[express.json() must be registered BEFORE any routes that use req.body. Middleware in Express runs in the order it's registered. If a route runs before express.json(), req.body will be undefined for that route.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Before any route handlers that read <code>req.body</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[After all routes — it processes responses, not requests]]></text><feedback format="html"><text>Incorrect — it processes requests and must come before routes.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[At the very end of the file, after <code>app.listen()</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Placement doesn't matter — Express automatically processes JSON for all routes]]></text><feedback format="html"><text>Incorrect — middleware order matters in Express.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-B3: PUT vs PATCH</text></name>
+    <questiontext format="html"><text><![CDATA[What is the difference between <code>PUT</code> and <code>PATCH</code> HTTP methods?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[PUT replaces the ENTIRE resource with the request body — if you omit a field, it's deleted. PATCH partially updates the resource — only the fields in the request body are changed, others remain. Use PATCH when updating one or a few fields of a large resource.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[PUT replaces the entire resource; PATCH partially updates only the specified fields]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical — PUT and PATCH both partially update resources]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[PUT is for creating resources; PATCH is for updating]]></text><feedback format="html"><text>Incorrect — PUT can also update; POST is for creating.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[PATCH requires authentication; PUT does not]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-B4: 400 missing fields</text></name>
+    <questiontext format="html"><text><![CDATA[Which HTTP status code should an API return when required request fields are missing?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[400 Bad Request means the client sent an invalid request (missing fields, wrong types, validation failure). 401 Unauthorized is for authentication failure. 403 Forbidden is for authorization failure (authenticated but no permission). 422 Unprocessable Entity is a more specific alternative for validation errors.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[400 Bad Request]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[500 Internal Server Error]]></text><feedback format="html"><text>Incorrect — 500 is for unexpected server-side errors, not client input errors.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[404 Not Found]]></text><feedback format="html"><text>Incorrect — 404 means the resource doesn't exist.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[204 No Content]]></text><feedback format="html"><text>Incorrect — 204 is for successful operations with no response body.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-B5: DELETE success response</text></name>
+    <questiontext format="html"><text><![CDATA[What is the most appropriate response for a successful DELETE request?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[204 No Content is the standard response for a successful DELETE — the resource was deleted and there is no body to return. Some APIs return 200 OK with a confirmation message, which is also acceptable. 404 would be returned if the resource to delete wasn't found.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>res.status(204).send()</code> — 204 No Content (resource deleted, no body)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>res.status(410).send()</code> — 410 Gone (resource permanently deleted)]]></text><feedback format="html"><text>Incorrect — 410 is rarely used; 204 is the standard.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>res.status(301).redirect('/')</code> — redirect after deletion]]></text><feedback format="html"><text>Incorrect — 301 is for permanent URL redirects.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>res.status(500).send()</code> — always return 500 for destructive operations]]></text><feedback format="html"><text>Incorrect — 500 is for server errors, not successful deletions.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-B6: router.use for sub-routes</text></name>
+    <questiontext format="html"><text><![CDATA[In Express, what is <code>express.Router()</code> used for?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[express.Router() creates a mini-application with its own middleware and routes. Use it to organize routes into separate files by resource (users, products, posts). Mount the router on the main app: app.use('/api/users', userRouter). This keeps the main app.js clean.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Creates a modular mini-router for organizing routes by resource in separate files]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Automatically generates REST endpoints for a database model]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates a WebSocket connection for real-time communication]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Provides client-side routing similar to React Router]]></text><feedback format="html"><text>Incorrect — React Router is for the browser; express.Router() is for server-side routes.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-B7: nodemon benefit</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>nodemon</code> do during Node.js development?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[nodemon watches your project files for changes and automatically restarts the Node.js server. Without it, you must manually stop and restart the server after every code change. Install as a devDependency: npm install --save-dev nodemon. Use in scripts: "dev": "nodemon server.js".]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Watches files for changes and automatically restarts the Node.js server]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Monitors server performance and logs response times]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Lints Node.js code and reports style violations]]></text><feedback format="html"><text>Incorrect — that is ESLint.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Automatically deploys the server to production on save]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <!-- SECTION C: Slide Quiz (Capstone Review / Portfolio topics) -->
+  <question type="multichoice">
+    <name><text>W15-C1: full-stack architecture</text></name>
+    <questiontext format="html"><text><![CDATA[In a typical React + Express full-stack app, how does the React frontend communicate with the Express backend?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The React frontend makes HTTP requests (via fetch or axios) to the Express REST API. They run on different ports in development (React on 5173, Express on 3000). The frontend fetches data, and Express responds with JSON. CORS must be enabled on the Express server.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[React makes HTTP requests (fetch/axios) to the Express REST API endpoints]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Express directly modifies React's state using a shared memory object]]></text><feedback format="html"><text>Incorrect — they are separate processes that communicate via HTTP.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[React imports Express functions directly since both use JavaScript]]></text><feedback format="html"><text>Incorrect — browser code and server code are completely separate environments.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They share a WebSocket connection for all communication]]></text><feedback format="html"><text>Incorrect — REST over HTTP is the standard for API communication.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-C2: JWT authentication flow</text></name>
+    <questiontext format="html"><text><![CDATA[In a JWT (JSON Web Token) authentication flow, what does the client do after a successful login?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[After login, the server returns a JWT token. The client stores it (localStorage or memory) and includes it in subsequent requests as a header: Authorization: Bearer <token>. The server verifies the token's signature on each protected route. No session storage needed on the server.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Stores the JWT and sends it in the Authorization header for subsequent protected requests]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sends the username and password in every subsequent request]]></text><feedback format="html"><text>Incorrect — that would be HTTP Basic Auth, not JWT.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates a session cookie that the browser sends automatically]]></text><feedback format="html"><text>Incorrect — that describes session-based auth, not JWT.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Requests a new token from the server before every API call]]></text><feedback format="html"><text>Incorrect — JWTs are reused until they expire.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-C3: component architecture benefit</text></name>
+    <questiontext format="html"><text><![CDATA[What is the main architectural benefit of React's component-based approach?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Component-based architecture promotes reusability (write once, use many times), encapsulation (each component manages its own state and UI), and maintainability (find and update one component). Components are composable — complex UIs are built from simple, single-purpose pieces.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Reusability, encapsulation, and maintainability — complex UIs built from simple, composable pieces]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Components run in parallel threads for better performance]]></text><feedback format="html"><text>Incorrect — React is single-threaded.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Components communicate directly without props, using global variables]]></text><feedback format="html"><text>Incorrect — that would break encapsulation.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Components are automatically optimized by the browser's native engine]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-C4: responsive portfolio requirement</text></name>
+    <questiontext format="html"><text><![CDATA[For a web portfolio to be accessible to mobile users, which CSS technique is essential?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Responsive design using CSS media queries (or CSS Grid/Flexbox with auto-fit/auto-fill) ensures the layout adapts to different screen sizes. The viewport meta tag is also required. A mobile-unfriendly portfolio may hurt SEO and usability since most web browsing is on mobile devices.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Responsive design with media queries and the viewport meta tag]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creating a separate mobile-only HTML file (index-mobile.html)]]></text><feedback format="html"><text>Incorrect — this is an outdated anti-pattern.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Using JavaScript to detect the device type and load different CSS files]]></text><feedback format="html"><text>Incorrect — CSS media queries handle this without JavaScript.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Setting all widths in pixels for precise control]]></text><feedback format="html"><text>Incorrect — fixed pixel widths break responsive layouts.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-C5: REST API design best practice</text></name>
+    <questiontext format="html"><text><![CDATA[Which URL design follows REST best practices for a "get user 42's orders" endpoint?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[REST uses nouns (resources) in URLs, not verbs. Nested resources show relationships: /users/42/orders. The HTTP method (GET/POST/PUT/DELETE) indicates the action. Avoid verbs in URLs: /getOrders, /fetchUserOrders are not RESTful.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[GET /users/42/orders]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[GET /getOrdersForUser?id=42]]></text><feedback format="html"><text>Incorrect — REST URLs use nouns, not verbs like "getOrders".</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[POST /fetchUserOrders with body { userId: 42 }]]></text><feedback format="html"><text>Incorrect — POST is for creating resources, not reading; and "fetchUserOrders" is a verb.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[GET /orders/user=42]]></text><feedback format="html"><text>Incorrect — that is not valid URL syntax for a path parameter.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W15-C6: capstone project tech stack</text></name>
+    <questiontext format="html"><text><![CDATA[Which combination represents a typical modern MERN-inspired full-stack web application?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[MERN = MongoDB (database) + Express.js (backend framework) + React (frontend) + Node.js (runtime). This is one of the most popular full-stack JavaScript combinations. All parts use JavaScript/JSON, making it easy to share code and data structures across the stack.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[React (frontend) + Express/Node.js (backend API) + MongoDB (database)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[React (frontend) + Django (backend) + PostgreSQL (database)]]></text><feedback format="html"><text>Incorrect — Django is a Python framework, not part of the MERN stack.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Vue.js (frontend) + Laravel (backend) + MySQL (database)]]></text><feedback format="html"><text>Incorrect — that is a LAMP/LEMP variant with Vue, not MERN.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Angular (frontend) + Spring Boot (backend) + Oracle (database)]]></text><feedback format="html"><text>Incorrect — that is a Java enterprise stack.</text></feedback></answer>
+  </question>
+
+</quiz>

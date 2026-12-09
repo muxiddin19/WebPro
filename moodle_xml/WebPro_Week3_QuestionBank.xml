@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WebPro Week 3: CSS Introduction & Advanced (Flexbox/Grid) | K0126_002 -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/Week3 CSS Introduction and Advanced Flexbox Grid</text></category>
+    <info format="html"><text></text></info>
+  </question>
+
+  <!-- SECTION A: Weekly Quiz -->
+  <question type="multichoice">
+    <name><text>W3-A1: CSS specificity order</text></name>
+    <questiontext format="html"><text><![CDATA[Which CSS selector has the HIGHEST specificity?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Specificity order (highest to lowest): inline styles > #id selectors > .class / [attribute] / :pseudo-class > element (tag) selectors. An ID selector (#header) beats a class selector (.header) which beats a tag selector (div).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>#main-title</code> (ID selector)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>.title</code> (class selector)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>h1</code> (element selector)]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>h1.title</code> (element + class)]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-A2: CSS Box Model</text></name>
+    <questiontext format="html"><text><![CDATA[In the CSS Box Model, which of the following is the correct order from innermost to outermost?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The CSS Box Model layers from inside out: content → padding → border → margin. Content is what you see (text, image). Padding is space inside the border. Border wraps padding. Margin is space outside the element.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Content → Padding → Border → Margin]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Margin → Border → Padding → Content]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Content → Border → Padding → Margin]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Padding → Content → Margin → Border]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-A3: Center with flexbox</text></name>
+    <questiontext format="html"><text><![CDATA[Which CSS rules center a child element both horizontally and vertically inside a flex container?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[To center with Flexbox: set display: flex on the parent, then justify-content: center (horizontal axis) and align-items: center (cross axis). This is the most common modern centering technique.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>display: flex; justify-content: center; align-items: center;</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>display: flex; text-align: center; vertical-align: middle;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>display: flex; margin: auto;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>display: flex; center: true;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-A4: z-index</text></name>
+    <questiontext format="html"><text><![CDATA[What does the CSS <code>z-index</code> property control?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[z-index controls the stacking order of positioned elements on the z-axis (which element appears in front of or behind another). Higher z-index = closer to the viewer. It only works on positioned elements (position: relative/absolute/fixed/sticky).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The stacking order of elements (which element appears in front of others)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The zoom level of an element]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The number of CSS layers applied to an element]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The 3D rotation angle around the z-axis]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-A5: Grid vs Flex</text></name>
+    <questiontext format="html"><text><![CDATA[What is the main difference between CSS Flexbox and CSS Grid?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Flexbox is one-dimensional — it aligns items along a single axis (row OR column). CSS Grid is two-dimensional — it controls both rows AND columns simultaneously. Use Flex for components, Grid for overall page layout.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Flexbox is one-dimensional (row OR column); Grid is two-dimensional (rows AND columns)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Grid works only in modern browsers; Flexbox has better browser support]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Flexbox is for styling text; Grid is for positioning images]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical — just different syntax for the same layout system]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-A6: box-sizing border-box</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>box-sizing: border-box</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[With border-box, padding and border are included in the element's total width/height. Without it (content-box), padding and border add to the total size. border-box makes layout math much more predictable.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Includes padding and border inside the element's declared width/height]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Adds a visible border box around every element on the page]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sets the border-radius to create a box shape]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Excludes margin from the element's calculated size]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-A7: CSS cascade</text></name>
+    <questiontext format="html"><text><![CDATA[When two CSS rules have the same specificity and target the same element, which one wins?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[When specificity is equal, the rule that appears LAST in the CSS wins (cascading order). This is called the "cascade" — later rules override earlier ones at the same specificity.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The rule that appears LAST in the CSS wins]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The rule that appears FIRST in the CSS wins]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Both rules are ignored and the browser default is used]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The rule with the shorter selector wins]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION B: Sprint Quiz -->
+  <question type="multichoice">
+    <name><text>W3-B1: flex-direction</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>flex-direction: column</code> do in a flex container?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[flex-direction controls the main axis. row (default) = horizontal left-to-right. column = vertical top-to-bottom. This changes what justify-content and align-items control.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Stacks flex items vertically (top to bottom)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Arranges flex items horizontally (left to right)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Wraps flex items to the next line]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Centers all flex items in the column]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-B2: grid-template-columns</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>grid-template-columns: repeat(3, 1fr)</code> create?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[repeat(3, 1fr) creates 3 equal-width columns, each taking 1 fraction of the available space. 1fr means "1 fraction of remaining space." So three 1fr columns each get one-third of the container width.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Three equal-width columns that each take one-third of the container's width]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Three columns with widths of 1px, 1%, and 1fr respectively]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[One column repeated 3 times, overlapping each other]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Three rows of fixed 1fr height]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-B3: position absolute</text></name>
+    <questiontext format="html"><text><![CDATA[An element with <code>position: absolute</code> is positioned relative to:]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[position: absolute removes the element from normal flow and positions it relative to its nearest ancestor that has a position other than static. If no positioned ancestor exists, it is relative to the initial containing block (usually <html>).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Its nearest ancestor with a non-static position]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The viewport (browser window)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Its own normal-flow position]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The direct parent element, regardless of its position property]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-B4: CSS custom properties</text></name>
+    <questiontext format="html"><text><![CDATA[How do you define and use a CSS custom property (variable)?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Define: --variable-name: value; on :root (or any ancestor). Use: var(--variable-name). Example: :root { --brand-color: #0891b2; } then button { background: var(--brand-color); }]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Define with <code>--name: value;</code>, use with <code>var(--name)</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Define with <code>$name: value;</code>, use with <code>$name</code> (SCSS syntax, not CSS)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Define with <code>@variable name value;</code>, use with <code>@name</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Define with <code>set(--name, value)</code>, use with <code>get(--name)</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-B5: gap in grid</text></name>
+    <questiontext format="html"><text><![CDATA[In CSS Grid, what does <code>gap: 16px</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[gap (formerly grid-gap) sets the space between rows and columns in a grid container. gap: 16px sets both row-gap and column-gap to 16px. You can set them separately with row-gap and column-gap. It also works in Flexbox.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Sets 16px of space between both rows and columns in the grid]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Adds 16px of padding inside each grid cell]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sets the outer margin of the grid container to 16px]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates 16 equal grid columns]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-B6: flex-wrap</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>flex-wrap: wrap</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[flex-wrap: wrap allows flex items to wrap onto multiple lines when they exceed the container width. The default is nowrap, which forces all items onto one line and may cause overflow.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Allows flex items to wrap onto the next line when they exceed the container width]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Makes text inside flex items wrap to multiple lines]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Wraps the flex container in a border]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Rotates flex items 90 degrees when they overflow]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-B7: CSS pseudo-class</text></name>
+    <questiontext format="html"><text><![CDATA[Which CSS rule changes a button's background color ONLY when hovered?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The :hover pseudo-class applies styles only when the user's pointer is over the element. It is the most common CSS interaction style. :focus applies when an element is focused (tab key or click), :active when it is being clicked.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>button:hover { background: blue; }</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>button.hover { background: blue; }</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>button[hover] { background: blue; }</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>button:focus { background: blue; }</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION C: Slide Quiz -->
+  <question type="multichoice">
+    <name><text>W3-C1: Ways to include CSS</text></name>
+    <questiontext format="html"><text><![CDATA[Which method of including CSS has the HIGHEST priority (overrides all others)?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Inline styles (style="") have the highest specificity priority among author styles. Order: inline > internal/external (by specificity/cascade). !important can override everything but should be used sparingly.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Inline styles (<code>style=""</code> attribute on the HTML element)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Internal styles (<code>&lt;style&gt;</code> in &lt;head&gt;)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[External stylesheet (<code>&lt;link rel="stylesheet"&gt;</code>)]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[All three methods have exactly equal priority]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-C2: minmax() in grid</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))</code> create?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[This is the classic responsive grid pattern. auto-fit fills the row with as many columns as fit. minmax(250px, 1fr) means each column is at least 250px wide, expanding to fill remaining space. No media queries needed!]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A responsive grid where columns are at least 250px wide and expand to fill space — number of columns adjusts automatically]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Exactly 250 columns of 1fr each]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A grid that repeats its first column automatically]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A fixed grid with one column of minimum 250px and one of 1fr]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-C3: Inheritance in CSS</text></name>
+    <questiontext format="html"><text><![CDATA[Which CSS property IS inherited by child elements by default?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Text-related properties like color, font-family, font-size, line-height, and text-align are inherited. Layout properties like width, height, margin, padding, and border are NOT inherited.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>color</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>margin</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>border</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>padding</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-C4: align-self</text></name>
+    <questiontext format="html"><text><![CDATA[In a flex container, which property overrides the container's <code>align-items</code> for a single item?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[align-self is applied to an individual flex item and overrides the container's align-items setting for just that item. For example, if the container has align-items: center, one item can use align-self: flex-start to align itself differently.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>align-self</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>justify-self</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>self-align</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>item-align</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-C5: overflow hidden</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>overflow: hidden</code> do on a container?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[overflow: hidden clips any content that exceeds the container's dimensions — it is not scrollable and not visible outside. It is also commonly used to contain floats (clearfix) and to prevent text overflow in flex/grid children.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Clips content that exceeds the container's size — the overflow is hidden and not scrollable]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Makes the container transparent (opacity: 0)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Adds a scrollbar when content overflows]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Hides the container's border]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W3-C6: responsive image</text></name>
+    <questiontext format="html"><text><![CDATA[Which CSS rule makes an image scale responsively within its container without overflowing?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[max-width: 100% ensures an image never exceeds its container's width, while height: auto maintains the aspect ratio. This is the standard responsive image pattern.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>img { max-width: 100%; height: auto; }</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>img { width: 100vw; height: 100vh; }</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>img { overflow: auto; }</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>img { display: block; }</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+</quiz>

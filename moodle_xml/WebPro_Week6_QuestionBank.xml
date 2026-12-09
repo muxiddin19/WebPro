@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WebPro Week 6: HTML Forms & JavaScript Form Validation | K0126_002 -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/Week6 HTML Forms and Form Validation</text></category>
+    <info format="html"><text></text></info>
+  </question>
+
+  <!-- SECTION A: Weekly Quiz -->
+  <question type="multichoice">
+    <name><text>W6-A1: form action attribute</text></name>
+    <questiontext format="html"><text><![CDATA[What does the <code>action</code> attribute of a <code>&lt;form&gt;</code> element specify?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The action attribute specifies the URL where form data is sent when submitted. If omitted, it defaults to the current page URL. Combined with the method attribute (GET or POST), it determines how the form data is transmitted.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The URL where form data is sent when the form is submitted]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The CSS class applied to the form element]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The JavaScript function called on submit]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The HTTP method used (GET or POST)]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-A2: input type password</text></name>
+    <questiontext format="html"><text><![CDATA[Which input type masks the user's typed characters?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<input type="password"> displays dots or asterisks instead of the actual characters typed. This prevents shoulder surfing. Note: the data is still sent in plain text unless HTTPS is used.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;input type="password"&gt;</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;input type="hidden"&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;input type="secret"&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;input type="mask"&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-A3: label for attribute</text></name>
+    <questiontext format="html"><text><![CDATA[What is the purpose of the <code>for</code> attribute on a <code>&lt;label&gt;</code> element?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The for attribute links the label to an input element via the input's id. Clicking the label then focuses the associated input, improving usability. It also helps screen readers associate labels with controls.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Associates the label with an input whose <code>id</code> matches, so clicking the label focuses the input]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Specifies the CSS class applied when the input is focused]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sets the input field's placeholder text]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Restricts which form the label belongs to]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-A4: required attribute</text></name>
+    <questiontext format="html"><text><![CDATA[What does adding the <code>required</code> attribute to an input do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The required attribute enables built-in browser validation — the form will not submit if the field is empty, and the browser shows an error message. This is HTML5 native validation, no JavaScript needed.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Prevents form submission if the field is empty, using built-in browser validation]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Makes the field read-only]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Adds a red asterisk (*) next to the input automatically]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sends the field value as a required HTTP header]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-A5: GET vs POST</text></name>
+    <questiontext format="html"><text><![CDATA[When should you use <code>method="POST"</code> instead of <code>method="GET"</code> for a form?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[POST sends data in the request body (not visible in the URL), is not cached, and has no size limit — use it for sensitive data (passwords), large data, or data that changes server state. GET appends data to the URL — use it for searches where the URL should be shareable/bookmarkable.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[When submitting sensitive data (passwords), large payloads, or data that modifies server state]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[When you want the form data to appear in the URL for bookmarking]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[POST is always faster than GET]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[POST is required for forms with more than 5 fields]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-A6: select element</text></name>
+    <questiontext format="html"><text><![CDATA[Which HTML element creates a dropdown selection list?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<select> creates a dropdown, with each choice as an <option>. Add multiple attribute for multi-select. Use <optgroup> to group options. The selected attribute on an <option> marks it as the default.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;select&gt;</code> with <code>&lt;option&gt;</code> children]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;dropdown&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;input type="dropdown"&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;list&gt;</code> with <code>&lt;item&gt;</code> children]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-A7: form validation JS</text></name>
+    <questiontext format="html"><text><![CDATA[In JavaScript form validation, what is the best way to prevent the form from submitting when validation fails?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[In the submit event handler, call event.preventDefault() to stop the browser from submitting the form. Then run your validation checks. If they pass, you can manually submit via form.submit() or fetch(). Without preventDefault(), the browser submits before your code can intervene.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Call <code>event.preventDefault()</code> in the submit handler before validation checks]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Set <code>form.disabled = true</code> to block submission]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Remove the <code>action</code> attribute from the form]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Return <code>null</code> from the event handler]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION B: Sprint Quiz -->
+  <question type="multichoice">
+    <name><text>W6-B1: input type email</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>&lt;input type="email"&gt;</code> provide compared to <code>type="text"</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[type="email" provides built-in email format validation, shows email keyboards on mobile, and hints to browsers to autocomplete email addresses. The browser validates the basic format (contains @), but not whether the email actually exists.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Built-in email format validation, email keyboard on mobile, and email autocomplete hints]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Automatically sends a verification email to the entered address]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Encrypts the email value before submitting]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical — type="email" is an alias for type="text"]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-B2: placeholder attribute</text></name>
+    <questiontext format="html"><text><![CDATA[What is the difference between <code>placeholder</code> and <code>value</code> attributes on an input?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[placeholder shows hint text that disappears when the user starts typing — it is not submitted as form data. value sets the initial actual value of the field, which IS submitted. Never use placeholder as a substitute for a <label>.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>placeholder</code> shows hint text that disappears on input (not submitted); <code>value</code> sets the actual field value (is submitted)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>placeholder</code> is for labels; <code>value</code> is for default text]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are the same — both set the visible text in the input]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>value</code> shows hint text; <code>placeholder</code> sets submitted data]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-B3: regex pattern validation</text></name>
+    <questiontext format="html"><text><![CDATA[Which HTML attribute validates an input against a regular expression pattern?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The pattern attribute accepts a regular expression. If the user's input does not match, the browser shows a validation error on submit. The title attribute provides a custom error message. Example: pattern="[0-9]{5}" for a 5-digit ZIP code.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>pattern</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>regex</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>validate</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>format</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-B4: textarea element</text></name>
+    <questiontext format="html"><text><![CDATA[Which HTML element creates a multi-line text input area?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<textarea> creates a resizable multi-line text box. Unlike <input>, it has an opening and closing tag. Use rows and cols attributes (or CSS height/width) to set its size. Default value goes between the tags (not in a value attribute).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>&lt;textarea&gt;</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;input type="multiline"&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;input type="text" rows="4"&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;textbox&gt;</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-B5: Constraint Validation API</text></name>
+    <questiontext format="html"><text><![CDATA[Which JavaScript method checks if a form input passes all built-in HTML5 validation constraints?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[input.checkValidity() returns true if the value satisfies all constraints (required, min, max, pattern, etc.) and false otherwise. input.reportValidity() does the same but also shows the browser's validation UI. input.validity is an object with details about which constraint failed.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>input.checkValidity()</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>input.isValid()</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>input.validate()</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>input.verifyConstraints()</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-B6: fieldset and legend</text></name>
+    <questiontext format="html"><text><![CDATA[What is the purpose of the <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code> elements in forms?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<fieldset> groups related form controls visually (draws a box) and semantically. <legend> provides a caption/title for the group. This improves accessibility — screen readers announce the legend before each control in the group.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Groups related controls visually and semantically, with a caption (<code>&lt;legend&gt;</code>) for accessibility]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates a hidden section for storing form metadata]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Submits a subset of form fields independently]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Displays a summary of the submitted form data]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-B7: setCustomValidity</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>input.setCustomValidity('Password too short')</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[setCustomValidity sets a custom error message on the input's validity state. The input becomes invalid (checkValidity() returns false) and the browser displays this message in its validation popup. Call setCustomValidity('') to reset to valid.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Marks the input as invalid and sets a custom error message shown by the browser on submit]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Displays an alert box with 'Password too short']]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sets the placeholder text to 'Password too short']]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Adds an aria-label attribute to the input]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION C: Slide Quiz -->
+  <question type="multichoice">
+    <name><text>W6-C1: radio button grouping</text></name>
+    <questiontext format="html"><text><![CDATA[How are radio buttons grouped so only one can be selected at a time?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Radio buttons with the same name attribute form a group — selecting one deselects the others. The value attribute determines what gets submitted. Each radio button should have a unique id paired with a <label>.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[By giving them the same <code>name</code> attribute value]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[By wrapping them in a <code>&lt;radiogroup&gt;</code> element]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[By giving them the same <code>id</code> attribute value]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[By using <code>type="radio-group"</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-C2: autocomplete attribute</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>autocomplete="off"</code> on a form or input field do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[autocomplete="off" instructs the browser not to suggest or auto-fill previously entered values for this field. Used for OTP codes, security PINs, or dynamically generated fields where autofill would be harmful. Browsers may ignore it in some cases.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Tells the browser not to offer autofill suggestions for the field]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Disables spell-check on the field]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Prevents the form from submitting automatically on Enter]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Clears the field value when the page loads]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-C3: live validation feedback</text></name>
+    <questiontext format="html"><text><![CDATA[Which event is best for providing real-time validation feedback as the user types in an input?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The 'input' event fires every time the value changes (each keystroke, paste, cut). 'change' fires only when the user leaves the field. 'keyup' fires per keystroke but misses paste. 'input' is the most reliable for live validation.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>input</code> event (fires on every value change including paste)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>change</code> event (fires when the user leaves the field)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>blur</code> event (fires when the field loses focus)]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>keypress</code> event (deprecated)]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-C4: disabled vs readonly</text></name>
+    <questiontext format="html"><text><![CDATA[What is the difference between <code>disabled</code> and <code>readonly</code> on an input?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[disabled: user cannot interact with the field, it cannot be focused, and its value is NOT submitted with the form. readonly: user cannot change the value, but can focus/select/copy it, and its value IS submitted.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>disabled</code> excludes the value from form submission; <code>readonly</code> submits the value but prevents editing]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical in behavior]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>readonly</code> hides the field visually; <code>disabled</code> allows viewing only]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>disabled</code> allows reading; <code>readonly</code> prevents any interaction]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-C5: novalidate attribute</text></name>
+    <questiontext format="html"><text><![CDATA[What does the <code>novalidate</code> attribute on a <code>&lt;form&gt;</code> do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[novalidate disables all built-in browser HTML5 validation for the form, letting it submit regardless of constraint violations. Used when you implement fully custom JavaScript validation and don't want the browser's default UI.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Disables all built-in browser validation so the form submits regardless of constraint violations]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Prevents the form from being submitted at all]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Makes all inputs within the form optional (removes required)]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Disables JavaScript event listeners on the form]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W6-C6: datalist element</text></name>
+    <questiontext format="html"><text><![CDATA[What does the <code>&lt;datalist&gt;</code> element do when linked to an <code>&lt;input&gt;</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<datalist> provides an autocomplete dropdown of predefined suggestions for a text input. Link it via <input list="datalist-id">. Unlike <select>, users can still type freely and are not restricted to the listed options.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Provides autocomplete suggestions while still allowing the user to type any value freely]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Restricts the input to only the listed values (like a select dropdown)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creates a database connection to fetch suggestions from a server]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Displays a table of data below the input field]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+</quiz>

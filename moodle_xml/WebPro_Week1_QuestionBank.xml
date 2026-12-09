@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WebPro Week 1: Course Intro & Web Overview | K0126_002 | Gachon University -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/Week1 Course Intro and Web Overview</text></category>
+    <info format="html"><text></text></info>
+  </question>
+
+  <!-- ==================== SECTION A: Weekly Quiz ==================== -->
+
+  <question type="multichoice">
+    <name><text>W1-A1: What does HTTP stand for?</text></name>
+    <questiontext format="html"><text><![CDATA[What does HTTP stand for?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[HTTP stands for HyperText Transfer Protocol — the foundation of data communication on the World Wide Web. It defines how messages are formatted and transmitted between browsers and servers.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[HyperText Transfer Protocol]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[HyperText Transmission Protocol]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[High Transfer Text Protocol]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Hyper Terminal Text Protocol]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-A2: Secure web protocol</text></name>
+    <questiontext format="html"><text><![CDATA[Which protocol is used for secure (encrypted) web communication?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[HTTPS (HTTP Secure) uses TLS/SSL encryption to protect data in transit between the browser and server. The padlock icon in a browser address bar indicates an HTTPS connection.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[HTTPS]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[HTTP]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[FTP]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[SSH]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-A3: Role of a web browser</text></name>
+    <questiontext format="html"><text><![CDATA[What is the primary role of a web browser?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[A web browser is a software application that retrieves, renders, and displays web pages. It interprets HTML, CSS, and JavaScript to present content to the user.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[To retrieve and render web pages by interpreting HTML, CSS, and JavaScript]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To host web servers and serve files to clients]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To compile JavaScript into machine code]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To manage domain name registration]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-A4: Frontend vs backend</text></name>
+    <questiontext format="html"><text><![CDATA[What is the key difference between frontend and backend web development?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Frontend (client-side) refers to what users see and interact with in the browser — HTML, CSS, JavaScript. Backend (server-side) refers to the server, database, and application logic that the user does not see directly.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Frontend runs in the browser (HTML/CSS/JS); backend runs on the server (databases, business logic)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Frontend handles databases; backend handles UI styling]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Frontend and backend are the same — they both run in the browser]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Backend is another name for JavaScript frameworks like React]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-A5: What does DNS do?</text></name>
+    <questiontext format="html"><text><![CDATA[What does DNS (Domain Name System) do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[DNS translates human-readable domain names (like google.com) into IP addresses (like 142.250.80.46) that computers use to route network traffic. It acts as the internet's phone book.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Translates domain names (like google.com) into IP addresses]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Encrypts data sent between browser and server]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Stores web page files and serves them to browsers]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Compresses HTML files to reduce loading time]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-A6: What is a URL?</text></name>
+    <questiontext format="html"><text><![CDATA[What does URL stand for and what is it used for?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[URL stands for Uniform Resource Locator. It is the address used to identify a specific resource (page, image, file) on the internet. Example: https://www.gachon.ac.kr/index.html]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Uniform Resource Locator — the address that identifies a specific resource on the internet]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Universal Resource Language — the syntax for writing HTML pages]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Unified Remote Library — a collection of web APIs]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[User Request Link — the protocol for sending form data]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-A7: Client-server model</text></name>
+    <questiontext format="html"><text><![CDATA[In the client-server model of the web, which of the following correctly describes the interaction?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[In the client-server model, the client (browser) sends HTTP requests to the server. The server processes the request and sends back an HTTP response (HTML, JSON, etc.). This request-response cycle is fundamental to how the web works.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The client (browser) sends a request; the server processes it and returns a response]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The server initiates all communication by pushing data to the client]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Both client and server send requests simultaneously]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The client stores web pages locally; the server only manages user accounts]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- ==================== SECTION B: Sprint Quiz (Practical) ==================== -->
+
+  <question type="multichoice">
+    <name><text>W1-B1: Three core web technologies</text></name>
+    <questiontext format="html"><text><![CDATA[Which three technologies form the core of every web page?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[HTML provides structure and content, CSS controls presentation and styling, and JavaScript adds interactivity and dynamic behavior. These three technologies work together in every modern web page.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[HTML, CSS, and JavaScript]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[HTML, Python, and SQL]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[XML, CSS, and PHP]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[JSON, Bootstrap, and Node.js]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-B2: HTTP request methods</text></name>
+    <questiontext format="html"><text><![CDATA[Which HTTP method is used by the browser when you click a link to navigate to a new page?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Clicking a link sends an HTTP GET request to the server to retrieve the target page. GET is the default method for fetching resources. POST is used for submitting forms with data.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[GET]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[POST]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[PUT]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[DELETE]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-B3: HTTP status code 404</text></name>
+    <questiontext format="html"><text><![CDATA[What does HTTP status code <code>404</code> mean?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[404 Not Found means the server cannot find the requested resource. The URL may be mistyped, the page may have been moved, or it was never there. 200 = OK, 500 = server error, 301 = redirect.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Not Found — the requested resource does not exist on the server]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Internal Server Error — the server crashed while processing]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[OK — the request succeeded]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Forbidden — the client lacks permission to access the resource]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-B4: Web server role</text></name>
+    <questiontext format="html"><text><![CDATA[What does a web server do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[A web server listens for incoming HTTP requests and responds with the requested resources (HTML files, images, JSON, etc.). Examples include Apache, Nginx, and Node.js with Express.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Listens for HTTP requests and responds with requested files or data]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Renders HTML visually on the user's screen]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Translates domain names into IP addresses]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Compiles JavaScript code before sending it to browsers]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-B5: IP address purpose</text></name>
+    <questiontext format="html"><text><![CDATA[What is an IP address used for on the internet?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[An IP address is a unique numerical label assigned to each device on a network. It allows devices to identify and communicate with each other. IPv4 addresses look like 192.168.1.1; IPv6 like 2001:db8::1.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[To uniquely identify a device on a network so data can be routed to it]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To encrypt communication between browser and server]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To store a user's login credentials securely]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To cache web pages for faster loading]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-B6: Static vs dynamic web pages</text></name>
+    <questiontext format="html"><text><![CDATA[What is the difference between a static and a dynamic web page?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[A static page always serves the same pre-built HTML file. A dynamic page is generated by the server at request time (pulling data from a database, personalising content, etc.). Most modern websites are dynamic.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Static pages serve pre-built HTML files; dynamic pages are generated by the server for each request]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Static pages use JavaScript animations; dynamic pages do not]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Static pages load faster because they use a CDN; dynamic pages do not use CDNs]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Dynamic pages are old technology; static pages are modern]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-B7: Browser rendering engine</text></name>
+    <questiontext format="html"><text><![CDATA[What does a browser's rendering engine do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The rendering engine parses HTML and CSS to build the DOM and CSSOM, then paints pixels on screen. Examples: Blink (Chrome/Edge), Gecko (Firefox), WebKit (Safari). JavaScript engines (like V8) are separate.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Parses HTML and CSS, builds the DOM and layout, and paints pixels on screen]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Sends HTTP requests to fetch web resources]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Executes server-side code like PHP or Node.js]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Manages browser cookies and local storage only]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- ==================== SECTION C: Slide Quiz ==================== -->
+
+  <question type="multichoice">
+    <name><text>W1-C1: HTML file extension</text></name>
+    <questiontext format="html"><text><![CDATA[Which file extension is used for HTML documents?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[HTML files use the .html (or sometimes .htm) extension. The browser identifies them as HTML documents and renders them accordingly.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[.html]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[.web]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[.www]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[.page]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-C2: What does the browser's address bar show?</text></name>
+    <questiontext format="html"><text><![CDATA[When you type <code>https://www.gachon.ac.kr</code> in the browser address bar and press Enter, the first thing the browser does is:]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The browser first queries a DNS server to resolve 'www.gachon.ac.kr' to an IP address. Only then can it establish a TCP connection and send the HTTP request to the web server.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Query a DNS server to resolve the domain name to an IP address]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Download the HTML file immediately]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Run the JavaScript on the page]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Check the browser cache for a stored SSL certificate]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-C3: Relationship of HTML, CSS, JS</text></name>
+    <questiontext format="html"><text><![CDATA[In web development, what is the correct role of each technology? HTML is for ___, CSS is for ___, JavaScript is for ___.]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[HTML = structure and content (the skeleton), CSS = presentation and styling (the skin/appearance), JavaScript = behavior and interactivity (the muscles). This separation of concerns is a core web principle.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Structure and content / Presentation and styling / Behavior and interactivity]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Styling / Structure / Data storage]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Interactivity / Content / Styling]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Server logic / Client styling / Database queries]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-C4: HTTP response code 200</text></name>
+    <questiontext format="html"><text><![CDATA[When a web server successfully returns a requested page, what HTTP status code does it send?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[HTTP 200 OK means the request succeeded and the server is returning the requested resource. It is the standard success response for GET requests.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[200]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[404]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[500]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[301]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-C5: Web standards body</text></name>
+    <questiontext format="html"><text><![CDATA[Which organization is primarily responsible for publishing web standards (HTML, CSS, etc.)?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The W3C (World Wide Web Consortium), founded by Tim Berners-Lee, publishes HTML, CSS, and other web standards. WHATWG also maintains the HTML Living Standard. IEEE and ISO handle other technology standards.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[W3C (World Wide Web Consortium)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[IEEE (Institute of Electrical and Electronics Engineers)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[ISO (International Organization for Standardization)]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[IETF (Internet Engineering Task Force)]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W1-C6: Who invented the World Wide Web?</text></name>
+    <questiontext format="html"><text><![CDATA[Who invented the World Wide Web?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Tim Berners-Lee invented the World Wide Web in 1989 while working at CERN. He proposed a system of hypertext documents linked by URLs using HTTP. This is different from the internet itself, which predates the Web.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Tim Berners-Lee]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Bill Gates]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Linus Torvalds]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Steve Jobs]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+</quiz>

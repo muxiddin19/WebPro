@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WebPro Week 11: Introduction to React.js + React Components & Props | K0126_002 -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/Week11 React Introduction and Components Props</text></category>
+    <info format="html"><text></text></info>
+  </question>
+
+  <!-- SECTION A: Weekly Quiz (React Introduction - Mon) -->
+  <question type="multichoice">
+    <name><text>W11-A1: What is React?</text></name>
+    <questiontext format="html"><text><![CDATA[What is React.js?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[React is a JavaScript library (not a framework) developed by Facebook/Meta for building user interfaces. It uses a component-based architecture where UI is composed of reusable pieces. The Virtual DOM makes updates efficient by minimizing direct DOM manipulations.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A JavaScript library for building user interfaces using reusable components]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A full-stack framework that handles both frontend and backend]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A CSS framework for creating responsive layouts]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A database management library for client-side storage]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-A2: Virtual DOM</text></name>
+    <questiontext format="html"><text><![CDATA[What is the React Virtual DOM?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The Virtual DOM is a lightweight in-memory representation of the actual DOM. When state changes, React creates a new Virtual DOM, diffs it with the previous one (reconciliation), and applies only the minimum set of changes to the real DOM. This is much faster than re-rendering everything.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[An in-memory representation of the DOM; React diffs it and applies only necessary real DOM changes]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A shadow DOM used to encapsulate component styles]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A separate DOM tree for server-side rendering]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A browser extension that shows the DOM in a virtual window]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-A3: JSX</text></name>
+    <questiontext format="html"><text><![CDATA[What is JSX?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[JSX (JavaScript XML) is a syntax extension that allows writing HTML-like code in JavaScript. It is NOT valid JavaScript — a build tool (Babel) transpiles it to React.createElement() calls. JSX makes component templates more readable than nested function calls.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A syntax extension that lets you write HTML-like markup inside JavaScript, transpiled by Babel]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A new HTML standard for embedding JavaScript in tags]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A CSS-in-JS library for styling React components]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A JavaScript XML parser for processing API responses]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-A4: one-way data flow</text></name>
+    <questiontext format="html"><text><![CDATA[What does "one-way data flow" mean in React?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[In React, data flows in one direction: from parent to child via props. Children cannot directly modify parent state — they communicate back via callback functions passed as props. This makes the application state predictable and easier to debug.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Data flows from parent to child via props; children communicate back via callback functions]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[State can only be modified in the root component and cascades down]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Components can only send data to siblings, not parents or children]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[React data flows from server to client and cannot be changed on the client]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-A5: React component naming</text></name>
+    <questiontext format="html"><text><![CDATA[Why must React component names start with a capital letter?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[In JSX, lowercase tags are treated as HTML elements (<div>, <p>). Uppercase tags are treated as React components (<MyComponent>). If you name a component with a lowercase letter, React tries to render it as an HTML element and it won't work correctly.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[JSX uses capitalization to distinguish React components from built-in HTML elements]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[It is a style convention only — lowercase components still work]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[React component files must be named with capital letters for webpack to find them]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Capital letters allow TypeScript to infer component types automatically]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-A6: React Fragment</text></name>
+    <questiontext format="html"><text><![CDATA[Why would you use a React Fragment (<code>&lt;&gt;...&lt;/&gt;</code>) instead of a <code>&lt;div&gt;</code> wrapper?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[React components must return a single root element. A Fragment groups multiple elements without adding an extra DOM node. Use it to avoid unnecessary <div> wrappers that might break CSS layouts (like flex/grid children) or add meaningless HTML structure.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[To group elements without adding an extra DOM node (avoids unnecessary wrapper divs)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Fragments are faster to render than div elements]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Fragments allow returning multiple root components from a single file]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Fragments enable lazy loading of child components]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-A7: Vite for React</text></name>
+    <questiontext format="html"><text><![CDATA[What is Vite and why is it used for React development?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Vite is a modern build tool that provides extremely fast development server starts and Hot Module Replacement (HMR). It uses native ES modules in development (no bundle step) and Rollup for production builds. It replaced Create React App as the recommended React setup.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A fast build tool with instant dev server startup and Hot Module Replacement for React]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A React component library with pre-built UI elements]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A testing framework for React components]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A state management solution alternative to Redux]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION B: Sprint Quiz (from WebPro_Week11_Fri_SprintQuiz.html — real questions) -->
+  <question type="multichoice">
+    <name><text>W11-B1: Functional component definition</text></name>
+    <questiontext format="html"><text><![CDATA[Which of the following is a valid React functional component?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[A React functional component must: (1) be a JavaScript function, (2) have a name starting with a capital letter, and (3) return JSX (or null). Arrow functions and regular functions both work. The capital letter is required so JSX can distinguish it from HTML elements.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>function MyComponent() { return &lt;div /&gt;; }</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>function myComponent() { return &lt;div /&gt;; }</code>]]></text><feedback format="html"><text>Incorrect — component name must start with a capital letter.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>const MyComponent = { render: () =&gt; &lt;div /&gt; };</code>]]></text><feedback format="html"><text>Incorrect — that is an object, not a function component.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>class MyComponent { return &lt;div /&gt;; }</code>]]></text><feedback format="html"><text>Incorrect — class components require extends React.Component and a render() method.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-B2: JSX class attribute</text></name>
+    <questiontext format="html"><text><![CDATA[In JSX, which attribute replaces the HTML <code>class</code> attribute?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[JSX uses className instead of class because class is a reserved keyword in JavaScript. When transpiled to JavaScript, className becomes the class attribute in the actual HTML. Similarly, for is replaced by htmlFor on <label> elements.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>className</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>class</code>]]></text><feedback format="html"><text>Incorrect — 'class' is a reserved keyword in JavaScript.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>cssClass</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>styleClass</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-B3: Passing numeric prop</text></name>
+    <questiontext format="html"><text><![CDATA[How do you correctly pass the number <code>95</code> as a prop named <code>score</code> to a React component?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[In JSX, string values can be passed with quotes: score="95" — but this passes the STRING "95", not the number 95. To pass a JavaScript value (number, variable, expression), use curly braces: score={95}. This is the difference between string and expression props.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>score={95}</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>score="95"</code>]]></text><feedback format="html"><text>Incorrect — this passes the string "95", not the number 95.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>score=(95)</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>score:95</code>]]></text><feedback format="html"><text>Incorrect — that is object syntax, not JSX prop syntax.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-B4: Reading props</text></name>
+    <questiontext format="html"><text><![CDATA[Given <code>&lt;Hi name="Amir" /&gt;</code>, which component correctly displays the name?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Props are received as the first argument to a functional component. Access them via props.name (or destructure: { name }). The value is rendered by embedding it in JSX with curly braces: {props.name}.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>function Hi(props) { return &lt;p&gt;{props.name}&lt;/p&gt;; }</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>function Hi() { return &lt;p&gt;{name}&lt;/p&gt;; }</code>]]></text><feedback format="html"><text>Incorrect — name is not in scope without the props parameter.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>function Hi(name) { return &lt;p&gt;{name}&lt;/p&gt;; }</code>]]></text><feedback format="html"><text>Incorrect — React passes the entire props object, not individual args.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>function Hi(props) { return &lt;p&gt;props.name&lt;/p&gt;; }</code>]]></text><feedback format="html"><text>Incorrect — without curly braces, it renders the literal string "props.name".</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-B5: props.children</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>props.children</code> refer to?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[props.children contains the JSX content placed between a component's opening and closing tags. For example: <Card><p>Hello</p></Card> — inside Card, props.children is <p>Hello</p>. This enables wrapper/layout components that render arbitrary children.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The JSX content placed between the component's opening and closing tags]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[An array of all child component instances in the React tree]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A list of the component's sub-components defined in the same file]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The HTML child elements generated by the component's render output]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-B6: key prop in list</text></name>
+    <questiontext format="html"><text><![CDATA[Why does React require a <code>key</code> prop on elements in a list?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[React uses key to identify which items in a list have changed, been added, or removed during re-renders. Without keys, React re-renders the entire list on any change. Keys must be stable and unique among siblings — typically the item's ID from your data.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[To help React efficiently identify which list items changed, were added, or removed]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To style each list item differently with CSS]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To enable keyboard navigation between list items]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[To make each list item accessible to screen readers]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-B7: zero falsy JSX gotcha</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>{0 && &lt;p&gt;Hello&lt;/p&gt;}</code> render in JSX?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[This is a classic React gotcha! 0 is falsy, so the && short-circuits and returns 0. React renders the number 0 (unlike false, null, undefined which render nothing). To fix: use {count > 0 && <p>Hello</p>} or {!!count && <p>Hello</p>}.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Renders the number <code>0</code> (not nothing — a known JSX gotcha)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Renders nothing (because 0 is falsy)]]></text><feedback format="html"><text>Incorrect — React renders 0 as a number, unlike false/null/undefined.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Renders <code>&lt;p&gt;Hello&lt;/p&gt;</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Throws a runtime error]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <!-- SECTION C: Slide Quiz -->
+  <question type="multichoice">
+    <name><text>W11-C1: Conditional rendering</text></name>
+    <questiontext format="html"><text><![CDATA[Which JSX pattern correctly renders a <code>&lt;button&gt;</code> only when <code>isAdmin</code> is true?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[{isAdmin && <button>Delete</button>} uses short-circuit evaluation: if isAdmin is truthy, it evaluates and returns the JSX. If falsy (and not 0), it returns false which renders nothing. This is the standard React pattern for conditional rendering.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>{isAdmin && &lt;button&gt;Delete&lt;/button&gt;}</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>if (isAdmin) { return &lt;button&gt;Delete&lt;/button&gt;; }</code> inside JSX]]></text><feedback format="html"><text>Incorrect — if statements cannot be used directly inside JSX expressions.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;button show={isAdmin}&gt;Delete&lt;/button&gt;</code>]]></text><feedback format="html"><text>Incorrect — there is no built-in 'show' prop in React.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;button v-if={isAdmin}&gt;Delete&lt;/button&gt;</code>]]></text><feedback format="html"><text>Incorrect — v-if is Vue.js syntax, not React.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-C2: Default props via destructuring</text></name>
+    <questiontext format="html"><text><![CDATA[What is the correct way to give a prop a default value using destructuring?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Default values in destructuring: function Btn({ label = "OK" }) — if label is undefined (prop not passed), it defaults to "OK". This is the modern approach and replaces the older Btn.defaultProps pattern. Only undefined triggers the default — null does not.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>function Btn({ label = "OK" }) { ... }</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>function Btn(props) { props.label = props.label || "OK"; ... }</code>]]></text><feedback format="html"><text>Incorrect — mutating props directly is not allowed in React.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>Btn.defaults = { label: "OK" };</code>]]></text><feedback format="html"><text>Incorrect — the correct older API is Btn.defaultProps, not .defaults.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;Btn label="OK" required /&gt;</code>]]></text><feedback format="html"><text>Incorrect — this passes a prop, it does not define a default inside the component.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-C3: JSX comment syntax</text></name>
+    <questiontext format="html"><text><![CDATA[How do you write a comment inside JSX?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Inside JSX, comments must be JavaScript expressions inside curly braces: {/* comment */}. HTML comments (<!-- -->) do not work in JSX and will cause a syntax error. Outside JSX (in regular JS code), standard // and /* */ comments work normally.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>{/* JSX comment */}</code>]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>&lt;!-- HTML comment --&gt;</code>]]></text><feedback format="html"><text>Incorrect — HTML comments cause a syntax error in JSX.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>// inline comment</code>]]></text><feedback format="html"><text>Incorrect — this works in JS code but not inside JSX expressions.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>{// inline comment}</code>]]></text><feedback format="html"><text>Incorrect — the closing brace would be treated as part of the comment.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-C4: recommended key source</text></name>
+    <questiontext format="html"><text><![CDATA[What is the recommended source for the <code>key</code> prop when rendering a list?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Use stable, unique IDs from your data (database IDs, UUIDs). Avoid using array index as key — if items are reordered or deleted, the index-based keys shift and React mixes up which elements are which, causing bugs with controlled inputs and animations.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A stable, unique ID from your data (e.g., database ID)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The array index (<code>i</code> from <code>.map((item, i) => ...)</code>)]]></text><feedback format="html"><text>Incorrect — index keys cause bugs when list order changes.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A randomly generated number to ensure uniqueness]]></text><feedback format="html"><text>Incorrect — random keys change every render, defeating the purpose.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The item's display text (e.g., item.title)]]></text><feedback format="html"><text>Incorrect — text may not be unique and may change.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-C5: single root element rule</text></name>
+    <questiontext format="html"><text><![CDATA[Why must a React component return only ONE root element?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[JSX is transpiled to React.createElement() calls, which must return a single value. Multiple root elements are a syntax error. Use a Fragment (<> </>) to group elements without adding extra DOM nodes. This is a fundamental JSX constraint.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[JSX transpiles to <code>React.createElement()</code>, which must return a single value; use <code>&lt;&gt;&lt;/&gt;</code> to group multiple elements]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[React's Virtual DOM cannot handle multiple root elements in memory]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Multiple roots would conflict with the parent component's layout]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[This is a browser HTML requirement, not a React-specific rule]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W11-C6: prop drilling</text></name>
+    <questiontext format="html"><text><![CDATA[What is "prop drilling" in React?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Prop drilling is passing data through many layers of components via props, even when intermediate components don't use the data themselves — they just pass it down. It makes code harder to maintain. Solutions include React Context, state management (Redux, Zustand), or component composition.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Passing props through intermediate components that don't need them, only to reach a deeply nested child]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Using the spread operator (...props) to pass all props at once]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Validating prop types with PropTypes to prevent type errors]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Creating a hole in a component's layout using CSS to show underlying content]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+  </question>
+
+</quiz>

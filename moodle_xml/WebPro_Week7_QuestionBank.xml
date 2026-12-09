@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WebPro Week 7: Web Accessibility (WCAG) & Performance Optimization | K0126_002 -->
+<quiz>
+  <question type="category">
+    <category><text>$course$/Week7 Web Accessibility and Performance Optimization</text></category>
+    <info format="html"><text></text></info>
+  </question>
+
+  <!-- SECTION A: Weekly Quiz -->
+  <question type="multichoice">
+    <name><text>W7-A1: WCAG acronym</text></name>
+    <questiontext format="html"><text><![CDATA[What does WCAG stand for?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[WCAG = Web Content Accessibility Guidelines. Published by the W3C/WAI, they provide internationally recognized criteria for making web content accessible to people with disabilities. WCAG 2.1 and 2.2 are the current standards.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Web Content Accessibility Guidelines]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Web Compliance and Governance Checklist]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[World Committee for Accessible Graphics]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Web Cascading Accessibility Guide]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-A2: WCAG POUR principles</text></name>
+    <questiontext format="html"><text><![CDATA[What are the four POUR principles of WCAG accessibility?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[POUR: Perceivable (users can perceive all content), Operable (users can operate all UI), Understandable (content and UI are understandable), Robust (works with assistive technologies). Every WCAG success criterion maps to one of these principles.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Perceivable, Operable, Understandable, Robust]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Presentable, Organized, Usable, Readable]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Portable, Open, Uniform, Responsive]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Practical, Observable, Universal, Reliable]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-A3: alt text purpose</text></name>
+    <questiontext format="html"><text><![CDATA[What is the correct <code>alt</code> attribute value for a purely decorative image?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Decorative images should have alt="" (empty string). This tells screen readers to skip the image. If you omit alt entirely, screen readers may read the file name. Meaningful images need descriptive alt text. Never use alt="image" or "photo".]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[<code>alt=""</code> (empty string — tells screen readers to skip the image)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Omit the alt attribute entirely]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>alt="decorative"</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>alt="image"</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-A4: keyboard focus</text></name>
+    <questiontext format="html"><text><![CDATA[Why is it important that all interactive elements are keyboard-accessible?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Users who cannot use a mouse (motor disabilities, power users) rely on keyboard navigation. The Tab key moves focus between focusable elements; Enter/Space activates them. Screen reader users navigate via keyboard. Never remove focus outlines without providing a visible alternative.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Users with motor disabilities and screen reader users navigate entirely by keyboard]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Keyboard shortcuts load pages faster than mouse clicks]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Google's crawler uses keyboard navigation to index pages]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Touch screens do not work without keyboard-accessible elements]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-A5: color contrast ratio</text></name>
+    <questiontext format="html"><text><![CDATA[What minimum contrast ratio does WCAG 2.1 AA require for normal-sized body text?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[WCAG 2.1 AA requires at least 4.5:1 contrast ratio for normal text (<18pt or <14pt bold) and 3:1 for large text (≥18pt or ≥14pt bold). AAA level requires 7:1 for normal text. Tools like the WebAIM Contrast Checker can verify this.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[4.5:1]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[3:1]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[7:1]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[2:1]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-A6: image lazy loading</text></name>
+    <questiontext format="html"><text><![CDATA[What does the <code>loading="lazy"</code> attribute on an <code>&lt;img&gt;</code> do for performance?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[loading="lazy" tells the browser to defer loading images until they are near the viewport (about to scroll into view). This reduces initial page load time and saves bandwidth for images the user may never scroll to. Use loading="eager" (default) for above-the-fold images.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Defers image loading until the image is near the viewport, reducing initial page load time]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Compresses the image on-the-fly to reduce file size]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Loads the image in a background thread to prevent UI blocking]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Caches the image locally for the user's next visit]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-A7: skip navigation link</text></name>
+    <questiontext format="html"><text><![CDATA[What is a "skip to main content" link and why is it used?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[A skip navigation link (usually the first focusable element on the page) lets keyboard/screen reader users jump directly to the main content, bypassing repeated navigation menus. Without it, users must Tab through every nav link on every page. It can be visually hidden until focused.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[A hidden link at the top of the page that lets keyboard users jump past navigation to main content]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A button that scrolls to the bottom of the page]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A CSS shorthand that reduces page loading time by skipping unused styles]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[A JavaScript function that bypasses form validation]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION B: Sprint Quiz -->
+  <question type="multichoice">
+    <name><text>W7-B1: ARIA role</text></name>
+    <questiontext format="html"><text><![CDATA[What is the purpose of ARIA <code>role</code> attributes?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[ARIA (Accessible Rich Internet Applications) roles describe the semantic purpose of an element to assistive technologies. For example, role="button" tells screen readers to treat a <div> as a button. Use semantic HTML first — ARIA is for cases where HTML semantics are insufficient.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Communicate the semantic purpose of an element to assistive technologies like screen readers]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Apply visual styles based on the element's function]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Define user permissions for accessing page content]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Set the element's CSS display property automatically]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-B2: minification</text></name>
+    <questiontext format="html"><text><![CDATA[What does "minification" of CSS/JavaScript files do?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Minification removes whitespace, comments, and shortens variable names in CSS/JS files, reducing file size without changing functionality. This speeds up page loads because less data is transferred. Build tools like webpack, Vite, and esbuild minify automatically.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Removes whitespace, comments, and shortens identifiers to reduce file size without changing behavior]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Compresses files using ZIP or GZIP algorithms]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Converts JavaScript to a smaller bytecode format for faster parsing]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Splits large files into smaller chunks for parallel downloading]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-B3: aria-label vs aria-labelledby</text></name>
+    <questiontext format="html"><text><![CDATA[When should you use <code>aria-label</code> instead of <code>aria-labelledby</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[aria-label provides an inline string label directly on the element — use it when no visible text label exists. aria-labelledby references the id of an existing visible text element — use it when a visible label already exists. aria-labelledby is preferred because it uses text already on screen.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[When no visible text label exists and you need to provide a label string inline]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[When you want to reference a visible text element that already exists on the page]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[When the element is hidden (display:none)]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[aria-label and aria-labelledby are identical in behavior]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-B4: browser caching</text></name>
+    <questiontext format="html"><text><![CDATA[What does the HTTP <code>Cache-Control: max-age=86400</code> header tell the browser?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[max-age=86400 means the browser can cache the resource for 86400 seconds (24 hours) without checking the server again. This dramatically reduces repeat-visit load times. Versioned filenames (style.v3.css) allow cache-busting when files change.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Cache this resource for up to 86400 seconds (24 hours) without re-requesting from the server]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The page expires in 86400 hours]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Only 86400 users can cache the resource simultaneously]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The browser must revalidate the resource every 86400 milliseconds]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-B5: tabindex</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>tabindex="0"</code> do to a non-focusable element like a <code>&lt;div&gt;</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[tabindex="0" adds the element to the natural tab order (after all natively focusable elements in DOM order). tabindex="-1" makes it focusable programmatically (via focus()) but not via Tab. Avoid positive tabindex values — they override natural DOM order.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Makes the element focusable via Tab key in the natural DOM order]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Removes the element from the tab order entirely]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Makes it the first element to receive focus]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Allows focus only via JavaScript, not via keyboard]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-B6: Core Web Vitals LCP</text></name>
+    <questiontext format="html"><text><![CDATA[What does LCP (Largest Contentful Paint) measure?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[LCP measures the render time of the largest visible content element (image, heading, text block) in the viewport. A good LCP is under 2.5 seconds. It indicates how quickly the main content loads. CLS measures layout shift; FID/INP measures interactivity.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The render time of the largest visible content element in the viewport]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The time for the first byte to arrive from the server]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The cumulative shift of elements on the page as it loads]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[The delay between user input and the browser's response]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-B7: defer vs async script</text></name>
+    <questiontext format="html"><text><![CDATA[What is the difference between <code>&lt;script defer&gt;</code> and <code>&lt;script async&gt;</code>?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[Both download in parallel without blocking HTML parsing. defer executes scripts after HTML parsing is complete, in document order — safe for scripts that depend on the DOM or on each other. async executes as soon as downloaded, in any order — only for independent scripts (analytics, ads).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Both download in parallel; <code>defer</code> executes after parsing in order; <code>async</code> executes immediately when downloaded (any order)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>defer</code> blocks HTML parsing; <code>async</code> does not]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>async</code> executes after the DOM is ready; <code>defer</code> executes before]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[They are identical — both wait for DOMContentLoaded]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <!-- SECTION C: Slide Quiz -->
+  <question type="multichoice">
+    <name><text>W7-C1: focus outline CSS</text></name>
+    <questiontext format="html"><text><![CDATA[Why should you avoid <code>outline: none</code> in CSS without providing a focus alternative?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The focus outline is the visible indicator of which element has keyboard focus. Removing it makes keyboard navigation impossible for sighted users who don't use a mouse. If you remove the default outline, replace it with a custom focus style (outline, box-shadow, border).]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[It removes the visual indicator of keyboard focus, making keyboard navigation unusable]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[It prevents screen readers from reading focused elements]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[It disables the Tab key functionality in the browser]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[It causes layout shift (CLS) which hurts Core Web Vitals]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-C2: CDN benefit</text></name>
+    <questiontext format="html"><text><![CDATA[How does a CDN (Content Delivery Network) improve web performance?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[A CDN caches static assets (images, CSS, JS) at servers geographically close to users worldwide. Users download from the nearest CDN node instead of the origin server, reducing latency dramatically. CDNs also handle traffic spikes better than a single origin.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Serves cached assets from servers geographically close to users, reducing latency]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Compresses server-side code to run faster on the origin server]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Automatically minifies CSS and JavaScript during delivery]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Distributes computing tasks across multiple browsers]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-C3: aria-hidden</text></name>
+    <questiontext format="html"><text><![CDATA[What does <code>aria-hidden="true"</code> do to an element?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[aria-hidden="true" hides the element and all its descendants from the accessibility tree — screen readers skip it entirely. The element is still visible on screen. Use it for decorative icons, duplicate information, or visually-only content. Never use it on focusable elements.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Hides the element from the accessibility tree so screen readers skip it, while keeping it visually visible]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Hides the element visually (like display:none)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Prevents JavaScript from accessing the element]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Makes the element's text invisible but still readable by screen readers]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-C4: WebP format</text></name>
+    <questiontext format="html"><text><![CDATA[Why is WebP preferred over JPEG or PNG for web images in terms of performance?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[WebP provides better compression than JPEG and PNG at comparable quality — typically 25-35% smaller files. It supports transparency (like PNG) and lossy/lossless compression. Use <picture> with a JPEG/PNG fallback for browsers that don't support WebP.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[WebP produces significantly smaller file sizes than JPEG/PNG at comparable visual quality]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[WebP supports animated images; JPEG and PNG do not]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[WebP images load in parallel streams; other formats load sequentially]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[WebP is vector-based so images scale without quality loss]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-C5: vis hidden technique</text></name>
+    <questiontext format="html"><text><![CDATA[Which CSS technique makes text visible to screen readers but hidden visually?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[The "visually-hidden" / "sr-only" class positions the element off-screen (position: absolute; width: 1px; height: 1px; clip: rect(0,0,0,0); overflow: hidden). Unlike display:none or visibility:hidden, screen readers can still access the content. Used for accessible labels on icon-only buttons.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[The "visually-hidden" / "sr-only" CSS class (position:absolute, 1×1px, clipped off-screen)]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>visibility: hidden</code>]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>display: none</code>]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[<code>opacity: 0</code>]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+  <question type="multichoice">
+    <name><text>W7-C6: HTTP/2 benefit</text></name>
+    <questiontext format="html"><text><![CDATA[What performance improvement does HTTP/2 provide over HTTP/1.1?]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[HTTP/2 allows multiple requests and responses over a single connection simultaneously (multiplexing), eliminating HTTP/1.1's "head-of-line blocking" where each request had to wait for the previous one. HTTP/2 also supports server push and header compression.]]></text></generalfeedback>
+    <defaultgrade>1</defaultgrade><penalty>0.3333333</penalty><hidden>0</hidden>
+    <single>true</single><shuffleanswers>true</shuffleanswers><answernumbering>abc</answernumbering>
+    <correctfeedback format="html"><text>Correct!</text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text>Incorrect. See explanation above.</text></incorrectfeedback>
+    <answer fraction="100" format="html"><text><![CDATA[Multiplexing — multiple requests/responses over one connection simultaneously, eliminating queue blocking]]></text><feedback format="html"><text>✓ Correct!</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Encrypts all traffic by default (requires HTTPS)]]></text><feedback format="html"><text>Incorrect.</text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Compresses HTML on the fly before sending]]></text><feedback format="html"><text></text></feedback></answer>
+    <answer fraction="0" format="html"><text><![CDATA[Allows browsers to cache responses in localStorage automatically]]></text><feedback format="html"><text></text></feedback></answer>
+  </question>
+
+</quiz>
