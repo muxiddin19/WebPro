@@ -1,0 +1,2 @@
+Hello from notes.txt!
+Node can read files because it runs outside the browser sandbox.
